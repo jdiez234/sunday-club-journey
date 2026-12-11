@@ -238,3 +238,4 @@ body.notags .ref{opacity:0;pointer-events:none}
 body.bs .sgk{color:var(--sky)}
 .meas{font-size:16px}
 .fl b{display:block;font-size:24px}.fl span{display:block;font-size:18px;font-weight:500;opacity:.85;margin-top:2px}.fl.hi span{color:var(--cream)}.fa i{font-style:normal;font-family:var(--mono);font-size:15px;letter-spacing:.06em;color:var(--sky);margin-left:6px}
+.lpath span:last-child{background:var(--red);color:#fff}

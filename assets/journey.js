@@ -90,7 +90,7 @@ J.ladder = {
     ["Local Host", "organisiert mit, später selbst"],
     ["Alumni", "weggezogen, bleibt in Announcements"]
   ],
-  path: ["3 Big Sundays", "1 eigener Community Sunday", "Gespräch mit Core Team", "einmal Co-Host"]
+  path: ["3 Big Sundays besucht", "1 Community Sunday organisiert", "keine Verwarnung", "Gespräch mit Core Team", "Co-Host am Big Sunday", "danach eigenständig Local Host"]
 };
 J.money = {
   left: [
@@ -103,12 +103,12 @@ J.money = {
   north: ["≥ 1", "Treffen ohne Core Team – jeden Sonntag nach dem Pilot‑Semester", "Sunday Plans"],
   members: ["80–100", "Members im Pilot-Semester", "WhatsApp-Community"],
   back: ["≥ 40 %", "der Erstbesuchenden kommen im selben Semester wieder", "Eventfrog"],
-  next: "Nachfolge: Locals, Full-Degree-Studierende und Young Professionals bleiben über Jahre – Alumni empfehlen den Club weiter",
+  next: "Nachfolge durch Zuzug: Jedes Semester kommen ~350 neue Incomings und ersetzen, wer geht · Locals, Full-Degree-Studierende und Young Professionals bleiben als stabiler Kern · Alumni empfehlen weiter",
   road: [["Pilot-Semester", "kritische Masse in St. Gallen"], ["Ab 2. Semester", "Local Hosts übernehmen"], ["Später", "weitere Städte"]]
 };
 
 J.mkt = {
   rows: [["Owned", "Instagram, Sunday Drop"], ["Shared", "Fotos und Empfehlungen der Members"], ["Earned", "Empfehlungen durch SHSG-Buddys, International Office, Arbeitgeber"], ["Paid", "keine"]],
-  flow: [["Unsere Kanäle", "Instagram, Sunday Drop"], ["Meinungsführer", "Local Hosts, Locals, Alumni – Nano-Influencer"], ["Ihr Umfeld", "Newcomer, die sie persönlich einladen"]],
+  flow: [["Unsere Kanäle", "Instagram, Sunday Drop"], ["Meinungsführer", "Local Hosts, Locals, Alumni – auch Zugezogene wie Mateo, sobald sie hosten"], ["Ihr Umfeld", "Newcomer, die sie persönlich einladen"]],
   steps: ["1 · Information", "2 · persönliche Empfehlung"]
 };

@@ -210,7 +210,7 @@
         <div class="mlist">${K.rows.map(r => `<div class="ml${r[0] === "Paid" ? " no" : ""}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join("")}</div></div>
         <div class="goals on"><div class="sgk" style="color:var(--sky)">KONZEPT · TWO-STEP-FLOW</div>
           <div class="flow">${K.flow.map((f, k) => `<div class="fl${k === 1 ? " hi" : ""}"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).reduce((a, x, k) => a + (k ? `<div class="fa">↓ <i>${esc(K.steps[k - 1])}</i></div>` : "") + x, "")}</div>
-          <div class="fnote">Botschaften erreichen zuerst Meinungsführer – Neue kommen, weil jemand, dem sie vertrauen, sie persönlich einlädt.</div></div></div>`;
+          <div class="fnote">Neue kommen über Instagram – oder über eine persönliche Empfehlung.</div></div></div>`;
     }
     if (s.scene === "money") {
       const M = J.money;
