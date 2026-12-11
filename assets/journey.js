@@ -47,7 +47,7 @@ J.steps = [
   { st: "E", page: "whatsapp.html", id: "host", done: true, scene: "ladder", n: 2, tag: { c: "Membership Life Cycle", e: "Vom Visitor zum Local Host: Verantwortung wandert vom Core Team zu den Members." }, cap: "Vom Visitor zum Local Host" },
 
   { st: "S", scene: "money", n: 1 },
-  { st: "S", scene: "money", n: 2, tag: { c: "SMART-Ziele", e: "Konkret, messbar, terminiert: mindestens ein Treffen ohne Core Team – jeden Sonntag ab Woche 5." } },
+  { st: "S", scene: "money", n: 2 },
   { st: "S", scene: "money", n: 3 },
 
   { st: "end", scene: "outro" }
@@ -91,7 +91,7 @@ J.money = {
     ["Partner", "Cafés, Museen, Bergbahnen, Vereine: Ort, Rabatt oder Programm"],
     ["Nie", "Werbung im Chat"]
   ],
-  north: ["≥ 1", "Treffen ohne Core Team – jeden Sonntag ab Woche 5"],
+  north: ["≥ 1", "Treffen ohne Core Team – jeden Sonntag nach dem Pilot‑Semester"],
   members: ["80–100", "Members im Pilot-Semester"],
   road: [["Pilot-Semester", "kritische Masse in St. Gallen"], ["Ab 2. Semester", "Local Hosts übernehmen"], ["Später", "weitere Städte"]]
 };

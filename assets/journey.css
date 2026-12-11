@@ -186,3 +186,7 @@ body.blk .black{display:block}
 body.bs .ctg .e{color:rgba(244,231,211,.92)}
 body.nextp #next{animation:nxp 1.2s infinite}
 @keyframes nxp{0%{box-shadow:0 0 0 0 rgba(232,67,46,.6)}100%{box-shadow:0 0 0 14px rgba(232,67,46,0)}}
+
+.north .smart{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.north .smart i{font-style:normal;font-size:16px;padding:4px 9px;border-radius:999px;border:1.5px solid rgba(242,183,5,.55);color:var(--cream)}
+.north .smart i b{display:inline;font-size:16px;color:var(--gold);margin:0;line-height:1}

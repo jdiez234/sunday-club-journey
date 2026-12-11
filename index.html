@@ -174,7 +174,7 @@
       const M = J.money;
       return `<div class="scene money"><div><div class="kick">${esc(ST.S.kicker)}</div><h1>${esc(ST.S.title)}</h1>
         <div class="mlist${s.n >= 2 ? " dim" : ""}">${M.left.map(r => `<div class="ml${r[0] === "Nie" ? " no" : ""}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join("")}</div></div>
-        <div class="goals${s.n >= 2 ? " on" : ""}"><div class="north"><div class="lb">NORDSTERN</div><b>${esc(M.north[0])}</b><span>${esc(M.north[1])}</span></div>
+        <div class="goals${s.n >= 2 ? " on" : ""}"><div class="north"><div class="lb">NORDSTERN · SMART-ZIEL</div><b>${esc(M.north[0])}</b><span>${esc(M.north[1])}</span><div class="smart">${["Spezifisch","Messbar","Angemessen","Relevant","Terminiert"].map(w => `<i><b>${w[0]}</b>${w.slice(1)}</i>`).join("")}</div></div>
           <div class="mem"><b>${esc(M.members[0])}</b><span>${esc(M.members[1])}</span></div>
           <div class="road${s.n >= 3 ? " on" : ""}">${M.road.map(r => `<div><b>${esc(r[0])}</b>${esc(r[1])}</div>`).join("")}</div></div></div>`;
     }

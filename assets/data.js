@@ -295,7 +295,7 @@ SC.step = id => SC.steps.find(s => s.id === id) || {};
 /* ---------- Erfolg: Zielwerte (Entscheidung 06.12.2026: recherchierte Zielwerte, Pilot-Semester St. Gallen) ----------
    Art: Q = aus unseren Unterlagen · B = an externem Benchmark ausgerichtet · S = begründete Setzung */
 SC.kpis = [
-  ["Nordstern: Selbstorganisation", "Ab Woche 5 an jedem Sonntag ≥ 1 Community Sunday ohne Core Team", "KP S. 16: Das Team initiiert die ersten vier Wochen", "Zählung in Sunday Plans", "Q"],
+  ["Nordstern: Selbstorganisation", "Nach dem Pilot-Semester an jedem Sonntag ≥ 1 Community Sunday ohne Core Team", "KP S. 16: Das Team initiiert die ersten vier Wochen", "Zählung in Sunday Plans", "Q"],
   ["Mitglieder", "80–100 Members bis Ende des ersten Semesters", "20–25 % (Rogers 2003, zit. in Clement et al. 2019, S. 221) von rund 400 erreichbaren Interessierten: 350 Incomings × 62 % mit Mühe, lokale Freunde zu finden (InterNations 2024) ≈ 220 + rund 200 HSG-Buddys als Locals (Universität St. Gallen 2025) ≈ 420", "Mitglieder der WhatsApp-Community", "Q"],
   ["Harter Kern beim Start", "10 Locals aus dem Umfeld des Core Teams vor dem Launch; 18–23 aktive Members im Semester", "KP S. 16; bis zu 23 % Creatoren in Communitys unter 5’000 Mitgliedern (Higher Logic 2020)", "Local-Host-Liste, Aktivität in den Gruppen", "Q"],
   ["Erstfragen beantwortet", "≥ 90 % innert 24 h", "Beantwortete Erstbeiträge erhöhen Wiederkehr von 44 auf 56 % (Joyce & Kraut, Gastvortrag Jansen F8); FeverBee: Beteiligung sinkt deutlich, wenn die erste Antwort länger als ca. 18 h dauert", "Monatliche Stichprobe im Q&A", "B"],
