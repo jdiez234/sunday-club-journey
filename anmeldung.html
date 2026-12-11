@@ -179,11 +179,11 @@ const P = MATEO
   ? {first:"Mateo", last:"G.", mail:"mateo@example.com", age:"18–24", nat:"Spanish", ageN:"21",
      banner:"LAUNCH SUNDAY", h4:"Launch Sunday.<br><em>Sunday like a local!</em>", when:"St. Gallen · Sunday · 13:30 · Marktplatz",
      h5:"New faces. A Sunday together.", body:"Our first event is coming up! Meet the people behind Sunday Club – newcomers and locals aged 18–35. 40 spots, CHF 5 on Eventfrog.",
-     tk:"Contribution for the Launch Sunday · 40 spots", qrk:"AT THE LAUNCH SUNDAY · 3 LINDEN", tq:"14:46", tw:"14:47"}
+     tk:"Contribution for the Launch Sunday · 40 spots", tkh:"Launch Sunday ticket", qrk:"AT THE LAUNCH SUNDAY · 3 LINDEN", tq:"14:46", tw:"14:47"}
   : {first:"Daniel", last:"S.", mail:"daniel@example.com", age:"25–29", nat:"Brazilian", ageN:"27",
      banner:"NEXT BIG SUNDAY", h4:"Big Sunday.<br><em>Let's do Zmorge!</em>", when:"St. Gallen · Sunday · 10:00 ☕🥐",
      h5:"Good food. New faces. A Sunday together.", body:"Our next event is coming up! Join us for a relaxed Swiss breakfast and meet the people behind Sunday Club – newcomers and locals aged 18–35.",
-     tk:"Contribution for this Big Sunday · welcome drink &amp; snacks", qrk:"AT THE BIG SUNDAY", tq:"11:26", tw:"11:27"};
+     tk:"Contribution for this Big Sunday · welcome drink &amp; snacks", tkh:"Big Sunday ticket", qrk:"AT THE BIG SUNDAY", tq:"11:26", tw:"11:27"};
 const BIG = MATEO ? {title:"Launch Sunday · Sunday like a local", when:"Sunday · 13:30", where:"St. Gallen · Marktplatz"}
   : {title:"Big Sunday · Let's do Zmorge!", when:"Sunday · 10:00", where:"St. Gallen · café of a local partner"};
 let S, E;
@@ -314,7 +314,7 @@ function scrFrog(){
     <div class="hero">EVENT REGISTRATION · EVENTFROG</div><div class="in">
     <h5>${BIG.title}</h5><div class="meta">📅 ${BIG.when}<br>📍 ${BIG.where}<br>Organised by Sunday Club</div>
     <div class="going">${SC.ctag(["proof"],"top:-14px;right:0")}<i><span style="background:#D35400;margin-left:0">L</span><span style="background:#C0392B">A</span><span style="background:#2F5FA8">J</span></i>Lena, Aiko and 16 others are going</div>
-    <div class="tk"><div><b>Big Sunday ticket</b><small>${P.tk}<br>By the community, for the community</small></div><b>CHF 5</b></div>
+    <div class="tk"><div><b>${P.tkh}</b><small>${P.tk}<br>By the community, for the community</small></div><b>CHF 5</b></div>
     <div class="fld">Name <span>${P.first} ${P.last}</span></div><div class="fld">Email <span>${P.mail}</span></div>
     <button class="btnr${tapIf(E.cur().id==="frog")}" data-act="frog">Register</button></div></div>`;
 }
