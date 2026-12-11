@@ -9,14 +9,14 @@ window.SC = {};
 /* ---------- Kurskonzepte ---------- */
 SC.concepts = {
   element:    { name: "Verbindendes Element", slide: "VL01 Aufbau F5", core: "Die Community braucht ein „something special“ (Feverbee): Man erfindet das Interesse nicht, man baut die Plattform dafür.", how: "Der Sonntag ist das Ritual, auf das alle Funktionen zurückgehen. Die Locals lieben ihren Sonntag schon, wir bauen die Brücke.", src: "SA F11" },
-  matrix:     { name: "Bedürfnis-Kommunikation-Information-Funktion-Matrix", slide: "VL02 F66–67", core: "Jedes Bedürfnis bekommt eine Kommunikationsform, eine Information und eine Funktion.", how: "Orientierung → Drop · Austausch → Sunday Plans · Zugehörigkeit → Big und Community Sunday · Inspiration → Instagram · Mitgestalten → eigene Tipps.", src: "SA F15" },
+  matrix:     { name: "Bedürfnis-Kommunikation-Information-Funktion-Matrix", slide: "VL02 F66–67", core: "Jedes Bedürfnis bekommt eine Kommunikationsform, eine Information und eine Funktion.", how: "Verbindung → Sunday Plans, Big Sunday · Sicherheit → Announcements, Q&A · Autonomie → Sunday Plans · Entspannung → Drop, Instagram · Entwicklung → Q&A, Wort der Woche.", src: "SA F15" },
   commdesign: { name: "Kommunikationsdesign: Messenger als Mischform", slide: "VL02 F29–30", core: "Synchrone und asynchrone Kommunikation; Messenger verbinden beides.", how: "Announcements: one-to-many und asynchron. Sunday Plans und Q&A: many-to-many, spontan oder zeitversetzt.", src: "SA F18" },
   lasswell:   { name: "Lasswell-Modell", slide: "VL02 F34–35", core: "Who says what in which channel to whom with what effect.", how: "Jeder Prozess ist modelliert, inklusive Rückweg: Frage → Antwort, Einladung → Zusage.", src: "SA F16" },
-  roles:      { name: "Rollen und Membership Life Cycle", slide: "VL02 F13–15", core: "Rollen entstehen informell oder durch Auftrag und verändern sich im Lauf der Mitgliedschaft.", how: "Visitor → Member → Local Host → Alumni. Dazu informelle Rollen wie Welcomer, Local Expert, Connector und Initiator.", src: "SA F19–20, F24" },
+  roles:      { name: "Rollen und Membership Life Cycle", slide: "VL02 F13–15", core: "Rollen entstehen informell oder durch Auftrag und verändern sich im Lauf der Mitgliedschaft.", how: "Visitor → Novice → Regular → Local Host (Leader) → Alumni (Elder). Dazu informelle Rollen wie Welcomer, Local Expert, Connector und Initiator.", src: "SA F19–20, F24" },
   firstweek:  { name: "Vier Entscheidungen für eine gute erste Woche", slide: "VL01 Aufbau F43", core: "Profil, Beziehungen, erster Beitrag, Rolle: Wer begrüsst, wer antwortet zuerst?", how: "Nur WhatsApp-Profil nötig; erste Aktivität ist eine Reaktion auf den Drop oder eine Frage im Q&A; ein Welcomer begrüsst, ein Local antwortet.", src: "SA F19–20, F24" },
   graph:      { name: "Social Graph: Audience vs. Freundschaft", slide: "VL01 Aufbau F40", core: "Einseitige Kontakte (folgen) und wechselseitige Kontakte (befreundet) erzeugen verschiedene Erlebnisse.", how: "Instagram = Audience-Graph (man folgt dem Club). Am Sonntag entsteht der Freundschaftsgraph zwischen Members.", src: "SA F19–20, F24" },
   mass:       { name: "Kritische Masse und Netzwerkeffekte", slide: "VL01 Aufbau F27–31", core: "Eine Community trägt sich erst ab genug Teilnehmenden; die Beteiligung ist ungleich verteilt.", how: "Start klein in St. Gallen mit Freunden des Teams als erste Locals (Pinguin-Effekt); Ziel: Sonntage ohne Anstoss des Teams.", src: "SA F5–7, F25" },
-  hook:       { name: "Hook-Modell (Eyal)", slide: "VL03 F50, F53", core: "Trigger → Handlung → variable Belohnung → Investment. Das Investment liefert den nächsten Trigger.", how: "Trigger: Drop Sa 18:00 · Handlung: Klick in der Umfrage · Belohnung: jedes Mal neue Leute und Orte · Investment: Fotos, Tipps, eigene Sonntage.", src: "KP S. 16 · SA F11" },
+  hook:       { name: "Hook-Modell (Eyal)", slide: "VL03 F50, F53", core: "Trigger → Handlung → variable Belohnung → Investment. Das Investment liefert den nächsten Trigger.", how: "Trigger: intern allein/gelangweilt am Sonntag, extern Drop Sa 18:00 · Handlung: Klick in der Umfrage · Belohnung: jedes Mal neue Leute und Orte · Investment: Fotos, Tipps, eigene Sonntage.", src: "KP S. 16 · SA F11" },
   fogg:       { name: "Fogg Behavior Model", slide: "VL03 F47, F49", core: "Verhalten = Motivation × Fähigkeit × Trigger. Die Handlung muss direkt aus dem Trigger möglich sein.", how: "Motivation ist da. Wir senken Hürden: drei Tipps, Zusage mit einem Klick direkt im Drop, klare Zeit und klarer Ort.", src: "SA F11" },
   nudge:      { name: "Digital Nudging (Weinmann et al.)", slide: "VL03 F41–45 · VL04.1 F10", core: "Gestaltung der Oberfläche lenkt Entscheidungen, ohne Optionen zu nehmen. Entwickelt in Schritten: Ziel, Nutzer verstehen, Nudge wählen, umsetzen, testen.", how: "Ziel: mehr Zusagen pro Drop. Nudges: Umfrage im Drop, Zähler, Welcomer. Test: Drop einige Wochen mit und ohne Umfrage.", src: "SA F11" },
   proof:      { name: "Social Proof", slide: "VL04.1 F18–19", core: "Wir vertrauen dem, was andere tun.", how: "„Schon 8 dabei, darunter 3 Locals“, echte Fotos, verifizierte Local Hosts – immer mit echten Zahlen.", src: "SA F11, F13–14" },
@@ -31,16 +31,16 @@ SC.concepts = {
   jansen:     { name: "Die erste Antwort entscheidet", slide: "Gastvortrag Jansen F8, F11", core: "Bekommt der erste Beitrag eine Antwort, posten 56 % wieder, sonst 44 %. Gemessen werden Antworten von Mensch zu Mensch.", how: "Erstfragen im Q&A werden beantwortet; Erfolgssignal: Anteil beantworteter Erstfragen innert 24 h.", src: "SA F31" },
   defaults:   { name: "Defaults: Opt-in und Opt-out", slide: "VL04.1 F9", core: "Voreinstellungen sind der stärkste Nudge; Zustimmung muss aktiv sein, wo es heikel ist.", how: "Fotos auf Instagram nur mit Zustimmung (Opt-in). Big-Sunday-Teilnahme ist nie voreingestellt: jedes Mal aktiv anmelden.", src: "SA F13–14" },
   ethics:     { name: "Ethik von Addictive Design", slide: "VL03 F55", core: "Dieselben Mechanismen können helfen oder abhängig machen.", how: "Höchstens ein Drop pro Woche, Zahlen immer echt, Erinnerungen abwählbar, Ziel: mehr echte Treffen statt mehr Zeit am Handy.", src: "SA F13" },
-  brand:      { name: "Brand Community und Owned/Shared/Earned Media", slide: "VL03 F10, F16–17", core: "Gemeinsames Bewusstsein, Rituale und Verantwortung; Mitglieder werden Botschafter.", how: "Owned: Instagram, WhatsApp, Drop. Shared: Fotos und Empfehlungen der Members. Earned: SHSG-Buddy-System, International Office. Alumni empfehlen weiter.", src: "SA F29" }
+  brand:      { name: "Community-Marketing: Owned, Shared, Earned", slide: "VL03 F10, F17", core: "Wie in Brand Communitys werden Mitglieder zu Botschaftern und tragen positives Word of Mouth weiter.", how: "Owned: Instagram, WhatsApp, Drop. Shared: Fotos und Empfehlungen der Members. Earned: Erwähnungen im Newsletter von International Office und SHSG. Alumni empfehlen weiter.", src: "SA F29" }
 };
 
 /* Konzept-Karten: jedes Konzept nur über unsere Community erklärt (was wir tun + warum). core bleibt für die Quellenkarten. */
 SC.conceptText = {
   element: "Der Sonntag ist unser Ritual, auf das alle Funktionen zurückgehen. Locals lieben ihren Sonntag schon, Newcomer stehen vor geschlossenen Läden: Wir erfinden kein Interesse, wir bauen die Brücke dazu.",
-  matrix: "Jedes Bedürfnis bekommt bei uns einen Kanal, eine Information und eine Funktion: Orientierung → Drop, Austausch → Sunday Plans, Zugehörigkeit → Big und Community Sunday, Inspiration → Instagram, Mitgestalten → eigene Tipps.",
+  matrix: "Jedes Bedürfnis bekommt bei uns einen Kanal, eine Information und eine Funktion: Verbindung → Sunday Plans, Big Sunday · Sicherheit → Announcements, Q&A · Autonomie → Sunday Plans · Entspannung → Drop, Instagram · Entwicklung → Q&A, Wort der Woche.",
   commdesign: "Announcements sendet one-to-many und zeitversetzt; Sunday Plans und Q&A laufen many-to-many, spontan oder später. WhatsApp kann beides, darum genügt ein Messenger für Info und Austausch.",
   lasswell: "Jeder Ablauf ist durchdacht: wer was in welchem Kanal an wen sagt und mit welcher Wirkung, inklusive Rückweg: Frage → Antwort, Einladung → Zusage.",
-  roles: "Mitglieder wachsen in Stufen: Visitor → Member → Local Host → Alumni. Dazu entstehen informelle Rollen wie Welcomer, Local Expert, Connector und Initiator, weil Verantwortung im Alltag gelebt wird.",
+  roles: "Mitglieder wachsen in Stufen: Visitor → Novice → Regular → Local Host (Leader) → Alumni (Elder). Dazu entstehen informelle Rollen wie Welcomer, Local Expert, Connector und Initiator, weil Verantwortung im Alltag gelebt wird.",
   firstweek: "Für die erste Woche reicht das WhatsApp-Profil; die erste Aktivität ist eine Reaktion auf den Drop oder eine Frage im Q&A. Ein Welcomer begrüsst, ein Local antwortet: So ist vorher klar, wer zuerst auf Neue zugeht.",
   graph: "Auf Instagram folgt man dem Club (einseitig). Am Sonntag entsteht der Freundschaftsgraph zwischen Members (wechselseitig) – genau diesen Wechsel wollen wir erreichen.",
   mass: "Wir starten klein in St. Gallen mit Freunden des Teams als ersten Locals, damit niemand als Erster ins Wasser springen muss (Pinguin-Effekt). Erst wenn Sonntage ohne Anstoss des Teams stattfinden, trägt sich die Community.",
@@ -58,7 +58,7 @@ SC.conceptText = {
   jansen: "Jede Erstfrage im Q&A bekommt eine Antwort von einem Menschen, denn wer auf den ersten Beitrag eine Antwort bekommt, postet eher wieder (56 statt 44 %). Erfolgssignal: Anteil beantworteter Erstfragen innert 24 h.",
   defaults: "Fotos erscheinen auf Instagram nur mit aktiver Zustimmung (Opt-in), und die Big-Sunday-Teilnahme ist nie voreingestellt. Voreinstellungen lenken stark, darum entscheidet bei heiklen Fragen jede Person selbst.",
   ethics: "Höchstens ein Drop pro Woche, Zahlen immer echt, Erinnerungen abwählbar. Dieselben Mechanismen könnten abhängig machen – unser Ziel sind mehr echte Treffen, nicht mehr Zeit am Handy.",
-  brand: "Owned: Instagram, WhatsApp, Drop. Shared: Fotos und Empfehlungen der Members. Earned: SHSG-Buddy-System, International Office. Gemeinsame Rituale machen Mitglieder zu Botschaftern; Alumni empfehlen weiter."
+  brand: "Owned: Instagram, WhatsApp, Drop. Shared: Fotos und Empfehlungen der Members. Earned: Erwähnungen im Newsletter von International Office und SHSG. Gemeinsame Rituale machen Mitglieder zu Botschaftern; Alumni empfehlen weiter."
 };
 
 /* ---------- Map-Knoten ---------- */
@@ -213,7 +213,7 @@ SC.roles = {
     personas: [
       ["Mateo, 21 · Madrid · harter Kern", "„Am ersten Sonntag stand ich vor geschlossenen Läden. Und jetzt?“", "SA F10"],
       ["Aiko, 22 · Tokio · kommt ab und zu", "Scheut grosse Gruppen; stellt Fragen im Q&A, nimmt an Umfragen teil.", "SA F10"],
-      ["Daniel, 27 · Brasilien · Lurker", "Folgt auf Instagram, war noch an keinem Big Sunday, setzt Tipps privat um.", "SA F10"]
+      ["Daniel, 27 · Brasilien · Lurker", "Seit einem Big Sunday dabei, liest still mit, setzt Tipps privat um.", "SA F10"]
     ], src: "SA F10"
   },
   local: {
@@ -281,7 +281,7 @@ SC.steps = [
     concepts: ["ikea", "recip", "hook"], src: "SA F11, F16–17", tags: ["austausch", "wieder"], demos: ["wa"] },
   { id: "bigsunday", time: "Unter der Woche", ch: "ig", where: "Instagram → Anmeldung", title: "Nächster Big Sunday",
     member: "Mateo sieht den Special Sunday an der OLMA und meldet sich über den Link an.",
-    others: "Für Follower ohne Mitgliedschaft wie Daniel ist das der Weg in die Community.",
+    others: "Für Follower ohne Mitgliedschaft ist das der Weg in die Community.",
     team: "Organisiert den Big Sunday mit einem Partner. Die Anmeldung ist nie voreingestellt.",
     concepts: ["defaults", "rules10", "mass"], src: "SA F3, F13–14, F28", tags: ["wieder"], demos: ["ig"] },
   { id: "drop2", time: "Sa 18:00 · eine Woche später", ch: "wa", where: "WhatsApp · Announcements", title: "Mateos Tipp im nächsten Drop",

@@ -62,7 +62,7 @@ body.team .tr .cc{display:flex}
 SC.header("wochenende.html");
 const esc = SC.esc;
 const CH = {wa:["WhatsApp","#1FA855"], ig:["Instagram","#C13584"], off:["Vor Ort","#E8432E"]};
-const SHORT = {hook:"Hook",fogg:"Fogg",choice:"Auswahlparadox",nudge:"Nudging",proof:"Social Proof",ikea:"IKEA-Effekt",moderation:"Moderation",commdesign:"Komm.-Design",graph:"Social Graph",soc:"Sense of Community",element:"Verb. Element",rules10:"10 Regeln",mass:"Krit. Masse",governance:"Governance",firstweek:"Erste Woche",roles:"Lifecycle",jansen:"Erste Antwort",storytelling:"Storytelling",defaults:"Opt-in",brand:"Brand Community",recip:"Reziprozität",lasswell:"Lasswell",matrix:"Matrix",ethics:"Ethik"};
+const SHORT = {hook:"Hook",fogg:"Fogg",choice:"Auswahlparadox",nudge:"Nudging",proof:"Social Proof",ikea:"IKEA-Effekt",moderation:"Moderation",commdesign:"Komm.-Design",graph:"Social Graph",soc:"Sense of Community",element:"Verb. Element",rules10:"10 Regeln",mass:"Krit. Masse",governance:"Governance",firstweek:"Erste Woche",roles:"Lifecycle",jansen:"Erste Antwort",storytelling:"Storytelling",defaults:"Opt-in",brand:"Community-Marketing",recip:"Reziprozität",lasswell:"Lasswell",matrix:"Matrix",ethics:"Ethik"};
 document.getElementById("rows").innerHTML = SC.steps.map(s=>{
   const [n,c] = CH[s.ch];
   const demo = s.demos.includes("wa") ? `<a class="go wa" href="whatsapp.html#${s.id}">WhatsApp ›</a>` : `<a class="go ig" href="instagram.html#${s.id}">Instagram ›</a>`;

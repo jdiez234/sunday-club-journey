@@ -160,7 +160,7 @@
     }
     return h;
   }
-  /* Social Graph (VL01): Instagram = Audiencegraph (einseitig), WhatsApp = Freundschaftsgraph (wechselseitig) */
+  /* Social Graph (VL01 Aufbau F40): Instagram & Announcements = Audience-Graph (einseitig), Sunday Plans & Q&A = Freundschaftsgraph (wechselseitig) */
   function graphHTML() {
     const node = (x, y, t, me) => `<g><circle cx="${x}" cy="${y}" r="${me ? 30 : 24}" class="${me ? "gme" : "gn"}"/><text x="${x}" y="${y + 6}" text-anchor="middle" class="${me ? "gtm" : "gt"}">${t}</text></g>`;
     const one = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="gl" marker-end="url(#ar)"/>`;
@@ -178,8 +178,8 @@
         ${Object.entries(ff).map(([k, [x, y]]) => node(x, y, k, k === "M")).join("")}
         <line x1="415" y1="30" x2="415" y2="350" class="gsep"/>
       </svg>
-      <div class="sgleg">M Mateo · L Lena · A Aiko · J Jonas · S Sofia · D Daniel · SC Sunday Club</div><div class="sgcols"><div><b>Instagram · Audiencegraph</b><span>einseitig: Mateo folgt dem Club</span></div>
-        <div><b>WhatsApp · Freundschaftsgraph</b><span>wechselseitig: Mateo und Lena schreiben sich direkt</span></div></div></div>`;
+      <div class="sgleg">M Mateo · L Lena · A Aiko · J Jonas · S Sofia · D Daniel · SC Sunday Club</div><div class="sgcols"><div><b>Instagram & Announcements · Audience-Graph</b><span>einseitig: Mateo folgt dem Club</span></div>
+        <div><b>Sunday Plans & Q&A · Freundschaftsgraph</b><span>wechselseitig: Mateo und Lena schreiben sich direkt</span></div></div></div>`;
   }
   function sceneHTML(s) {
     if (s.scene === "intro") return `<div class="scene intro"><div class="l">

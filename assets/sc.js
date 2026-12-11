@@ -28,7 +28,7 @@
   addEventListener("resize", fit);
 
   /* Konzept-Sprechblasen an Elementen der Demos (nur bei eingeschaltetem Schalter „Kurskonzepte“) */
-  SC.short = {hook:"Hook",fogg:"Fogg",choice:"Auswahlparadox",nudge:"Nudging",proof:"Social Proof",ikea:"IKEA-Effekt",moderation:"Moderation",commdesign:"Komm.-Design",graph:"Social Graph",soc:"Sense of Community",element:"Verb. Element",rules10:"10 Regeln",mass:"Krit. Masse",governance:"Governance",firstweek:"Erste Woche",roles:"Lifecycle",jansen:"Erste Antwort",storytelling:"Storytelling",defaults:"Opt-in",brand:"Brand Community",recip:"Reziprozität",lasswell:"Lasswell",matrix:"Matrix",ethics:"Ethik"};
+  SC.short = {hook:"Hook",fogg:"Fogg",choice:"Auswahlparadox",nudge:"Nudging",proof:"Social Proof",ikea:"IKEA-Effekt",moderation:"Moderation",commdesign:"Komm.-Design",graph:"Social Graph",soc:"Sense of Community",element:"Verb. Element",rules10:"10 Regeln",mass:"Krit. Masse",governance:"Governance",firstweek:"Erste Woche",roles:"Lifecycle",jansen:"Erste Antwort",storytelling:"Storytelling",defaults:"Opt-in",brand:"Community-Marketing",recip:"Reziprozität",lasswell:"Lasswell",matrix:"Matrix",ethics:"Ethik"};
   SC.ctag = function (keys, style, o) {
     o = o || {};
     if (!keys || !keys.length) return "";

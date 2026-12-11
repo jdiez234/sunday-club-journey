@@ -30,7 +30,7 @@
           ["Zuzüge Stadt St. Gallen 2025", "8’688 Personen, netto +1’064 aus dem Ausland", "SA F5 (Stadt St. Gallen 2026)"],
           ["Erreichbare Interessierte (Herleitung)", "rund 400: 350 × 62 % ≈ 220 Newcomer (InterNations 2024) + rund 200 HSG-Buddys (Universität St. Gallen 2025)", "SA F5–7"],
           ["Kritische Masse (Rogers 20–25 %)", "80–100 Mitglieder", "SA F5–7"],
-          ["Beteiligungsmodelle", "90-9-1 (Nielsen) · 70-20-10 · kleine Communitys: ca. 23 % Kern, 10 % gelegentlich, 67 % Lurker – also 18–23 Aktive (Higher Logic 2020, Communitys < 5’000)", "SA F5–7"],
+          ["Beteiligungsmodelle", "90-9-1 (Nielsen) · 70-20-10 · kleine Communitys: bis zu 23 % Kern, 10 % gelegentlich, 67 % Lurker – also 18–23 Aktive (Higher Logic 2020, Communitys < 5’000)", "SA F5–7"],
           ["Start-Kern", "10 Locals aus dem Umfeld des Core Teams + 20 vorbereitete Tipps", "KP S. 16"]]) +
         `<h3 class="bh">Netzwerkeffekte</h3>` + ul([
           ["Direkt: mehr Members → mehr Leute für spontane Sonntage, schnellere Antworten im Q&A", "SA F5–7"],

@@ -144,14 +144,14 @@ const PEOPLE = {
   aiko:{n:"Aiko",c:"#C0392B"}, sofia:{n:"Sofia",c:"#D35400"}, me:{n:"Mateo",c:"#000"}
 };
 const GROUPS = {
-  ann:{n:"Announcements",cc:["commdesign"],ic:"📣",sub:"Sunday Club St. Gallen · Team & Local Hosts post"},
+  ann:{n:"Announcements",cc:["commdesign"],ic:"📣",sub:"Sunday Club St. Gallen · Core team posts"},
   plans:{n:"Sunday Plans",cc:["graph"],ic:"🗓️",sub:"Sunday Club St. Gallen · Members make plans"},
   qa:{n:"Q&A",cc:["moderation"],ic:"💬",sub:"Sunday Club St. Gallen · Questions & answers"},
   dm:{n:"Sunday Club Team",ic:"",sub:"Direct message · confidential",dm:true}
 };
 /* Gruppenbeschreibungen mit Netiquette (SA F19–20, F24 „Netiquette in jeder Gruppenbeschreibung“, 3.1, 3.3; Hausregeln KP S. 15) */
 const INFO = {
-  ann:"One-to-many: the Sunday Drop every Saturday at 18:00, Big Sunday dates and recaps. Only the team and hosts post here – everyone can react and vote.",
+  ann:"One-to-many: the Sunday Drop every Saturday at 18:00, Big Sunday dates and recaps. Only the core team posts here – everyone can react and vote.",
   plans:"Propose your own Sunday: What · When · Meeting point. Everyone can join, members can bring a buddy. Community Sundays are organised by members on their own responsibility.",
   qa:"Ask anything about life in St. Gallen and Switzerland. Locals and members answer – no question is too small."
 };
@@ -372,7 +372,7 @@ function render(){
     h += `<div class="wa-head"><button class="back" data-open="home" aria-label="Back">‹</button><span class="av ${G.dm?"cav":"gav"}">${G.dm?SC.mark:G.ic}</span><button class="ttl" ${G.dm?"":`data-info="${S.chat}"`}><span class="nm">${G.n}</span><span class="sub" style="display:block">${G.sub}</span></button>${SC.ctag(G.cc,"top:auto;bottom:-10px;right:10px")}</div>`;
     h += `<div class="chat" id="chat">${S.msgs[S.chat].map(m=>msgHTML(m,S.chat)).join("")}
       ${S.typing && S.typing.chat===S.chat ? `<div class="typing">${PEOPLE[S.typing.who].n} is typing<i></i><i></i><i></i></div>`:""}</div>`;
-    if (S.chat==="ann") h += `<div class="adminonly">Only admins and hosts can send messages</div>`;
+    if (S.chat==="ann") h += `<div class="adminonly">Only community admins can send messages</div>`;
     else {
       if (S.chips.length) h += `<div class="chips">${S.chips.map(c=>`<button class="chip${cur.expect==="chip:"+c.id?" tap":""}" data-chip="${c.id}">${esc(c.t)}</button>`).join("")}</div>`;
       h += `<div class="compose"><div class="in${S.draft?"":" ph"}">${S.draftImg?`<span class="att">${SC.illus[S.draftImg]}</span>`:""}${S.draft?esc(S.draft):"Message"}</div>
