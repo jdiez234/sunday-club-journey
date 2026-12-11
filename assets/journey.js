@@ -19,31 +19,32 @@ J.steps = [
   { st: "start", scene: "intro" },
 
   { st: "A", page: "instagram.html", id: "drop", act: true, cap: "Der Drop-Post – öffentlich, auch für Nicht-Mitglieder", tag: { c: "Owned & Earned Media", e: "Mateo kommt über eine Empfehlung und sieht unser eigenes Instagram – ohne bezahlte Werbung." } },
-  { st: "A", page: "instagram.html", id: "profile", act: true, link: true, cap: "Profil und Highlight «Give & Take»" },
+  { st: "A", page: "instagram.html", id: "profile", act: true, cap: "Profil und Highlight «Give & Take»" },
+  { st: "A", page: "instagram.html", id: "locals", act: true, link: true, cap: "Highlight «Meet the Locals»: Locals sind schon dabei", tag: { c: "Social Proof", e: "Leute wie ich sind schon dabei – das schafft Vertrauen, bevor ich hingehe." } },
 
   { st: "B", page: "anmeldung.html", id: "form", act: true, cap: "1 · Link in der Bio → kurzes Formular mit Altersprüfung", tag: { c: "Fogg-Verhaltensmodell", e: "Mateo ist motiviert – also machen wir es leicht: Link, wenige Felder, fertig." } },
   { st: "B", page: "anmeldung.html", id: "mail", cap: "2 · Die Einladung kommt per Newsletter" },
   { st: "B", page: "anmeldung.html", id: "frog", act: true, cap: "3 · Platz auf Eventfrog sichern – 5 CHF" },
 
   { st: "C", scene: "lock" },
-  { st: "C", scene: "launch", n: 1, tag: { c: "Pinguin-Effekt", e: "Niemand will der Erste sein – 10 Locals sind schon vor dem Launch dabei." } },
+  { st: "C", scene: "launch", n: 1, ref: { logo: "internations", name: "InterNations", them: "Freiwillige empfangen Gäste persönlich am Welcome Desk", us: "Empfang am Marktplatz mit Namensschild" }, tag: { c: "Pinguin-Effekt", e: "Niemand will der Erste sein – 10 Locals sind schon vor dem Launch dabei." } },
   { st: "C", scene: "launch", n: 4 },
   { st: "C", page: "anmeldung.html", id: "qr", act: true, cap: "4 · Im 3 Linden: QR-Code scannen" },
   { st: "C", page: "anmeldung.html", id: "wa", act: true, cap: "5 · Der WhatsApp-Community beitreten – jetzt ist Mateo Member" },
-  { st: "C", scene: "launch", n: 6 },
+  { st: "C", scene: "launch", n: 6, ref: { logo: "parkrun", name: "parkrun", them: "Jeden Samstag 9:00 gratis 5 km – Woche für Woche derselbe Termin", us: "jeden Samstag der Drop, jeden Monat ein Big Sunday – so wird es Routine" } },
 
 
   { st: "D", page: "whatsapp.html", id: "drop", info: "ann", cap: "Drei Gruppen, klare Hausregeln" },
-  { st: "D", page: "whatsapp.html", id: "drop", act: true, cap: "Samstag 18:00: der Sunday Drop", tag: { c: "Hook-Modell · 1 Trigger", e: "Samstag 18:00: der Sunday Drop erinnert an morgen." } },
+  { st: "D", page: "whatsapp.html", ref: { logo: "midnightrunners", name: "Midnight Runners", them: "Jede Woche ein Social Run, die Einladung kommt über Social Media", us: "der Sunday Drop – immer Samstag 18:00" }, id: "drop", act: true, cap: "Samstag 18:00: der Sunday Drop", tag: { c: "Hook-Modell · 1 Trigger", e: "Samstag 18:00: der Sunday Drop erinnert an morgen." } },
   { st: "D", page: "whatsapp.html", id: "poll", act: true, cap: "Zusagen mit einem Klick", tag: { c: "Hook-Modell · 2 Aktion", e: "Ein Klick genügt, um zuzusagen." } },
-  { st: "D", page: "whatsapp.html", id: "plans", act: true, stay: true, cap: "Sunday Plans: Mateo schlägt selbst etwas vor" },
+  { st: "D", page: "whatsapp.html", ref: { logo: "couchsurfing", name: "Couchsurfing Hangouts", them: "Mitglieder zeigen, dass sie frei sind, und treffen sich spontan", us: "Spontan in Sunday Plans – an öffentlichen Orten, in Gruppen" }, id: "plans", act: true, stay: true, cap: "Sunday Plans: Mateo schlägt selbst etwas vor" },
   { st: "D", page: "whatsapp.html", id: "counter", cap: "Sonntag: «8 in, including 3 Locals»", tag: { c: "Hook-Modell · 3 Belohnung", e: "Jedes Mal andere Leute und Orte – heute 8, davon 3 Locals." } },
   { st: "D", page: "whatsapp.html", id: "drop2", stay: true, cap: "Eine Woche später: Mateos Tipp im Drop", tag: { c: "Hook-Modell · 4 Investment", e: "Mateos eigener Tipp steht im nächsten Drop – er gestaltet mit." } },
 
   { st: "M", page: "whatsapp.html", id: "qa", act: true, scene: "mod", n: 1, cap: "Q&A: Members antworten einander", tag: { c: "Empowerment-Moderation", e: "Wir geben Struktur – die Antworten kommen von Members.", n: "56 % vs. 44 %", f: "posten wieder – mit vs. ohne Antwort auf den ersten Beitrag", s: "Joyce & Kraut 2006" } },
   { st: "M", page: "whatsapp.html", id: "qa", done: true, scene: "mod", n: 2, cap: "Zwei Zielwerte im Pilot-Semester" },
 
-  { st: "E", page: "whatsapp.html", id: "host", act: true, scene: "ladder", n: 1, cap: "Mitte November: persönliche Einladung" },
+  { st: "E", page: "whatsapp.html", id: "host", act: true, ref: { logo: "midnightrunners", name: "Midnight Runners", them: "Rund 240 freiwillige Crew Captains tragen die Läufe", us: "Local Hosts tragen den Club mit" }, scene: "ladder", n: 1, cap: "Mitte November: persönliche Einladung" },
   { st: "E", page: "whatsapp.html", id: "host", done: true, scene: "ladder", n: 2, tag: { c: "Membership Life Cycle", e: "Vom Visitor zum Local Host: Verantwortung wandert vom Core Team zu den Members." }, cap: "Vom Visitor zum Local Host" },
 
   { st: "S", scene: "money", n: 1 },
@@ -57,7 +58,7 @@ J.steps = [
    Gesamtdokument (§ 2.7, § 6.1, § 6.8) und data.js. */
 J.launch = {
   stops: [
-    { t: "13:30", h: "Marktplatz", b: "Namensschilder mit Land" },
+    { t: "13:30", h: "Marktplatz", b: "Namensschilder" },
     { t: "14:00", h: "Mühleggbahn", b: "hoch nach St. Georgen" },
     { t: "14:10", h: "Drei Weieren", b: "Spaziergang mit «Sunday Bingo»" },
     { t: "14:45", h: "Restaurant 3 Linden", b: "Kaffee offeriert, QR-Code, Gruppenfoto", qr: true },

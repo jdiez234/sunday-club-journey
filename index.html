@@ -16,6 +16,7 @@
   <div id="scene"></div>
   <div id="side"></div>
   <aside class="ctg" id="ctg" aria-live="polite"></aside>
+  <aside class="ref" id="ref"></aside>
   <header class="jbar">
     <img class="lg" src="assets/logo.png" alt="">
     <span class="nm">Sunday Club</span>
@@ -124,6 +125,13 @@
     const fx = t.n ? `<div class="fx"><span class="n">${esc(t.n)}</span><span class="f">${esc(t.f)}${t.s ? ` <span style="opacity:.7">(${esc(t.s)})</span>` : ""}</span></div>` : "";
     $("ctg").innerHTML = `<div class="k">KONZEPT</div><div class="c">${esc(t.c)}</div><div class="e">${esc(t.e)}</div>${fx}`;
   }
+  /* Sticker: Referenz-Community, bei der das gezeigte Element schon funktioniert */
+  function ref(r, hasTag, scene) {
+    const el = $("ref");
+    el.style.display = r ? "" : "none"; el.classList.toggle("up", !!hasTag && !scene); el.classList.toggle("left", !!hasTag && !!scene);
+    if (!r) return;
+    el.innerHTML = `<img src="assets/refs/${r.logo}.png" alt=""><div><div class="k">SO FUNKTIONIERT'S BEI ${esc(r.name)}</div><div class="t">${esc(r.them)}</div><div class="u">Bei uns: ${esc(r.us)}</div></div>`;
+  }
   function dots(st) {
     const own = steps.map((x, j) => [x, j]).filter(([x]) => x.st === st);
     return `<span class="dots">${own.map(([, j]) => `<b class="${j <= idx ? "on" : ""}"></b>`).join("")}</span>`;
@@ -188,7 +196,7 @@
     const s = steps[idx], st = ST[s.st];
     document.body.classList.toggle("bs", !!st.backstage);
     document.body.classList.toggle("noframe", !s.page);
-    pills(); tag(s.tag);
+    pills(); tag(s.tag); ref(s.ref, !!s.tag, !s.page);
     const full = !s.page;
     $("scene").innerHTML = full ? sceneHTML(s) : "";
     $("side").innerHTML = full ? "" : `<div class="side">${sideHTML(s, st)}</div>`;

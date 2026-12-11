@@ -313,7 +313,7 @@ function profile(){
   const cur = E.cur();
   return `<div class="ig-top"><button data-go="feed" style="font-size:26px">‹</button><span style="font-weight:700;font-size:16px">sundayclub.sg</span><span class="ics"><span>···</span></span></div>
   <div class="feed"><div class="prof"><div class="row1"><span class="bigav">${SC.mark}</span><span><span class="nm">Sunday Club St. Gallen</span><br><span style="font-size:13px;color:#737373">Community · St. Gallen</span></span></div>
-    <div class="bio" style="position:relative">${SC.ctag(["fogg"],"top:auto;bottom:24px;right:0")}When the shops close, we open up. ☀️<br>Locals share their Sunday with newcomers in St. Gallen.<br><button data-link class="${SC.embed && E.cur().id==="profile" && E.done && !S.story ? "tap" : ""}" style="color:#00376b;font-weight:600">🔗 Next Big Sunday – register</button><br><button data-partner style="color:#00376b;font-weight:600">🤝 Become a Local Host or partner</button></div>
+    <div class="bio" style="position:relative">${SC.ctag(["fogg"],"top:auto;bottom:24px;right:0")}When the shops close, we open up. ☀️<br>Locals share their Sunday with newcomers in St. Gallen.<br><button data-link class="${SC.embed && E.cur().id==="locals" && E.done && !S.story ? "tap" : ""}" style="color:#00376b;font-weight:600">🔗 Next Big Sunday – register</button><br><button data-partner style="color:#00376b;font-weight:600">🤝 Become a Local Host or partner</button></div>
     <div class="fol"><span class="avs"><i style="background:#1F7A8C">L</i><i style="background:#C0392B">A</i><i style="background:#D35400">S</i></span><span>Followed by <b>lena.appenzell</b>, <b>aiko.sg</b> and others you know</span></div>
     <div class="btns"><span>Following ⌄</span><span>Message</span></div></div>
   <div style="position:relative">${SC.ctag(["storytelling"],"top:-6px;right:auto;left:218px",{noref:true,left:true})}${SC.ctag(["proof"],"top:-6px;right:auto;left:88px",{noref:true,left:true})}<div class="hls">${HL.map(([k,c,ic,n,ex])=>`<button class="hl${ex&&cur.expect===ex&&!E.done&&!S.story?" tap":""}" data-story="${k}"><span class="c"><span style="background:${c};${k==="join"||k==="involved"?"color:#fff;":""}">${ic}</span></span>${n}</button>`).join("")}</div></div>
@@ -354,7 +354,7 @@ function story(){
   }
   if (STORY[S.story]){
     const st = STORY[S.story], f = st.frames[S.frame], last = S.frame===st.frames.length-1;
-    const nextTap = (cur.expect==="story-reply" && S.story==="first" && !last && !E.done) || (cur.expect==="story-poll" && S.spoll!=null && !last && false);
+    const nextTap = (S.story==="locals" && cur.expect==="hl-locals" && !E.done) || (cur.expect==="story-reply" && S.story==="first" && !last && !E.done) || (cur.expect==="story-poll" && S.spoll!=null && !last && false);
     return `<div class="story"><div class="bars">${st.frames.map((_,i)=>`<i class="${i<=S.frame?"on":""}"></i>`).join("")}</div>
      <div class="sh"><span class="av">${SC.mark}</span>sundayclub.sg · ${st.n}<button class="x" data-close>×</button></div>
      <div class="body">${SC.ctag(st.cc,"top:auto;bottom:12px;right:12px")}<button class="tapz l" data-frame="-1" aria-label="Back"></button><button class="tapz r" data-frame="1" aria-label="Next"></button>${frameHTML(f)}
@@ -429,14 +429,14 @@ scr.addEventListener("click", e=>{
   if (t.closest("[data-reply]")){ if (cur.expect==="story-reply" && !E.done) return E.act(); S.replied=true; return render(); }
   const fr = t.closest("[data-frame]");
   if (fr){ const nf = S.frame + +fr.dataset.frame;
-    if (nf>maxFrame(S.story)){ const was=S.story; S.story=null; if (was==="give" && cur.expect==="hl-give" && !E.done) return E.act("seen"); return render(); }
+    if (nf>maxFrame(S.story)){ const was=S.story; S.story=null; if (cur.expect==="hl-"+was && !E.done) return E.act("seen"); return render(); }
     S.frame = Math.max(0,nf); return render(); }
   if (t.closest("[data-react]") && cur.expect==="story-react" && !E.done) return E.act();
   if (t.closest("[data-partner]")){ S.story=null; S.sheet="partner"; S.ptype="host"; return render(); }
   const pt = t.closest("[data-ptype]"); if (pt){ S.ptype=pt.dataset.ptype; return render(); }
   if (t.closest("[data-psend]")){ S.sheet="pok"; return render(); }
   /* Reise: der Link in der Bio führt direkt zur Anmeldung */
-  if (t.closest("[data-link]") && SC.embed && E.cur().id==="profile" && E.done && parent!==window){ parent.postMessage({ sc: "link" }, "*"); return; }
+  if (t.closest("[data-link]") && SC.embed && E.cur().id==="locals" && E.done && parent!==window){ parent.postMessage({ sc: "link" }, "*"); return; }
   if (t.closest("[data-link]")){ S.sheet="form"; return render(); }
   if (t.closest("[data-closesheet]")){ S.sheet=null; return render(); }
   if (t.closest("[data-register]") && cur.expect==="register" && !E.done) return E.act();
@@ -444,6 +444,20 @@ scr.addEventListener("click", e=>{
 
 reset();
 var E = null;
+/* Reise (eingebettet): Social Proof vor dem Launch – Highlight «Meet the Locals» statt «Voices» */
+if (SC.embed) {
+  STORY.locals = {n:"Meet the Locals", cc:["proof"], frames:[
+    {cls:"sky", tk:"MEET THE LOCALS · LENA, APPENZELL", h:"“I show newcomers my St. Gallen – and see it with new eyes.”", p:"Local Host · knows every hiking route around the city."},
+    {cls:"gold", tk:"MEET THE LOCALS", h:"10 Locals are already on board.", p:"At the Launch Sunday, every small group has 1–2 Locals."},
+    {cls:"red", tk:"LAUNCH SUNDAY", h:"Sunday like a local.", p:"13:30 · Marktplatz St. Gallen · 40 spots"}]};
+  HL[1] = ["locals","#FBD9D6","👋","Meet the Locals","hl-locals"];
+  STEPS.splice(STEPS.findIndex(x => x.id==="profile") + 1, 0,
+    { id:"locals", hint:"Öffne das Highlight „Meet the Locals“.", expect:"hl-locals", where:"Instagram · Highlight", title:"Meet the Locals", time:"Sa 18:12", concepts:["proof"], src:"Konzeptpapier S. 16", member:"Mateo sieht: Locals sind schon dabei.", others:"Lena stellt sich vor.", team:"Zeigt vor dem Launch, wer schon mitmacht.",
+      enter(){ S.view="profile"; S.story=null; },
+      async complete(live, sub){
+        if (live && sub===undefined){ S.story="locals"; for (S.frame=0; S.frame<3; S.frame++){ render(); await E.sleep(1300); } }
+        S.story=null; S.view="profile"; } });
+}
 E = SC.engine({ steps:STEPS, reset, render, extraLabel:"Mehr auf Instagram",
   finale:"<b>Ein Anwendungsfall, zwei Kanäle.</b> WhatsApp ist der private Raum, in dem Members sich verabreden. Instagram zeigt öffentlich, was dabei entsteht, erklärt die Schweiz und führt neue Leute zum Big Sunday.",
   lastLinks:`<a class="next" href="map.html" style="background:var(--red);color:var(--cream-2)">Zurück zur Map ›</a><a href="wochenende.html">Überblick</a>` });
