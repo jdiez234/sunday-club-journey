@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunday Club · WhatsApp-Demo</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/sc.css">
+<link rel="stylesheet" href="assets/demo.css">
+<style>
+/* ---------- WhatsApp-Oberfläche (nachgebaut, ohne echtes Konto) ---------- */
+.screen{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Inter,Arial,sans-serif;color:#111b21}
+.wa-head{position:relative;flex:none;display:flex;align-items:center;gap:10px;padding:6px 14px 10px;background:#f7f8fa;border-bottom:1px solid #e3e5e8}
+.wa-head .back{font-size:30px;line-height:1;color:#1FA855;width:22px;margin-top:-3px}
+.wa-head .av{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;overflow:hidden}
+.wa-head .nm{font-weight:700;font-size:16px;line-height:1.15}
+.wa-head .sub{font-size:12px;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
+.cav{background:#fff;border:1.5px solid #e3e5e8}
+.cav{padding:0;overflow:hidden}
+.gav{background:#E7F6EC;color:#1FA855;font-size:19px}
+/* Community-Übersicht */
+.home{flex:1;overflow:auto;background:#fff}
+.home .ch{padding:14px 18px 12px;display:flex;gap:12px;align-items:center;border-bottom:8px solid #f0f2f5}
+.home .ch .av{width:56px;height:56px;border-radius:14px}
+.home .ch .av{overflow:hidden}
+.home .ch b{font-size:19px;display:block}
+.home .ch span{font-size:13px;color:#667781}
+.grow{display:flex;gap:12px;align-items:center;padding:12px 18px;width:100%;text-align:left;border-bottom:1px solid #f0f2f5}
+.grow:hover{background:#f7f8fa}
+.grow .av{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none}
+.grow .mid{flex:1;min-width:0}
+.grow b{font-size:16px;display:flex;justify-content:space-between}
+.grow b small{font-size:12px;font-weight:500;color:#667781}
+.grow .pv{font-size:13.5px;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;justify-content:space-between;gap:8px;margin-top:2px}
+.badge{background:#1FA855;color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 6px;flex:none}
+.grow.unr .pv{color:#111b21;font-weight:600}
+.grow.unr b small{color:#1FA855}
+.tabbar{flex:none;display:flex;justify-content:space-around;padding:8px 0 22px;border-top:1px solid #e3e5e8;background:#f7f8fa;font-size:10.5px;color:#667781}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabbar span i{font-style:normal;font-size:19px}
+.tabbar span.on{color:#111b21;font-weight:700}
+/* Banner */
+.banner{position:absolute;left:10px;right:10px;top:48px;z-index:8;background:rgba(250,250,250,.97);border-radius:18px;padding:11px 14px;box-shadow:0 8px 30px rgba(0,0,0,.18);display:flex;gap:10px;text-align:left;animation:drop .4s ease}
+.banner .ic{width:36px;height:36px;border-radius:9px;background:#25D366;color:#fff;display:grid;place-items:center;font-size:20px;flex:none}
+.banner b{font-size:13.5px;display:block}
+.banner span{font-size:13px;line-height:1.3;color:#333;display:block}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+/* Chat */
+.chat{flex:1;overflow:auto;padding:10px 12px 14px;background:#efeae2;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px;display:flex;flex-direction:column;gap:5px;scroll-behavior:smooth}
+.day{align-self:center;background:#fff;color:#54656f;font-size:11.5px;font-weight:600;border-radius:8px;padding:4px 10px;margin:6px 0;box-shadow:0 1px .5px rgba(0,0,0,.08)}
+.sys{align-self:center;background:#FFF5C4;color:#54656f;font-size:12px;border-radius:8px;padding:6px 10px;text-align:center;max-width:90%;line-height:1.35}
+.msg{max-width:84%;background:#fff;border-radius:10px;padding:6px 9px 18px;position:relative;font-size:14.5px;line-height:1.36;box-shadow:0 1px .5px rgba(0,0,0,.13);align-self:flex-start;white-space:pre-line;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:#d9fdd3}
+.msg .who{text-align:left;padding:0;display:block;font-size:12.5px;font-weight:700;margin-bottom:1px;white-space:normal}
+.msg .tm{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#667781}
+.msg.me .tm::after{content:" ✓✓";color:#53bdeb}
+.msg .rx{position:absolute;left:10px;bottom:-12px;background:#fff;border-radius:999px;padding:1px 6px;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.msg.has-rx{margin-bottom:12px}
+.msg.pop{animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(10px) scale(.97);opacity:0}}
+.msg.star{box-shadow:0 0 0 2.5px #F2B230}
+.hi{background:#FFF1C2;border-radius:4px;padding:0 3px}
+.msg .imgs{display:grid;gap:3px;margin:-2px -5px 6px;border-radius:7px;overflow:hidden}
+.msg .imgs svg{display:block;width:100%;height:auto}
+/* Umfrage */
+.poll{white-space:normal;min-width:250px}
+.poll .q{font-weight:700;margin-bottom:2px}
+.poll .phint{font-size:12px;color:#667781;margin-bottom:6px}
+.opt{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;width:100%;text-align:left;padding:5px 2px;border-radius:6px}
+.opt:hover{background:rgba(0,0,0,.035)}
+.opt .cb{width:20px;height:20px;border-radius:50%;border:2px solid #8696a0;display:grid;place-items:center;font-size:12px;color:#fff}
+.opt.sel .cb{background:#1FA855;border-color:#1FA855}
+.opt .bar{grid-column:2/4;height:5px;border-radius:3px;background:#e9edef;position:relative;overflow:hidden;margin-top:-1px}
+.opt .bar i{position:absolute;inset:0 auto 0 0;background:#1FA855;border-radius:3px;transition:width .4s}
+.opt .c{font-size:13px;color:#54656f;font-weight:600}
+.opt .vt{grid-column:2/4;font-size:11.5px;color:#667781;margin-top:-2px}
+.react-btn{align-self:flex-start;margin:-2px 0 4px 6px;background:#fff;border-radius:999px;padding:4px 10px;font-size:15px;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.typing{align-self:flex-start;background:#fff;border-radius:10px;padding:8px 12px;font-size:12.5px;color:#667781;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8696a0;margin-left:3px;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+/* Eingabe */
+.chips{flex:none;display:flex;gap:6px;padding:6px 10px 0;background:#efeae2;flex-wrap:wrap}
+.chip{background:#fff;border:1.5px solid #1FA855;color:#0b7a3b;font-weight:600;font-size:13px;border-radius:999px;padding:6px 12px}
+.compose{flex:none;display:flex;align-items:flex-end;gap:8px;padding:8px 10px 24px;background:#f0f2f5}
+.compose .in{flex:1;background:#fff;border-radius:20px;padding:9px 14px;font-size:14.5px;line-height:1.35;min-height:38px;color:#111b21}
+.compose .in.ph{color:#8696a0}
+.compose .in .att{display:block;width:120px;border-radius:8px;overflow:hidden;margin-bottom:6px}
+.compose .in .att svg{display:block;width:100%;height:auto}
+.compose .send{width:40px;height:40px;border-radius:50%;background:#1FA855;color:#fff;display:grid;place-items:center;font-size:18px;flex:none}
+.compose .send:disabled{background:#b6c2c8}
+.evt{white-space:normal;border-left:4px solid #1FA855;background:#f0faf3;border-radius:6px;padding:7px 10px;margin-bottom:5px;display:flex;flex-direction:column;gap:1px;min-width:220px}
+.evt b{font-size:14.5px}.evt span{font-size:12.5px;color:#54656f}.evt .gg{color:#1FA855;font-weight:700;margin-top:3px}
+.wa-head .ttl{text-align:left;padding:0}
+.isheet{position:absolute;left:0;right:0;bottom:0;top:90px;z-index:9;background:#fff;border-radius:18px 18px 0 0;padding:18px 18px 26px;overflow:auto;animation:drop .3s ease;display:flex;flex-direction:column;gap:12px}
+.isheet h4{font-size:20px;font-weight:800}
+.isheet .lbl{font-size:11.5px;font-weight:700;color:#1FA855;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.isheet p,.isheet li{font-size:14px;line-height:1.4}
+.isheet ol{margin:0 0 0 20px}
+.isheet .box{background:#f0f2f5;border-radius:12px;padding:10px 13px}
+.homesec{font-size:12px;font-weight:700;color:#667781;padding:12px 18px 4px;text-transform:uppercase;letter-spacing:.04em}
+.adminonly{flex:none;padding:12px 16px 26px;background:#f0f2f5;text-align:center;font-size:13px;color:#667781}
+/* Profilkarte */
+.pdim{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:8}
+.psheet{position:absolute;left:0;right:0;bottom:0;z-index:9;background:#fff;border-radius:18px 18px 0 0;padding:22px 20px 30px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;animation:drop .3s ease}
+.psheet .pav{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:32px;font-weight:700;overflow:hidden}
+.psheet b{font-size:20px}
+.pint{background:#f0f2f5;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4;width:100%}
+.pint .pl{display:block;font-size:11px;color:#667781;margin-bottom:3px}
+.pgr{font-size:12.5px;color:#667781}
+.pok{margin-top:6px;color:#1FA855;font-weight:700;font-size:15px}
+/* Offline-Screen */
+.offline{flex:1;background:#16213E;color:#FBF3E6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;gap:12px}
+.offline .clock{font-size:64px;font-weight:300;letter-spacing:-.02em}
+.offline .ill{width:250px;border-radius:18px;overflow:hidden}
+.offline .ill svg{display:block;width:100%}
+.offline b{font-size:21px}
+.offline p{font-size:14px;line-height:1.45;color:#cfc6b8}
+.offline .sticker{color:var(--ink);font-size:13px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <section class="steps" aria-label="Schritte">
+    <div class="kick">Demo 1 von 2 · WhatsApp-Community (privat)</div>
+    <h1>Mateos Wochenende in WhatsApp</h1>
+    <p class="lead">Mateo ist seit dem Big Sunday in der Welcome Week Member. Tippe im Telefon – oder nutze die Pfeiltasten. Ein Tipp auf einen Namen zeigt das Profil, ein Tipp auf den Gruppennamen Beschreibung und Hausregeln. Ältere Nachrichten zeigen die Wochen davor.</p>
+    <ol id="steplist"></ol>
+    <div class="other"><a href="wochenende.html">‹ Überblick</a><a href="instagram.html">Zur Instagram-Demo ›</a></div>
+  </section>
+  <div class="phone" aria-label="WhatsApp-Nachbildung"><div class="screen" id="screen"></div></div>
+  <section class="explain" id="explain" aria-live="polite"></section>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/sc.js"></script>
+<script src="assets/refs.js"></script>
+<script src="assets/illus.js"></script>
+<script src="assets/engine.js"></script>
+<script>
+SC.header("whatsapp.html");
+const esc = SC.esc;
+const PEOPLE = {
+  team:{n:"Sunday Club Team",c:"#E8432E"}, lena:{n:"Lena",c:"#1F7A8C"}, jonas:{n:"Jonas",c:"#8E44AD"},
+  aiko:{n:"Aiko",c:"#C0392B"}, sofia:{n:"Sofia",c:"#D35400"}, me:{n:"Mateo",c:"#000"}
+};
+const GROUPS = {
+  ann:{n:"Announcements",cc:["commdesign"],ic:"📣",sub:"Sunday Club St. Gallen · Team & Local Hosts post"},
+  plans:{n:"Sunday Plans",cc:["graph"],ic:"🗓️",sub:"Sunday Club St. Gallen · Members make plans"},
+  qa:{n:"Q&A",cc:["moderation"],ic:"💬",sub:"Sunday Club St. Gallen · Questions & answers"},
+  dm:{n:"Sunday Club Team",ic:"",sub:"Direct message · confidential",dm:true}
+};
+/* Gruppenbeschreibungen mit Netiquette (SA F19–20, F24 „Netiquette in jeder Gruppenbeschreibung“, 3.1, 3.3; Hausregeln KP S. 15) */
+const INFO = {
+  ann:"One-to-many: the Sunday Drop every Saturday at 18:00, Big Sunday dates and recaps. Only the team and hosts post here – everyone can react and vote.",
+  plans:"Propose your own Sunday: What · When · Meeting point. Everyone can join, members can bring a buddy. Community Sundays are organised by members on their own responsibility.",
+  qa:"Ask anything about life in St. Gallen and Switzerland. Locals and members answer – no question is too small."
+};
+const RULES = ["Be respectful – no discrimination, no personal attacks","English is our common language","No ads","Photos of others only with their consent","Problems? Message the core team – confidentially"];
+let S, uid = 0, seen = new Set();
+function reset(){
+  S = {chat:"home", day:"Saturday", time:"18:00", msgs:{ann:[],plans:[],qa:[],dm:[]}, unread:{ann:0,plans:0,qa:0,dm:0},
+       lastDay:{}, banner:false, notif:null, draft:"", draftImg:null, chips:[], typing:null, polls:{}, info:null};
+  uid = 0; seed();
+}
+/* ---------- Verlauf vor dem Wochenende (illustrativ, Inhalte nach SA F3, F11, F18–20, F24, F28) ---------- */
+const WELCOME = `☀️ <b>Welcome to Sunday Club St. Gallen!</b>
+Great to meet you at the Big Sunday. Here's how it works:
+📣 <b>Announcements</b> – the Sunday Drop every Saturday at 18:00
+🗓️ <b>Sunday Plans</b> – propose your own Sunday, bring a buddy
+💬 <b>Q&A</b> – ask anything about life in Switzerland
+
+Our house rules: be respectful · English as our common language · no ads · photos of others only with consent · problems? Message us directly, confidentially.
+
+Feel free to introduce yourself: where you're from, since when you're in Switzerland and your favourite Sunday activity 🙂`;
+const DROP3 = `☀️ <b>SUNDAY DROP #03</b> · SAT 18:00
+1  Walk along Lake Constance
+2  Zmorge with Zopf – Swiss Sunday bread
+3  Rain? Textile Museum
+
+🗣 Swiss German word of the week: <b>Zopf</b> – the braided bread for Sunday breakfast.`;
+function seed(){
+  S.day="Welcome Week · Big Sunday"; S.time="17:40";
+  add("ann",{type:"sys", cc:["rules10"], text:"You joined via the QR code at the Big Sunday. Your phone number is only visible to admins and members of the same group."});
+  add("ann",{type:"sys", text:"📌 Pinned by Sunday Club Team"});
+  add("ann",{from:"team", cc:["governance"], text:WELCOME, rx:"👋 18"});
+  add("plans",{type:"sys", cc:["nudge"], text:"📌 Pinned: Propose a Sunday with What · When · Meeting point. Everyone can join – members can bring a buddy."});
+  S.day="Saturday · last week"; S.time="18:00";
+  add("ann",{from:"team", text:DROP3});
+  add("plans",{from:"sofia", time:"18:40", text:"Who's coming to mine for Zmorge tomorrow? 🥐 First time baking a Zopf – Lena gave me her recipe."});
+  add("plans",{type:"event", cc:["proof"], from:"sofia", time:"18:41", title:"Zmorge at Sofia's", when:"Sunday · 11:00", where:"Address shared with those going", going:"5 going"});
+  add("plans",{from:"lena", time:"18:52", text:"I'll bring jam from Appenzell 😄"});
+  add("plans",{from:"me", time:"19:10", text:"I'm in! 🙌"});
+  S.day="Sunday · last week";
+  add("plans",{from:"sofia", cc:["soc"], time:"15:20", img:"group", text:"Thanks for coming, everyone 🧡 The Zopf survived!", rx:"❤️ 5"});
+  S.day="Tuesday";
+  add("qa",{from:"jonas", time:"20:14", text:"Quick question: why wasn't anyone at the glass recycling on Sunday? 😅"});
+  add("qa",{from:"lena", cc:["jansen"], time:"20:31", text:"Sunday is a quiet day here – Sonntagsruhe 🤫 No glass recycling, no loud work, most shops closed. Saturday works!", rx:"🙏 3"});
+  S.day="Thursday";
+  add("qa",{from:"sofia", time:"12:05", text:"Any easy walks for beginners? No real hiking gear yet."});
+  add("qa",{from:"lena", time:"12:40", text:"Freudenberg! It's right above the city and the view over Lake Constance is amazing. Or a round at Drei Weieren 🌲"});
+  Object.keys(S.unread).forEach(k=>S.unread[k]=0);
+}
+function add(chat, m){
+  if (S.lastDay[chat] !== S.day){ S.msgs[chat].push({type:"day", text:S.day}); S.lastDay[chat] = S.day; }
+  m.id = m.id || "m" + (++uid); m.time = m.time || S.time;
+  S.msgs[chat].push(m);
+  if (S.chat !== chat && m.from !== "me") S.unread[chat]++;
+  return m;
+}
+const find = id => Object.values(S.msgs).flat().find(m => m.id === id);
+async function say(live, chat, who, text, extra){
+  if (live){ S.typing = {chat, who}; render(); await E.sleep(1150); S.typing = null; }
+  add(chat, Object.assign({from:who, text}, extra||{})); render();
+  if (live) await E.sleep(250);
+}
+function send(chat){
+  add(chat, {from:"me", text:S.draft, img:S.draftImg}); S.draft = ""; S.draftImg = null;
+}
+
+/* ---------- Inhalte (Pitch S. 5, 8 · SA F11; übersetzt ins Englische, Entscheidung 06.12.2026) ---------- */
+const DROP7 = `☀️ <b>SUNDAY DROP #04</b> · SAT 18:00
+<b>Tomorrow's on.</b>
+1  Zmorge at Gallusplatz
+2  Freudenberg at 13:00
+3  Rain? Textile Museum
+
+🗣 Swiss German word of the week: <b>Gipfeli</b> [GIP-FE-LI] – Swiss croissant. On Sundays from 8 at the Bahnhof-Beck.`;
+const DROP8 = `☀️ <b>SUNDAY DROP #05</b> · SAT 18:00
+1  Jass afternoon – learn the Swiss card game
+2  Walk around Drei Weieren
+3  <span class="hi">⭐ Tip from Mateo (Spain): Freudenberg – stay up there until sunset 🌅</span>
+
+🗣 Swiss German word of the week: <b>Zmorge</b> – a long Sunday breakfast.`;
+
+const STEPS = [
+  { id:"drop", hint:"Öffne die Gruppe „Announcements“ (oder tippe auf die Mitteilung).", expect:"open:ann",
+    enter(){ S.day="Saturday"; S.time="18:00"; S.chat="home";
+      add("ann",{from:"team", cc:["hook","choice"], text:DROP7});
+      S.polls.drop7 = add("ann",{type:"poll", key:"drop7", cc:["fogg"], from:"team", q:"Where are you joining tomorrow?", multi:true,
+        opts:[["Zmorge at Gallusplatz",5,"Lena, Sofia, Jonas +2"],["Freudenberg at 13:00",1,"Jonas"],["Textile Museum (if it rains)",1,""],["Not this time",2,""]], mine:[]});
+      S.banner = {g:"ann", t:"Sunday Club · Announcements", x:"Sunday Club Team: ☀️ SUNDAY DROP #04 – Tomorrow's on."}; },
+    async complete(){ S.banner=null; S.chat="ann"; S.unread.ann=0; } },
+  { id:"poll", hint:"Stimme in der Umfrage für „Zmorge“ und „Freudenberg“.", expect:"vote:drop7",
+    doneText:"Mateo sieht, wer sonst noch kommt. Er kann weitere Optionen antippen.",
+    enter(){ S.time="18:05"; S.chat="ann"; },
+    async complete(live, sub){ const p=S.polls.drop7; if (sub===undefined) p.mine=[0,1]; p.showWho=true; } },
+  { id:"plans", hint:"Die Eventvorlage ist schon ausgefüllt – tippe auf Senden.", expect:"send",
+    enter(){ S.time="18:20"; S.chat="plans";
+      S.draft="🥾 Freudenberg tomorrow · 13:00 · meet under the station clock. Anyone joining?"; },
+    async complete(live){ send("plans");
+      await say(live,"plans","lena","I'm in! 🙌 I know the way up.");
+      await say(live,"plans","jonas","+1! Can I bring a buddy? My flatmate isn't in the group yet.",{cc:["mass"]});
+      S.chips=[{id:"buddy", t:"Sure, bring them along! 👍"}];
+      if (!live) chip("buddy"); } },
+  { id:"qa", hint:"Tippe auf den Vorschlag „Invite Aiko to Zmorge“.", expect:"chip:invite",
+    enter(){ S.time="19:05"; S.chat="qa"; S.chips=[];
+      add("qa",{from:"aiko", text:"Hi everyone, I'm new here 👋 Where can I buy groceries on Sundays?", time:"18:58"});
+      add("qa",{from:"lena", cc:["firstweek"], text:"Welcome Aiko! The shops at the main station are open on Sundays 🙂", time:"19:03"});
+      S.chips=[{id:"invite", t:"Invite Aiko to Zmorge"}]; },
+    async complete(live){ S.chips=[];
+      S.draft="@Aiko we're doing Zmorge tomorrow at 10 at Gallusplatz – come along, you won't be on your own 😊"; send("qa"); render();
+      await say(live,"qa","aiko","That's so kind, thank you! I'll be there 😊"); } },
+  { id:"counter", hint:"Reagiere mit 👍 auf die Nachricht des Teams.", expect:"react:counter",
+    enter(){ S.day="Sunday"; S.time="09:00"; S.chat="ann";
+      Object.assign(S.polls.drop7.opts[0], {1:7, 2:"Lena, Sofia, Jonas, Aiko +3"});
+      add("ann",{id:"counter", cc:["proof"], from:"team", text:"☕ Zmorge at 10: already <b>8 in, including 3 Locals</b>. Feel free to drop by!"});
+      S.notif = {t:"Event reminder · Sunday Club", x:"Zmorge at Gallusplatz starts in 1 hour – see you soon! (Reminders can be turned off anytime.)"}; },
+    async complete(){ find("counter").rx="👍"; S.notif=null; } },
+  { id:"sunday", hint:null, time:"So 10:00",
+    enter(){ S.time="10:00"; S.chat="offline"; S.notif=null; },
+    async complete(){} },
+  { id:"recap", hint:"Erlaube in der Umfrage, dass die Fotos auf Instagram erscheinen.", expect:"vote:consent",
+    doneText:"Nur Fotos mit Zustimmung aller Abgebildeten gehen auf Instagram.",
+    enter(){ S.time="18:30"; S.chat="ann";
+      add("ann",{from:"team", cc:["storytelling"], imgs:["zmorge","group"], text:"12 people, 7 countries, one Zmorge. The new Drop arrives next Saturday. ☀️"});
+      S.polls.consent = add("ann",{type:"poll", key:"consent", cc:["defaults"], from:"team", q:"📸 May we post these photos on Instagram?", sub:"We only post a photo if everyone in it says yes.", multi:false,
+        opts:[["Yes, fine with me",6,""],["Please don't post me",0,""]], mine:[]}); },
+    async complete(live, sub){ const p=S.polls.consent; if (sub===undefined) p.mine=[0]; } },
+  { id:"share", hint:"Foto und Tipp sind vorbereitet – tippe auf Senden.", expect:"send",
+    enter(){ S.time="19:00"; S.chat="plans"; S.chips=[];
+      S.draft="Freudenberg was amazing 🌄 Tip: stay up there until sunset! Thanks @Lena for showing us the way."; S.draftImg="mountain"; },
+    async complete(live){ const m = add("plans",{from:"me", cc:["recip"], text:S.draft, img:S.draftImg}); S.draft=""; S.draftImg=null; render();
+      if (live) await E.sleep(700); m.rx="❤️ 2"; render();
+      await say(live,"plans","lena","So glad you came! Same time next Sunday? 😄");
+      await say(live,"plans","jonas","Count me in – and my flatmate too!"); } },
+  { id:"drop2", hint:null, time:"Sa +1 Woche",
+    enter(){ S.day="Saturday · one week later"; S.time="18:00"; S.chat="ann";
+      add("ann",{from:"team", cc:["ikea"], text:DROP8, star:true}); },
+    async complete(){} },
+  { id:"host", extra:true, time:"Mitte Nov.", where:"WhatsApp · Nachricht vom Core Team", title:"Einladung zum Local Host",
+    member:"Mateo war an drei Big Sundays und hat einen eigenen Community Sunday organisiert. Das Team fragt ihn persönlich, ob er mitorganisieren möchte.",
+    others:"Keine Punkte, kein Ranking: Die Rolle wächst mit dem, was man beiträgt. Local Hosts sind Vorbilder für neue Members.",
+    team:"Lädt zum Kennenlerngespräch ein und organisiert den ersten Big Sunday mit dem neuen Local Host. Nach dem ersten Community Sunday als Host: Sticker „Local Host“ vor allen am Big Sunday, Vorstellung im Highlight „Local Hosts“.",
+    concepts:["roles","ikea"], src:"SA F19–20, F24 (Upgrade zum Local Host) · VL02 F13–15", tags:["wieder"],
+    hint:"Öffne die Nachricht vom Team und tippe auf „Yes, let's talk!“.", expect:"chip:host", openHint:"dm",
+    doneText:"Nächster Schritt: Kennenlerngespräch, dann der erste Big Sunday als Local Host mit dem Core Team.",
+    enter(){ S.day="Mid-November"; S.time="12:15"; S.chat="home"; S.chips=[];
+      add("dm",{from:"team", cc:["roles"], text:"Hi Mateo 👋 You've been to three Big Sundays and organised your own Community Sunday – thank you! Would you like to become a Local Host and organise the next Big Sunday with us? We'd start with a short chat over coffee. No pressure 🙂"});
+      S.chips=[{id:"host", t:"Yes, let's talk! 🙌"}];
+      S.banner = {g:"dm", t:"Sunday Club Team", x:"Hi Mateo 👋 Would you like to become a Local Host?"}; },
+    async complete(live){ S.banner=null; S.chat="dm"; S.unread.dm=0; S.chips=[]; S.draft="Yes, let's talk! 🙌"; send("dm"); render();
+      await say(live,"dm","team","Great! 🎉 We'll bring the event template and plan the next Big Sunday together. After that you can host on your own."); } },
+  { id:"still", extra:true, time:"Semesterende", where:"WhatsApp · Announcements", title:"Noch in St. Gallen?",
+    member:"Mateos Austauschsemester endet. In der Semesterumfrage gibt er an, dass er wegzieht.",
+    others:"Wer weggezogen ist, wird Alumni: bleibt in Announcements, empfiehlt den Club weiter und kann vom Team gezielt gefragt werden.",
+    team:"Fragt zweimal im Jahr per Umfrage nach. Niemand wird allein wegen Inaktivität entfernt.",
+    concepts:["roles","brand"], src:"SA F19–20, F24 (Alumni) · VL02 F15", tags:[],
+    hint:"Beantworte die Umfrage „Are you still around in St. Gallen?“.", expect:"vote:still",
+    doneText:"Wer bleibt, bleibt Member. Wer wegzieht, wird Alumni und liest weiter mit.",
+    enter(){ S.day="End of semester"; S.time="18:00"; S.chat="ann"; S.chips=[]; S.banner=null;
+      S.polls.still = add("ann",{type:"poll", key:"still", cc:["roles"], from:"team", q:"Are you still around in St. Gallen?", sub:"Semester check – so we know who's here next term.", multi:false,
+        opts:[["Yes, still here",31,""],["I've moved away",12,""]], mine:[]}); },
+    async complete(live, sub){ const p=S.polls.still; if (sub===undefined) p.mine=[1];
+      add("ann",{type:"sys", text: p.mine[0]===1 ? "You're now Sunday Club Alumni 🧡 You stay in Announcements – come back for a Sunday anytime." : "Great – see you next Sunday! ☀️"}); } }
+];
+
+function chip(id){
+  if (id === "buddy"){ S.chips = []; S.draft = "Sure, bring them along! 👍"; send("plans"); render(); return; }
+  if (E.cur().expect === "chip:" + id && !E.done) E.act();
+}
+
+/* ---------- Rendering ---------- */
+const scr = document.getElementById("screen");
+/* Freiwillige Kurzvorstellung (SA F19–20, F24: Herkunft, seit wann in der Schweiz, Lieblings-Sonntagsaktivität; Personas SA F10) */
+const INTRO = { lena:"From Appenzell · Local, studying at HSG · Favourite Sunday: hiking – I know every trail around here.",
+  sofia:"From Milan · Exchange semester at HSG since September · Favourite Sunday: a long lunch with friends.",
+  aiko:"From Tokyo · in St. Gallen for my Master's at HSG · Favourite Sunday: something calm, ideally outdoors.",
+  team:"The Sunday Club core team. Questions or problems? Message us directly – confidentially." };
+function status(){ return `<div class="status" style="${S.chat==="offline"?"color:#FBF3E6;background:#16213E":""}"><span>${esc(S.time)}</span><span class="isl"></span><span class="ic">●●● <i></i></span></div>`; }
+function msgHTML(m, chat){
+  if (m.type==="day") return `<div class="day">${esc(m.text)}</div>`;
+  if (m.type==="sys") return `<div class="sys" style="position:relative">${esc(m.text)}${SC.ctag(m.cc)}</div>`;
+  const P = PEOPLE[m.from], me = m.from==="me", isNew = !seen.has(m.id);
+  const who = me ? "" : `<button class="who" data-prof="${m.from}" style="color:${P.c}">${esc(P.n)}</button>`;
+  let body;
+  if (m.type==="event"){
+    body = `<div class="evt"><b>📅 ${esc(m.title)}</b><span>${esc(m.when)}</span><span>${esc(m.where)}</span><span class="gg">✓ ${esc(m.going)}</span></div>`;
+  } else if (m.type==="poll"){
+    const tot = m.opts.reduce((a,o,i)=>a+o[1]+(m.mine.includes(i)?1:0),0)||1;
+    body = `<div class="poll"><div class="q">${esc(m.q)}</div><div class="phint">${m.sub?esc(m.sub):(m.multi?"Select one or more":"Select one")}</div>
+      ${m.opts.map((o,i)=>{ const sel=m.mine.includes(i), n=o[1]+(sel?1:0);
+        const vt = (m.showWho||sel) && (o[2]||sel) ? `<span class="vt">${sel?"You"+(o[2]?", ":""):""}${esc(o[2])}</span>`:"";
+        return `<button class="opt${sel?" sel":""}" data-poll="${m.key}" data-i="${i}"><span class="cb">${sel?"✓":""}</span><span>${esc(o[0])}</span><span class="c">${n}</span><span class="bar"><i style="width:${Math.round(n/tot*100)}%"></i></span>${vt}</button>`;}).join("")}</div>`;
+  } else {
+    const imgs = m.imgs ? `<div class="imgs" style="grid-template-columns:repeat(${m.imgs.length},1fr)">${m.imgs.map(k=>SC.illus[k]).join("")}</div>` : "";
+    const one = m.img ? `<div class="imgs">${SC.illus[m.img]}</div>` : "";
+    body = imgs + one + m.text;
+  }
+  return `<div class="msg${me?" me":""}${m.rx?" has-rx":""}${isNew?" pop":""}${m.star?" star":""}" data-id="${m.id}">${SC.ctag(m.cc, me?"right:auto;left:6px":"")}${who}${body}<span class="tm">${esc(m.time)}</span>${m.rx?`<span class="rx">${m.rx}</span>`:""}</div>`
+    + (m.id==="counter" && !m.rx ? `<button class="react-btn" data-react="counter">👍 ❤️ 😂 😮</button>` : "");
+}
+function render(){
+  const cur = E && E.cur ? E.cur() : {};
+  let h = status();
+  if (S.chat==="home"){
+    const last = g => { const ms=S.msgs[g].filter(m=>m.from); const m=ms[ms.length-1]; if(!m) return ["",""];
+      const t = m.type==="poll" ? "📊 "+m.q : m.text.replace(/<[^>]+>/g,"").split("\n")[0];
+      return [(m.from==="me"?"You: ":m.from==="team"?(g==="dm"?"":"Team: "):PEOPLE[m.from].n.split(" ")[0]+": ")+t, m.time]; };
+    h += `<div class="wa-head" style="border:0"><span class="nm" style="font-size:26px;font-weight:800">Communities</span></div>
+      <div class="home"><div class="ch"><span class="av cav">${SC.mark}</span><span><b>Sunday Club St. Gallen</b><span>Community · 3 groups</span></span></div>
+      ${Object.entries(GROUPS).filter(([g,G])=>!G.dm || S.msgs[g].length).map(([g,G])=>{ const [pv,t]=last(g), u=S.unread[g];
+        return `${G.dm?`<div class="homesec">Chats</div>`:""}<button class="grow${u?" unr":""}${(cur.expect==="open:"+g||cur.openHint===g&&!E.done&&S.chat==="home")?" tap":""}" data-open="${g}"><span class="av ${G.dm?"cav":"gav"}">${G.dm?SC.mark:G.ic}</span><span class="mid"><b>${G.n}<small>${esc(t||"")}</small></b><span class="pv"><span style="overflow:hidden;text-overflow:ellipsis">${esc(pv||"No messages yet")}</span>${u?`<span class="badge">${u}</span>`:""}</span></span></button>`;}).join("")}
+      </div><div class="tabbar"><span><i>◎</i>Updates</span><span><i>☏</i>Calls</span><span class="on"><i>👥</i>Communities</span><span><i>💬</i>Chats</span></div>`;
+    if (S.banner) h += `<button class="banner" data-open="${S.banner.g}"><span class="ic">✆</span><span><b>${esc(S.banner.t)}</b><span>${esc(S.banner.x)}</span></span></button>`;
+  } else if (S.chat==="offline"){
+    h += `<div class="offline"><div class="clock">10:00</div><div class="ill">${SC.illus.zmorge}</div>
+      <b>Phone away. Sunday happens offline.</b>
+      <p>Zmorge at Gallusplatz with 8 people, including Aiko. At 13:00 four more join for the walk up the Freudenberg with Lena and Jonas.</p>
+      <span class="sticker gold">Sunntig = Sunday</span></div>`;
+  } else {
+    const G = GROUPS[S.chat];
+    h += `<div class="wa-head"><button class="back" data-open="home" aria-label="Back">‹</button><span class="av ${G.dm?"cav":"gav"}">${G.dm?SC.mark:G.ic}</span><button class="ttl" ${G.dm?"":`data-info="${S.chat}"`}><span class="nm">${G.n}</span><span class="sub" style="display:block">${G.sub}</span></button>${SC.ctag(G.cc,"top:auto;bottom:-10px;right:10px")}</div>`;
+    h += `<div class="chat" id="chat">${S.msgs[S.chat].map(m=>msgHTML(m,S.chat)).join("")}
+      ${S.typing && S.typing.chat===S.chat ? `<div class="typing">${PEOPLE[S.typing.who].n} is typing<i></i><i></i><i></i></div>`:""}</div>`;
+    if (S.chat==="ann") h += `<div class="adminonly">Only admins and hosts can send messages</div>`;
+    else {
+      if (S.chips.length) h += `<div class="chips">${S.chips.map(c=>`<button class="chip${cur.expect==="chip:"+c.id?" tap":""}" data-chip="${c.id}">${esc(c.t)}</button>`).join("")}</div>`;
+      h += `<div class="compose"><div class="in${S.draft?"":" ph"}">${S.draftImg?`<span class="att">${SC.illus[S.draftImg]}</span>`:""}${S.draft?esc(S.draft):"Message"}</div>
+        <button class="send${cur.expect==="send"&&S.draft?" tap":""}" data-send ${S.draft?"":"disabled"} aria-label="Send">➤</button></div>`;
+    }
+  }
+  if (S.prof){ const P=PEOPLE[S.prof], I=INTRO[S.prof];
+    h += `<div class="pdim" data-closeprof></div><div class="psheet"><span class="pav" style="background:${P.c}">${S.prof==="team"?SC.mark:esc(P.n[0])}</span><b>${esc(P.n)}</b>
+      <div class="pint">${I?`<span class="pl">Short intro · shared voluntarily when joining</span>${esc(I)}`:`<span class="pl">No intro shared</span>Profile details are voluntary.`}</div>
+      <div class="pgr">Groups in common: Announcements · Sunday Plans · Q&amp;A</div><button class="pok" data-closeprof>Close</button></div>`; }
+  if (S.info){ const G=GROUPS[S.info];
+    h += `<div class="pdim" data-closeinfo></div><div class="isheet"><h4>${G.ic} ${G.n}</h4>
+      <div><div class="lbl">Description</div><p>${esc(INFO[S.info])}</p></div>
+      <div class="box"><div class="lbl">House rules</div><ol>${RULES.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>
+      <div class="box"><div class="lbl">Privacy</div><p>🔒 Your phone number is hidden from the community. Only admins and members of the same group can see it. Profile intros are voluntary.</p></div>
+      <div><div class="lbl">Community</div><p>Sunday Club St. Gallen · Announcements · Sunday Plans · Q&amp;A<br>Admins: Sunday Club core team</p></div>
+      <button class="pok" data-closeinfo>Close</button></div>`; }
+  if (S.notif) h += `<div class="banner" style="pointer-events:none"><span class="ic" style="background:#E8432E">⏰</span><span><b>${esc(S.notif.t)}</b><span>${esc(S.notif.x)}</span></span></div>`;
+  scr.innerHTML = h;
+  // Tipp-Ziele im Telefon markieren
+  if (cur.expect && cur.expect.startsWith("vote:") && !E.done){
+    const key = cur.expect.slice(5);
+    scr.querySelectorAll(`.opt[data-poll="${key}"]`).forEach((o,i)=>{ if((key==="drop7"&&i<2)||(key==="consent"&&i===0)||(key==="still"&&i===1)) o.classList.add("tap"); });
+  }
+  if (cur.expect==="react:counter" && !E.done) scr.querySelector("[data-react]")?.classList.add("tap");
+  Object.values(S.msgs).flat().forEach(m=>m.id&&seen.add(m.id));
+  const c = scr.querySelector("#chat");
+  if (c){ c.style.scrollBehavior="auto"; c.scrollTop = c.scrollHeight;
+    const t = scr.querySelector(".chat .tap");
+    if (t){ const tr=t.getBoundingClientRect(), cr=c.getBoundingClientRect(), k=cr.height/c.clientHeight||1;
+      if (tr.top<cr.top || tr.bottom>cr.bottom) c.scrollTop += (tr.top-cr.top)/k - 70; } }
+}
+
+/* ---------- Bedienung im Telefon ---------- */
+scr.addEventListener("click", e=>{
+  const pf = e.target.closest("[data-prof]"); if (pf){ S.prof = pf.dataset.prof; return render(); }
+  if (e.target.closest("[data-closeprof]")){ S.prof = null; return render(); }
+  const inf = e.target.closest("[data-info]"); if (inf){ S.info = inf.dataset.info; return render(); }
+  if (e.target.closest("[data-closeinfo]")){ S.info = null; return render(); }
+  const o = e.target.closest("[data-open]");
+  if (o){ const g=o.dataset.open;
+    if (E.cur().expect==="open:"+g && !E.done) return E.act();
+    S.chat = g; S.banner=null; if (g!=="home") S.unread[g]=0; return render(); }
+  const opt = e.target.closest(".opt");
+  if (opt){ const p = S.polls[opt.dataset.poll], i=+opt.dataset.i;
+    if (p.key==="drop7" && E.cur().id==="drop") return;
+    if (p.multi){ p.mine = p.mine.includes(i) ? p.mine.filter(x=>x!==i) : [...p.mine,i]; } else p.mine=[i];
+    if (E.cur().expect==="vote:"+p.key && !E.done) return E.act(i);
+    return render(); }
+  if (e.target.closest("[data-send]") && S.draft){ if (E.cur().expect==="send" && !E.done) return E.act(); send(S.chat); return render(); }
+  const ch = e.target.closest("[data-chip]"); if (ch) return chip(ch.dataset.chip);
+  if (e.target.closest("[data-react]") && E.cur().expect==="react:counter" && !E.done) return E.act();
+});
+
+reset();
+const E = SC.engine({ steps:STEPS, reset(){ reset(); seen = new Set(); }, render,
+  extraLabel:"Später im Semester",
+  finale:"<b>Ein ganzer Lebenszyklus.</b> Vom QR-Code am Big Sunday über Drops und eigene Sonntage bis zur Local-Host-Einladung und zum Alumni-Status. Mateo bleibt verbunden – und mit der nächsten Kohorte beginnt der Kreis neu.",
+  lastLinks:`<a class="next" href="instagram.html" style="background:var(--red);color:var(--cream-2)">Weiter zu Instagram ›</a><a href="map.html">Zur Map</a>` });
+</script>
+<script src="assets/bridge.js"></script>
+</body>
+</html>

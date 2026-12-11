@@ -1,0 +1,61 @@
+/* Gemeinsames Layout der Kanal-Demos: Schrittliste · Telefon · Erklärung */
+.steps{position:absolute;left:32px;top:92px;width:400px;bottom:24px;display:flex;flex-direction:column}
+.steps h1{font-size:30px;font-weight:900;letter-spacing:-.03em;line-height:1.02;margin:6px 0 6px}
+.steps .lead{font-size:14.5px;color:var(--ink-2);line-height:1.4;margin-bottom:14px}
+.steps ol{list-style:none;display:flex;flex-direction:column;gap:5px;overflow:auto}
+.steps li button{width:100%;display:grid;grid-template-columns:92px 1fr 22px;align-items:center;gap:10px;text-align:left;padding:8px 12px;border-radius:10px;border:1.5px solid transparent}
+.steps li button:hover{background:rgba(22,33,62,.06)}
+.steps li .t{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+.steps li .n{font-size:15px;font-weight:700;line-height:1.2}
+.steps li .ok{font-size:14px;color:#2E7A4C;font-weight:900;text-align:right}
+.steps li.cur button{background:var(--paper);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.steps li.cur .t{color:var(--red)}
+.steps li.later .n{color:var(--muted)}
+.steps .other{margin-top:auto;padding-top:12px;display:flex;gap:8px}
+.steps .other a{font-weight:800;font-size:14px;text-decoration:none;padding:9px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--paper)}
+
+.phone{position:absolute;left:478px;top:88px;width:396px;height:800px;border-radius:52px;background:#0d0e10;padding:12px;box-shadow:0 30px 60px -20px rgba(22,33,62,.55)}
+.screen{position:relative;width:100%;height:100%;border-radius:41px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.status{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:6px 28px 0 34px;font-weight:700;font-size:15px;position:relative;z-index:5}
+.status .isl{position:absolute;left:50%;top:9px;width:110px;height:30px;margin-left:-55px;background:#0d0e10;border-radius:20px}
+.status .ic{display:flex;gap:6px;align-items:center;font-size:12px}
+.status .ic i{display:inline-block;width:24px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative}
+.status .ic i::after{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1px}
+
+.explain{position:absolute;left:916px;top:92px;width:652px;bottom:24px;display:flex;flex-direction:column}
+.explain .where{font-family:var(--mono);font-size:12px;letter-spacing:.1em;font-weight:600;color:var(--red);text-transform:uppercase}
+.explain h2{font-size:40px;font-weight:900;letter-spacing:-.03em;line-height:1.02;margin:8px 0 18px}
+.explain .rows{gap:10px}
+.explain .row{grid-template-columns:150px 1fr;padding:14px 16px}
+.explain .row span{font-size:17px}
+.todo{display:flex;align-items:center;gap:14px;margin-top:6px;padding:14px 16px;border-radius:12px;background:var(--gold);border:2px solid var(--ink);font-weight:800;font-size:16.5px;line-height:1.3}
+.todo .pulse{flex:none;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(232,67,46,.6);animation:pl 1.4s infinite}
+.todo.done{background:#DDEFD9}
+.todo.done .pulse{background:#2E7A4C;animation:none}
+@keyframes pl{70%{box-shadow:0 0 0 12px rgba(232,67,46,0)}100%{box-shadow:0 0 0 0 rgba(232,67,46,0)}}
+.explain .nav{display:flex;gap:10px;margin-top:auto;padding-top:14px;align-items:center}
+.explain .nav button,.explain .nav a{white-space:nowrap;font-weight:800;font-size:15.5px;padding:12px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);text-decoration:none}
+.explain .nav .next{background:var(--red);color:var(--cream-2);box-shadow:3px 3px 0 var(--ink)}
+.explain .nav .next:disabled{opacity:.45;box-shadow:none;cursor:default}
+.explain .nav .src{margin-left:auto;max-width:250px;text-align:right}
+.tconcepts{margin-top:14px;gap:8px;flex-wrap:wrap;flex:0 1 auto;min-height:0;overflow:auto;align-content:flex-start}
+.tconcepts .concept{flex:1 1 300px;margin:0;padding:10px 12px}
+.tconcepts .concept p{font-size:13px}
+body.team .explain h2{font-size:32px;margin-bottom:10px}
+body.team .explain .row{padding:9px 14px}
+body.team .explain .row span{font-size:15px}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:5px;margin-right:6px;letter-spacing:.05em}
+.tag.austausch{background:#DDEFD9;color:#1F5C38}.tag.wieder{background:#FBD9D6;color:#9A1510}
+/* Hervorhebung im Telefon: hier tippen */
+.tap{position:relative;outline:3px solid var(--red)!important;outline-offset:2px;border-radius:10px;animation:tapg 1.4s infinite}
+@keyframes tapg{50%{outline-color:rgba(232,67,46,.25)}}
+.fin{margin-top:16px;padding:16px 18px;border-radius:12px;background:var(--ink);color:var(--cream);font-size:16px;line-height:1.4}
+.fin b{color:var(--gold)}
+
+.steps li.sep{font-family:var(--mono);font-size:11px;letter-spacing:.12em;font-weight:600;color:var(--red);text-transform:uppercase;padding:10px 12px 2px;border-top:1.5px dashed var(--line);margin-top:4px}
+
+/* ---------- Reise-Modus: Seite eingebettet in index.html (?embed=1) ---------- */
+html.embed body,html.embed #stage{background:transparent}
+html.embed .top,html.embed .steps,html.embed .explain,html.embed .drawer,html.embed .scrim{display:none!important}
+html.embed .phone{left:236px;top:80px}
+html.embed .tap{animation:none;outline-color:rgba(232,67,46,.55)!important}

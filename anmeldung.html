@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunday Club · Anmeldung</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/sc.css">
+<link rel="stylesheet" href="assets/demo.css">
+<style>
+/* Flow-Liste links: Kanal statt Uhrzeit, Pfeile dazwischen */
+.steps ol{gap:0}
+.steps li:not(.sep)+li:not(.sep)::before{content:"↓";display:block;text-align:left;padding-left:44px;font-weight:900;color:var(--red);font-size:13px;line-height:14px}
+.steps li .t{font-size:10.5px}
+.steps .branch{margin-top:12px;font-size:12.5px;line-height:1.4;color:var(--ink-2);padding:9px 12px;border:1.5px dashed var(--line);border-radius:10px}
+.steps .branch b{color:var(--ink)}
+
+/* Telefon-Bildschirme */
+.screen{background:#fff;color:#111}
+.scr{flex:1;min-height:0;overflow:auto;position:relative}
+.url{flex:none;margin:0 14px 8px;padding:7px 12px;border-radius:10px;background:#f1f1f3;font-size:12.5px;color:#555;text-align:center}
+.url b{color:#111;font-weight:600}
+.navy{background:var(--ink);color:#fff;display:flex;justify-content:center;padding:14px 0}
+.navy img{width:86px;height:86px;border-radius:14px;object-fit:cover}
+.mcf{background:var(--cream-2);padding:18px 20px 26px;position:relative}
+.mcf .bar{width:38px;height:5px;border-radius:3px;background:var(--gold);margin-bottom:10px}
+.mcf h3{font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.mcf p.l{font-size:13.5px;line-height:1.4;color:#333;margin:8px 0 12px}
+.mcf label{display:block;font-size:12.5px;font-weight:700;margin:9px 0 4px;position:relative}
+.mcf label i{font-style:normal;font-weight:500;color:#777}
+.mcf input[type=text],.mcf input[type=email],.mcf select{width:100%;font:inherit;font-size:13.5px;padding:8px 10px;border:1.5px solid #c9c2b6;border-radius:8px;background:#fff;color:#111}
+.mcf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcf .radio,.mcf .chk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;margin:4px 0}
+.mcf .chk{align-items:flex-start;line-height:1.35;position:relative}
+.mcf .chk input,.mcf .radio input{width:16px;height:16px;flex:none;accent-color:var(--red);margin-top:1px}
+.mcf .chk u{text-decoration:underline}
+.mcf .err{color:#B8170F;font-size:12px;font-weight:700;margin-top:8px;min-height:15px}
+.btnr{display:block;width:100%;margin-top:6px;background:var(--red);color:#fff;font-weight:800;font-size:16px;border-radius:10px;padding:12px;text-align:center;position:relative}
+.mcf .small{text-align:center;font-size:12px;color:#555;margin-top:8px}
+.mcf .ok{padding:6px 0}
+.btnig{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:14px}
+.demo-note{font-size:11px;color:#777;text-align:center;margin-top:10px;padding:0 14px}
+
+/* Instagram-Profil (verkürzt) */
+.igh{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 8px;font-weight:800;font-size:17px}
+.igp{display:flex;gap:16px;align-items:center;padding:4px 16px}
+.igp img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #ddd}
+.igp .st{display:flex;gap:16px;text-align:center;font-size:12.5px}
+.igp .st b{display:block;font-size:16px}
+.igbio{padding:8px 16px;font-size:13.5px;line-height:1.4;position:relative}
+.igbio .cat{color:#737373}
+.iglink{color:#00376b;font-weight:700;display:inline-block;margin-top:2px;position:relative}
+.iggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:10px}
+.iggrid div{aspect-ratio:1;display:flex;align-items:flex-end;padding:6px;font-size:10px;font-weight:800;line-height:1.1}
+
+/* Mail */
+.mailh{padding:4px 16px 10px;border-bottom:1px solid #eee;font-size:13px;line-height:1.45;position:relative}
+.mailh b{font-size:17px;display:block;margin-bottom:4px}
+.mailh span{color:#777}
+.bann{background:var(--ink);color:#fff;padding:18px 18px 16px;display:grid;grid-template-columns:74px 1fr;gap:14px;align-items:center}
+.bann img{width:74px;height:74px;border-radius:12px;object-fit:cover}
+.bann .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gold)}
+.bann h4{font-size:25px;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+.bann h4 em{font-style:normal;color:var(--gold)}
+.bann small{display:block;font-size:12px;opacity:.85;margin-top:4px}
+.mailb{padding:16px 18px;background:var(--cream-2)}
+.mailb h5{font-size:17px;font-weight:800;line-height:1.2}
+.mailb p{font-size:13.5px;line-height:1.45;color:#333;margin:6px 0 12px}
+
+/* Eventfrog */
+.ef{padding:0 0 20px}
+.ef .hero{height:120px;background:linear-gradient(135deg,var(--gold),var(--red));display:flex;align-items:flex-end;padding:12px 16px;color:#fff;font-weight:900;font-size:13px;letter-spacing:.06em}
+.ef .in{padding:14px 16px}
+.ef h5{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.ef .meta{font-size:13px;color:#444;line-height:1.5;margin:6px 0 10px}
+.ef .going{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#333;margin-bottom:12px;position:relative}
+.ef .going i{display:inline-flex}
+.ef .going i span{width:22px;height:22px;border-radius:50%;border:2px solid #fff;margin-left:-6px;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;font-style:normal}
+.ef .tk{border:1.5px solid #ddd;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;margin-bottom:8px}
+.ef .tk small{display:block;color:#777;font-size:11.5px;margin-top:2px}
+.ef .tk>b{white-space:nowrap;margin-left:10px}
+.ef .fld{border:1px solid #dbdbdb;border-radius:10px;padding:9px 12px;font-size:13.5px;margin-bottom:8px;display:flex;justify-content:space-between}
+.ef .fld span{color:#737373}
+.ticket{margin:18px 16px;border:2px dashed var(--ink);border-radius:16px;padding:18px;text-align:center;background:var(--cream-2)}
+.ticket b{font-size:40px;display:block}
+.ticket p{font-size:17px;font-weight:800;margin-top:6px}
+.ticket small{display:block;font-size:12.5px;color:#555;margin-top:6px;line-height:1.4}
+
+/* Kamera */
+.cam{flex:1;background:#1b1b1d;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;color:#fff}
+.card{background:var(--cream-2);color:var(--ink);border-radius:14px;padding:16px 18px 14px;text-align:center;transform:rotate(-3deg);box-shadow:0 20px 40px rgba(0,0,0,.5);position:relative}
+.card .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--red);font-weight:600}
+.card h6{font-size:16px;font-weight:900;margin:4px 0 8px}
+.card svg{width:170px;height:170px;display:block;margin:0 auto}
+.card small{display:block;font-size:11px;margin-top:6px;color:var(--ink-2)}
+.vf{position:absolute;width:250px;height:250px;left:50%;top:50%;margin:-150px 0 0 -125px;pointer-events:none}
+.vf i{position:absolute;width:34px;height:34px;border:4px solid #fff}
+.vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 10px}
+.vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.scanline{position:absolute;left:10px;right:10px;height:3px;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:scan 1.2s ease-in-out infinite alternate}
+@keyframes scan{from{top:8px}to{top:238px}}
+.qrpill{position:absolute;left:18px;right:18px;top:62px;background:rgba(255,255,255,.96);color:#111;border-radius:14px;padding:11px 14px;font-size:13px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.qrpill b{display:block;font-size:14px}
+.camhint{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-size:13px;opacity:.8}
+.shutter{position:absolute;bottom:70px;left:50%;margin-left:-34px;width:68px;height:68px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.25)}
+
+/* WhatsApp-Einladung */
+.wai{flex:1;display:flex;flex-direction:column;background:#fff}
+.wai .top2{background:#f7f7f7;padding:6px 16px 10px;font-size:15px;font-weight:700;display:flex;gap:10px;align-items:center;border-bottom:1px solid #e5e5e5}
+.wai .cen{text-align:center;padding:22px 20px 10px}
+.wai .cen img{width:92px;height:92px;border-radius:22px;object-fit:cover}
+.wai .cen h5{font-size:22px;font-weight:800;margin-top:10px}
+.wai .cen p{font-size:13px;color:#667;margin-top:4px;line-height:1.4}
+.wai .grp{margin:8px 16px 0;border-top:1px solid #eee}
+.wai .grp div{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee;font-size:14px;font-weight:600}
+.wai .grp div i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:17px;background:#e7f6ec}
+.wai .grp div small{display:block;font-weight:400;color:#777;font-size:12px}
+.btnw{display:block;margin:16px;background:#1FA855;color:#fff;font-weight:800;font-size:16px;border-radius:999px;padding:13px;text-align:center;position:relative}
+.joined{margin:14px 16px;padding:12px 14px;border-radius:12px;background:#e7f6ec;font-size:13.5px;line-height:1.45}
+.joined b{display:block;font-size:15px}
+
+/* Mailchimp-Dashboard in der Erklärspalte */
+.mc{margin-top:12px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);flex:none;position:relative}
+.mch{border-radius:11px 11px 0 0;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);padding:8px 14px;font-size:13.5px;font-weight:700}
+.mch .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gold);font-weight:600}
+.mch .bd{margin-left:auto;background:var(--gold);color:var(--ink);font-size:11px;font-weight:800;padding:3px 9px;border-radius:7px}
+.mcs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px 6px}
+.mcs div{background:var(--cream);border-radius:10px;padding:6px 10px;transition:background .3s}
+.mcs b{font-size:21px;font-weight:900;letter-spacing:-.02em;display:block;line-height:1.1}
+.mcs span{font-size:11.5px;color:var(--ink-2)}
+.mcs div.chg{background:var(--gold)}
+.mct{width:100%;border-collapse:collapse;font-size:12.5px;margin:2px 0 6px}
+.mct th{text-align:left;font-weight:700;padding:4px 14px;font-size:11px;color:var(--ink-2);border-bottom:1.5px solid var(--line)}
+.mct td{padding:3.5px 14px;border-bottom:1px solid var(--line)}
+.mct tr.me td{background:rgba(242,178,48,.35);font-weight:700}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--gold)}
+.pill.i{background:#e4e0d8}.pill.r{background:var(--sky)}.pill.h{background:#F7C9A0}.pill.a{background:#e4e0d8;color:var(--ink-2)}
+.mcn{font-size:11.5px;color:var(--muted);padding:0 14px 8px}
+/* Erklärspalte kompakter, damit Dashboard und Navigation Platz haben */
+.explain h2{font-size:34px;margin:6px 0 10px}
+.explain .rows{gap:8px}
+.explain .row{padding:10px 14px}
+.explain .row span{font-size:15.5px}
+.todo{padding:10px 14px;font-size:15px}
+body.team .explain h2{font-size:30px}
+body.team .explain .row span{font-size:14.5px}
+body.team .explain .tconcepts,.explain .tconcepts{display:none!important}
+.fin{margin-top:10px;padding:10px 14px;font-size:14px;line-height:1.35}
+.mct td{padding:3px 14px}
+.mc{margin-top:8px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <section class="steps" aria-label="Schritte">
+    <div class="kick">Der Weg in den Club</div>
+    <h1>Von Instagram in die WhatsApp-Community</h1>
+    <p class="lead">Daniel, 27, aus Brasilien, folgt dem Club bisher nur auf Instagram. So wird aus einem Follower ein Member.</p>
+    <ol id="steplist"></ol>
+    <div class="branch"><b>Zwei Weichen:</b> Wer nicht 18–35 ist, bekommt eine freundliche Absage mit Instagram-Link. Der Zugang zur WhatsApp-Community gibt es nur vor Ort, per QR-Code am Big Sunday.</div>
+    <div class="other"><a href="instagram.html">Instagram-Demo</a><a href="whatsapp.html">WhatsApp-Demo</a></div>
+  </section>
+  <div class="phone" aria-label="Telefon-Nachbildung"><div class="screen" id="screen"></div></div>
+  <section class="explain" id="explain" aria-live="polite"></section>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/sc.js"></script>
+<script src="assets/refs.js"></script>
+<script src="assets/engine.js"></script>
+<script>
+SC.header("anmeldung.html");
+const esc = SC.esc, scr = document.getElementById("screen");
+const LOGO = "assets/logo.png";
+/* Reise-Modus (?p=mateo): Mateo meldet sich für den Launch Sunday an – Daten aus den Entscheidungen (13:30 Marktplatz, 40 Plätze, 5 CHF, QR im 3 Linden). */
+const MATEO = /(^|[?&])p=mateo/.test(location.search);
+const P = MATEO
+  ? {first:"Mateo", last:"G.", mail:"mateo@example.com", age:"18–24", nat:"Spanish", ageN:"21",
+     banner:"LAUNCH SUNDAY", h4:"Launch Sunday.<br><em>Sunday like a local!</em>", when:"St. Gallen · Sunday · 13:30 · Marktplatz",
+     h5:"New faces. A Sunday together.", body:"Our first event is coming up! Meet the people behind Sunday Club – newcomers and locals aged 18–35. 40 spots, CHF 5 on Eventfrog.",
+     tk:"Contribution for the Launch Sunday · 40 spots", qrk:"AT THE LAUNCH SUNDAY · 3 LINDEN", tq:"14:46", tw:"14:47"}
+  : {first:"Daniel", last:"S.", mail:"daniel@example.com", age:"25–29", nat:"Brazilian", ageN:"27",
+     banner:"NEXT BIG SUNDAY", h4:"Big Sunday.<br><em>Let's do Zmorge!</em>", when:"St. Gallen · Sunday · 10:00 ☕🥐",
+     h5:"Good food. New faces. A Sunday together.", body:"Our next event is coming up! Join us for a relaxed Swiss breakfast and meet the people behind Sunday Club – newcomers and locals aged 18–35.",
+     tk:"Contribution for this Big Sunday · welcome drink &amp; snacks", qrk:"AT THE BIG SUNDAY", tq:"11:26", tw:"11:27"};
+const BIG = MATEO ? {title:"Launch Sunday · Sunday like a local", when:"Sunday · 13:30", where:"St. Gallen · Marktplatz"}
+  : {title:"Big Sunday · Let's do Zmorge!", when:"Sunday · 10:00", where:"St. Gallen · café of a local partner"};
+let S, E;
+function reset(){ S = {view:"ig", form:{}, sent:false, reject:false, mailOpen:true, reg:false, scanned:false, joined:false, daniel:null}; }
+
+/* ---------- Schritte ---------- */
+const SRC_TOOLS = "SA F17–18 (Mailchimp, Eventfrog) · SA F28 (Zugang) · Mailchimp-Beispiel des Teams";
+const steps = [
+  { id:"ig", time:"1 · Instagram", where:"Profil", title:"Link in der Bio",
+    hint:"Tippe im Profil auf „Get event updates“.", doneText:"Der Link öffnet das Anmeldeformular.",
+    member:"Daniel liest seit Wochen mit und tippt im Profil auf den Link zum Formular.",
+    others:"Posts und Erfahrungsberichte der Members zeigen, wer hingeht und wie ein Sonntag aussieht.",
+    team:"Ein Link in der Bio, kein öffentlicher Gruppenlink. Wer mehr will, meldet sich für den nächsten Big Sunday an.",
+    concepts:["graph","fogg"], src:"SA F6–7, F18, F28",
+    enter(){ S.view="ig"; }, async complete(live){ if(live) await E.sleep(400); S.view="form"; } },
+  { id:"form", time:"2 · Mailchimp", where:"Formular", title:"Kurzes Formular",
+    hint:"Fülle das Formular aus und sende es ab – oder lass es für dich ausfüllen.", doneText:"Daniel steht auf der Liste – im Dashboard als „Interested“.",
+    member:"Daniel trägt Name, E-Mail, Alter und „Newcomer“ ein, bestätigt den Datenschutz und sendet ab.",
+    others:"Unter 18 oder über 35? Dann kommt eine freundliche Absage mit Link zu Instagram.",
+    team:"Sieht neue Kontakte mit Rolle und Herkunft und kann so Newcomer und Locals am Big Sunday mischen. Mailchimp ist gratis bis 250 Kontakte.",
+    concepts:["fogg","defaults","rules10"], src:SRC_TOOLS,
+    enter(){ S.view="form"; S.sent=false; S.reject=false; },
+    async complete(live){
+      if (live && !valid(S.form)) {
+        const f = {first:P.first, last:P.last, mail:P.mail, age:P.age, nat:P.nat, who:"newcomer", heard:"Instagram", priv:true, upd:true};
+        for (const k of Object.keys(f)) { S.form[k] = f[k]; render(); await E.sleep(150); }
+        await E.sleep(300);
+      } else if (!live) Object.assign(S.form, {first:P.first, last:P.last, mail:P.mail, age:P.age, nat:P.nat, who:"newcomer", heard:"Instagram", priv:true, upd:true});
+      S.sent = true; S.daniel = "Interested"; } },
+  { id:"mail", time:"3 · Newsletter", where:"Kampagne per E-Mail", title:"Die Einladung kommt",
+    hint:"Tippe in der E-Mail auf „Register on Eventfrog“.", doneText:"Weiter zur Anmeldung auf Eventfrog.",
+    member:"Sobald die Anmeldung für den nächsten Big Sunday offen ist, bekommt Daniel die Einladung per E-Mail.",
+    others:"Alle Kontakte mit Opt-in bekommen dieselbe Kampagne – Members finden den Termin zusätzlich in den Announcements.",
+    team:"Verschickt pro Big Sunday eine Kampagne an alle Kontakte mit Opt-in: Datum, Ort, Partner, Link zu Eventfrog.",
+    concepts:["storytelling","commdesign"], src:SRC_TOOLS,
+    enter(){ S.view="mail"; }, async complete(live){ if(live) await E.sleep(300); S.view="frog"; } },
+  { id:"frog", time:"4 · Eventfrog", where:"Anmeldung", title:"Anmelden für den Big Sunday",
+    hint:"Melde Daniel auf Eventfrog an.", doneText:"Angemeldet – das Ticket kommt per E-Mail.",
+    member:"Daniel meldet sich an und sieht, wer schon zugesagt hat.",
+    others:"Lena, Aiko und andere sind schon angemeldet – Daniel geht nicht als Erster ins Wasser.",
+    team:"Jeder Big Sunday hat einen kleinen, kostendeckenden Beitrag je nach Programm – hier 5 CHF für Welcome Drink und Snacks; der Beitritt bleibt gratis. Der Beitrag senkt No-Shows (Median 17 % bezahlt vs. 28 % gratis, Malinsky/PheedLoop 2026). Die Teilnehmerliste dient der Planung mit dem Partner.",
+    concepts:["proof","mass"], src:"SA F17–18, F25 · Mailchimp-Beispiel des Teams",
+    enter(){ S.view="frog"; S.reg=false; }, async complete(live){ if(live) await E.sleep(500); S.reg=true; S.daniel="Registered"; } },
+  { id:"qr", time:"5 · Vor Ort", where:"Big Sunday", title:"QR-Code am Big Sunday",
+    hint:"Scanne den QR-Code, den das Core Team zeigt.", doneText:"Der Code öffnet die Einladung zur WhatsApp-Community.",
+    member:"Daniel lernt beim Zmorge das Core Team und die Local Hosts kennen und scannt danach den QR-Code.",
+    others:"Ein Local Host begrüsst die Neuen persönlich. Der Launch Sunday ist der erste Big Sunday – derselbe Weg.",
+    team:"Den Zugang gibt es nur hier: erst persönlich kennenlernen, dann beitreten. Kein öffentlicher Link.",
+    concepts:["rules10","mass"], src:"SA F25, F28",
+    enter(){ S.view="qr"; S.scanned=false; }, async complete(live){ if(live) await E.sleep(1300); S.scanned=true; } },
+  { id:"wa", time:"6 · WhatsApp", where:"Community-Einladung", title:"Der Community beitreten",
+    hint:"Tippe auf „Join community“.", doneText:"Daniel ist Member – die erste Woche beginnt.",
+    member:"Daniel tritt der Community bei und landet in Announcements, Sunday Plans und Q&A.",
+    others:"Ein Welcomer begrüsst Daniel; am Samstag um 18:00 kommt der erste Drop.",
+    team:"Im Dashboard wird aus „Interested“ ein „Member“. Die Willkommensnachricht enthält die Gruppenregeln.",
+    concepts:["firstweek","governance"], src:"SA F18, F28",
+    enter(){ S.view="wa"; S.joined=false; }, async complete(live){ if(live) await E.sleep(400); S.joined=true; S.daniel="Member"; } }
+];
+
+/* ---------- Bausteine ---------- */
+const valid = f => f.first && f.last && /.+@.+\..+/.test(f.mail||"") && f.age && f.who && f.priv;
+const outOfRange = a => a==="Under 18" || a==="Over 35";
+const status = (t, dark) => `<div class="status"${dark?' style="color:#fff;background:#1b1b1d"':""}><span>${t}</span><span class="isl"></span><span class="ic">●●● <i></i></span></div>`;
+const tapIf = cond => cond && !E.done ? " tap" : "";
+function qr(){
+  let s = '<svg viewBox="0 0 25 25" shape-rendering="crispEdges"><rect width="25" height="25" fill="#fff"/>', x = 7;
+  const fin = (a,b)=>`<rect x="${a}" y="${b}" width="7" height="7" fill="#16213E"/><rect x="${a+1}" y="${b+1}" width="5" height="5" fill="#fff"/><rect x="${a+2}" y="${b+2}" width="3" height="3" fill="#16213E"/>`;
+  for (let r=0;r<25;r++) for (let c=0;c<25;c++){
+    if ((r<8&&c<8)||(r<8&&c>16)||(r>16&&c<8)) continue;
+    x = (x*1103515245+12345) & 0x7fffffff;
+    if ((x>>16)%2) s += `<rect x="${c}" y="${r}" width="1" height="1" fill="#16213E"/>`;
+  }
+  return s + fin(0,0) + fin(18,0) + fin(0,18) + "</svg>";
+}
+const QR = qr();
+
+function scrIG(){
+  return status("19:42") + `<div class="igh"><span>sundayclub.sg</span><span>☰</span></div>
+  <div class="scr"><div class="igp"><img src="${LOGO}" alt=""><div class="st"><div><b>84</b>posts</div><div><b>1’240</b>followers</div><div><b>96</b>following</div></div></div>
+  <div class="igbio"><b>Sunday Club</b><br><span class="cat">Community · St. Gallen</span><br>When the shops close, we open up. ☀️<br>Locals share their Sunday with newcomers in St. Gallen.<br>
+    <button class="iglink${tapIf(E.cur().id==="ig")}" data-act="ig">${SC.ctag(["fogg"],"top:-24px;right:auto;left:0",{left:true})}🔗 Get event updates · Big Sunday</button></div>
+  <div class="iggrid">${[["var(--red)","#fff","THIS SUNDAY: 3 IDEAS"],["var(--gold)","var(--ink)","WORD OF THE WEEK: ZMORGE"],["var(--sky)","var(--ink)","HOW TO JOIN"],["var(--ink)","var(--cream)","MY FIRST SUNDAY"],["var(--cream)","var(--ink)","SUNDAY IN PICTURES"],["var(--red)","#fff","BIG SUNDAY · NEXT DATE"]].map(([b,c,t])=>`<div style="background:${b};color:${c}">${t}</div>`).join("")}</div></div>`;
+}
+function sel(name, opts, ph){
+  const v = S.form[name] || "";
+  return `<select data-f="${name}"><option value="">${ph}</option>${opts.map(o=>`<option${o===v?" selected":""}>${o}</option>`).join("")}</select>`;
+}
+function scrForm(){
+  const f = S.form;
+  let body;
+  if (S.reject) body = `<div class="ok"><div class="bar"></div><h3>Thanks for stopping by!</h3>
+      <p class="l">Sunday Club is currently designed for people aged 18–35. Unfortunately, we can't offer you a place at our events at this time.<br><br>You're still welcome to follow us on Instagram.</p>
+      <div class="btnr btnig">📷 Follow us on Instagram</div><button class="demo-note" data-back style="width:100%;text-decoration:underline">Demo: zurück zum Formular</button></div>`;
+  else if (S.sent) body = `<div class="ok"><div class="bar"></div><h3>You're on the list!</h3>
+      <p class="l">Thanks for your interest in Sunday Club. We'll let you know as soon as registration for our next event opens.</p>
+      <div class="btnr btnig">📷 Follow us on Instagram</div><p class="demo-note">Demo: Es wird nichts gesendet.</p></div>`;
+  else body = `<div class="bar"></div><h3>Your Sunday starts here.</h3>
+      <p class="l">New to Switzerland or a local looking to meet new people? Leave your details and we'll let you know when registration for our next event opens.</p>
+      <div class="two"><div><label>First name *</label><input type="text" data-f="first" value="${esc(f.first||"")}"></div><div><label>Last name *</label><input type="text" data-f="last" value="${esc(f.last||"")}"></div></div>
+      <label>Email address *</label><input type="email" data-f="mail" value="${esc(f.mail||"")}">
+      <div class="two"><div><label>Age *${SC.ctag(["rules10"],"top:-20px;right:auto;left:30px",{left:true})}</label>${sel("age",["Under 18","18–24","25–29","30–35","Over 35"],"Select age")}</div><div><label>Nationality <i>(optional)</i></label>${sel("nat",["Brazilian","Italian","Japanese","Spanish","Swiss","Other"],"Select")}</div></div>
+      <label>Which best describes you? *</label>
+      <label class="radio"><input type="radio" name="who" data-f="who" value="newcomer"${f.who==="newcomer"?" checked":""}> Newcomer / International</label>
+      <label class="radio"><input type="radio" name="who" data-f="who" value="local"${f.who==="local"?" checked":""}> Local</label>
+      <label>How did you hear about us?</label>${sel("heard",["Instagram","Friend","University","Other"],"Instagram / Friend / Other")}
+      <div style="margin-top:12px"><label class="chk"><input type="checkbox" data-f="priv"${f.priv?" checked":""}> <span>I have read the <u>Privacy Notice</u> *</span></label>
+      <label class="chk"><input type="checkbox" data-f="upd"${f.upd?" checked":""}> <span>I'd like to receive event updates from Sunday Club.</span>${SC.ctag(["defaults"],"top:auto;bottom:-16px;right:0")}</label></div>
+      <div class="err" id="err"></div>
+      <button class="btnr${tapIf(E.cur().id==="form" && valid(f))}" data-act="form">${SC.ctag(["fogg"],"top:-12px;right:8px")}Get event updates</button>
+      <p class="small">For people aged 18–35.</p>`;
+  return status("19:43") + `<div class="url">🔒 <b>mailchi.mp</b>/sundayclub/join</div>
+    <div class="scr"><div class="navy"><img src="${LOGO}" alt="Sunday Club"></div><div class="mcf">${body}</div></div>`;
+}
+function scrMail(){
+  return status("18:02") + `<div class="mailh">${SC.ctag(["storytelling"],"top:auto;bottom:-10px;right:14px")}<b>Your next Sunday is sorted!</b>
+    From: <b style="display:inline;font-size:13px">Sunday Club</b> <span>&lt;hello@…&gt;</span><br><span>To: ${P.mail} · Mailchimp campaign</span></div>
+  <div class="scr"><div class="bann"><img src="${LOGO}" alt=""><div><span class="k">${P.banner}</span><h4>${P.h4}</h4><small>${P.when}</small></div></div>
+  <div class="mailb"><h5>${P.h5}</h5>
+    <p>${P.body}</p>
+    <button class="btnr${tapIf(E.cur().id==="mail")}" data-act="mail">Register on Eventfrog</button>
+    <p class="demo-note">You get this email because you signed up for event updates. Unsubscribe anytime.</p></div></div>`;
+}
+function scrFrog(){
+  if (S.reg) return status("18:04") + `<div class="url">🔒 <b>eventfrog.ch</b></div><div class="scr"><div class="ticket"><b>🎟️</b><p>You're in, ${P.first}!</p>
+      <small>${BIG.title}<br>${BIG.when} · ${BIG.where}<br><br>Your ticket is on its way by email. At the event, a Local Host will welcome you.</small></div>
+      <p class="demo-note">Demo: Es wird nichts gebucht oder bezahlt.</p></div>`;
+  return status("18:03") + `<div class="url">🔒 <b>eventfrog.ch</b>/sunday-club</div><div class="scr ef">
+    <div class="hero">EVENT REGISTRATION · EVENTFROG</div><div class="in">
+    <h5>${BIG.title}</h5><div class="meta">📅 ${BIG.when}<br>📍 ${BIG.where}<br>Organised by Sunday Club</div>
+    <div class="going">${SC.ctag(["proof"],"top:-14px;right:0")}<i><span style="background:#D35400;margin-left:0">L</span><span style="background:#C0392B">A</span><span style="background:#2F5FA8">J</span></i>Lena, Aiko and 16 others are going</div>
+    <div class="tk"><div><b>Big Sunday ticket</b><small>${P.tk}<br>By the community, for the community</small></div><b>CHF 5</b></div>
+    <div class="fld">Name <span>${P.first} ${P.last}</span></div><div class="fld">Email <span>${P.mail}</span></div>
+    <button class="btnr${tapIf(E.cur().id==="frog")}" data-act="frog">Register</button></div></div>`;
+}
+function scrQR(){
+  return status(P.tq, true) + `<div class="cam">
+    <div class="card">${SC.ctag(["rules10"],"top:-12px;right:-6px")}<div class="k">${P.qrk}</div><h6>Join the Sunday Club community</h6>${QR}<small>Scan with your phone camera</small></div>
+    <div class="vf"><i></i><i></i><i></i><i></i>${!S.scanned && E.cur().id==="qr" ? '<div class="scanline"></div>' : ""}</div>
+    ${S.scanned ? `<div class="qrpill"><span style="font-size:22px">💬</span><span><b>Open in WhatsApp</b>chat.whatsapp.com · Sunday Club</span></div>` : ""}
+    <button class="shutter${tapIf(E.cur().id==="qr")}" data-act="qr" aria-label="QR-Code scannen"></button>
+    <div class="camhint">${S.scanned ? "QR code detected" : "Point the camera at the code"}</div></div>`;
+}
+function scrWA(){
+  return status(P.tw) + `<div class="wai"><div class="top2">‹ <span>Community invite</span></div><div class="scr">
+    <div class="cen"><img src="${LOGO}" alt=""><h5>Sunday Club</h5><p>Community · St. Gallen<br>Newcomers and locals, 18–35, sharing their Sundays.</p></div>
+    <div class="grp"><div><i>📣</i><span>Announcements<small>Sunday Drop every Saturday at 18:00</small></span></div><div><i>📅</i><span>Sunday Plans<small>Members make plans</small></span></div><div><i>❓</i><span>Q&amp;A<small>Questions &amp; answers</small></span></div></div>
+    ${S.joined ? `<div class="joined" style="position:relative">${SC.ctag(["firstweek"],"top:-12px;right:10px")}<b>Welcome to Sunday Club, ${P.first}! 👋</b>You joined the community. Please read the group rules in Announcements – and see you at the Drop on Saturday.</div>`
+      : `<button class="btnw${tapIf(E.cur().id==="wa")}" data-act="wa">${SC.ctag(["governance"],"top:-12px;right:10px")}Join community</button>`}
+    <p class="demo-note">Your phone number is only visible to admins and members of the same group.</p></div></div>`;
+}
+function render(){
+  if (!E) return;
+  const v = S.view, sc = scr.querySelector(".scr"), top = sc ? sc.scrollTop : 0;
+  scr.innerHTML = v==="ig" ? scrIG() : v==="form" ? scrForm() : v==="mail" ? scrMail() : v==="frog" ? scrFrog() : v==="qr" ? scrQR() : scrWA();
+  const ns = scr.querySelector(".scr"); if (ns && v==="form" && !S.sent && !S.reject) ns.scrollTop = top;
+}
+
+/* ---------- Mailchimp-Dashboard (Beispieldaten aus dem Mailchimp-Beispiel des Teams) ---------- */
+function dash(){
+  const d = S.daniel, base = {total:95, members:72, alumni:8, interested:15};
+  const n = {...base};
+  if (d) { n.total++; n.interested++; }
+  if (d==="Member") { n.members++; n.interested--; }
+  const cls = (k) => n[k]!==base[k] ? " chg" : "";
+  const P = {Interested:"i", Registered:"r", Member:"", "Local Host":"h", Alumni:"a"};
+  const rows = [["Mateo R.","Spanish","21","Member"],["Aiko T.","Japanese","22","Member"],["Lena M.","Swiss","23","Local Host"],["Sofia G.","Italian","29","Member"]];
+  if (d) rows.unshift([P.first+" "+P.last,P.nat,P.ageN,d==="Registered"?"Registered":d,"me"]);
+  return `<div class="mc">${SC.ctag(["roles"],"top:-11px;right:130px")}<div class="mch"><span class="k">HINTER DEN KULISSEN</span>Mailchimp · Audience · Sunday Club<span class="bd">Beispieldaten</span></div>
+    <div class="mcs"><div class="${cls("total")}"><b>${n.total}</b><span>Total contacts</span></div><div class="${cls("members")}"><b>${n.members}</b><span>Members</span></div><div><b>${n.alumni}</b><span>Alumni</span></div><div class="${cls("interested")}"><b>${n.interested}</b><span>Interested</span></div></div>
+    <table class="mct"><thead><tr><th>Name</th><th>Nationality</th><th>Age</th><th>Tag</th></tr></thead><tbody>
+    ${rows.slice(0,4).map(([a,b,c,t,me])=>`<tr class="${me?"me":""}"><td>${a}</td><td>${b}</td><td>${c}</td><td><span class="pill ${P[t]||""}">${t}</span></td></tr>`).join("")}</tbody></table>
+    <div class="mcn">Nur das Core Team sieht diese Liste. Keine Ranglisten, keine Teilnahmelisten in den Gruppen.</div></div>`;
+}
+
+/* ---------- Interaktion im Telefon ---------- */
+scr.addEventListener("input", e => {
+  const el = e.target.closest("[data-f]"); if (!el) return;
+  S.form[el.dataset.f] = el.type==="checkbox" ? el.checked : el.value;
+  if (el.tagName==="SELECT" || el.type==="radio" || el.type==="checkbox") { render(); }
+});
+scr.addEventListener("click", e => {
+  if (e.target.closest("[data-back]")) { S.reject=false; S.form.age=""; render(); return; }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const id = a.dataset.act; if (E.cur().id !== id || E.done) return;
+  if (id==="form") {
+    const err = scr.querySelector("#err");
+    if (!valid(S.form)) { err.textContent = "Please fill in all fields marked * and accept the privacy notice."; return; }
+    if (outOfRange(S.form.age)) { S.reject = true; render(); return; }
+  }
+  E.act();
+});
+
+E = SC.engine({ steps, reset, render, who:P.first, extra: dash,
+  finale:"<b>Vom Follower zum Member.</b> Instagram weckt Interesse, Mailchimp sammelt Kontakte und lädt ein, Eventfrog regelt die Anmeldung – und erst das persönliche Kennenlernen am Big Sunday öffnet die WhatsApp-Community.",
+  lastLinks:`<a class="next" href="whatsapp.html" style="background:var(--red);color:var(--cream-2)">Erste Woche in WhatsApp ›</a><a href="map.html">System-Map</a>` });
+reset();
+</script>
+<script src="assets/bridge.js"></script>
+</body>
+</html>

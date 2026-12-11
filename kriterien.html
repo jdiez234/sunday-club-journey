@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunday Club · Kursfragen</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/sc.css">
+<style>
+.head{position:absolute;left:32px;right:32px;top:86px;display:flex;align-items:flex-end;gap:24px}
+.head h1{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.head p{font-size:14.5px;color:var(--ink-2);margin-top:6px}
+.sum{margin-left:auto;display:flex;gap:8px}
+.sum span{font-family:var(--mono);font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px}
+.wrap{position:absolute;left:32px;right:32px;top:160px;bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:0 26px;overflow:auto;align-content:start}
+.grp{font-family:var(--mono);font-size:11px;letter-spacing:.12em;font-weight:600;color:var(--red);margin:10px 0 4px;grid-column:span 1}
+.it{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.it .st{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;margin-top:1px}
+.st.ok{background:#2E7A4C}.st.part{background:#C98A00}.st.open{background:var(--red)}
+.it b{font-size:14px;line-height:1.3;display:block}
+.it b .src{font-weight:500;margin-left:4px}
+.it .w{font-size:13px;line-height:1.4;color:var(--ink-2);margin-top:2px}
+.it .w a{color:#2F5FA8;font-weight:700;text-decoration:none}
+.it .w a:hover{text-decoration:underline}
+.col{display:flex;flex-direction:column}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="head">
+    <div><div class="kick">Abgleich mit den Kursanforderungen</div><h1>Sind alle Kursfragen beantwortet?</h1>
+      <p data-refs>Abschlusspräsentation und schriftliche Arbeit (VL04.3 F13–20, VL01 Einführung F46–56). Links öffnen die Stelle in der Demo.</p></div>
+    <div class="sum" id="sum"></div>
+  </div>
+  <div class="wrap" id="wrap"></div>
+</div>
+<script src="assets/data.js"></script>
+<script src="assets/sc.js"></script>
+<script src="assets/refs.js"></script>
+<script>
+SC.header("kriterien.html");
+const L = (t,h)=>`<a href="${h}">${t}</a>`;
+/* [Gruppe, Frage, Folie, Status ok|part|open, wo] */
+const C = [
+ ["Abschlusspräsentation · zentrale Fragen (VL04.3 F15)", [
+  ["Name und Slogan", "F15", "ok", `Map links: „When the shops close, we open up.“ · Logo im Kopf · ${L("Purpose","map.html#b=bestandteile")}`],
+  ["Warum hat die Zielgruppe Potenzial?", "F15 · VL01 F51", "ok", `${L("Potenzial & kritische Masse","map.html#b=potenzial")} mit Zahlen (SA F5–7)`],
+  ["Was ist das verbindende Element?", "F15", "ok", `Wochenkreis „Der Sonntag als Ritual“ · ${L("Purpose & 5 Bestandteile","map.html#b=bestandteile")}`],
+  ["Zielgruppe und Personas", "F15", "ok", `Map: Rollen-Karten mit Personas Mateo, Aiko, Daniel, Lena, Marco`],
+  ["Kommunikations- und Informationsbedürfnisse, Matrix, Funktionen", "F15", "ok", `${L("Bedürfnis-Matrix","map.html#b=matrix")} (SA F15)`],
+  ["Wie wird die Community gestartet?", "F15", "ok", `${L("Start & Cold Start","map.html#b=start")}`],
+  ["Welche Plattform? Blick in erste Mock-ups", "F15", "ok", `${L("Plattform & Werkzeuge","map.html#b=technik")} · ${L("WhatsApp-Demo","whatsapp.html")} · ${L("Instagram-Demo","instagram.html")}`],
+  ["Wie läuft das Community Management ab?", "F15", "ok", `${L("Community Management","map.html#b=management")} · Linse „Was unser Team beiträgt“ · Team-Zeile in jedem Demo-Schritt`],
+  ["Marketing bzw. Kommerzialisierung möglich?", "F15", "ok", `${L("Marketing & Finanzierung","map.html#b=finanzen")} (SA F29)`],
+  ["Wie wird dauerhafter Erfolg sichergestellt?", "F15", "ok", `${L("Erfolg & Zielwerte","map.html#b=erfolg")}: zehn Kennzahlen mit Zielwert, Herleitung und Messung`]]],
+ ["Abschlusspräsentation · Form (VL04.3 F14)", [
+  ["Community-Konzept, orientiert am Pitch", "F14", "ok", `Konzept aus dem Pitch weitergeführt; Entscheidungen sind begründet (Alter 18–35, kleiner kostendeckender Beitrag je Big Sunday)`],
+  ["Umwandlung in Technik: Wie ist die Gestaltung geplant?", "F14", "ok", `${L("Plattform & Werkzeuge","map.html#b=technik")} · Map-Ebenen Instagram / WhatsApp / Vor Ort`],
+  ["Mock-up (muss noch nicht funktionieren)", "F14", "ok", `Klickbare Demos ${L("WhatsApp","whatsapp.html")} und ${L("Instagram","instagram.html")}`]]],
+ ["Schriftliche Arbeit (VL04.3 F17–19)", [
+  ["Einführung: Beschreibung, Begründung, Slogan", "F17", "ok", `SA F3, F5, F36`],
+  ["Beziehungen: exchange vs. communal", "F17 · VL01 F53", "ok", `${L("Profile & Social Graph","map.html#b=graph")} (SA F8)`],
+  ["Drei Personas: sehr aktiv, ab und zu, Lurker", "F17", "ok", `Mateo, Aiko, Daniel (SA F10) · Rollen-Karte Newcomer`],
+  ["Kritische Masse, Netzwerkeffekte, Schwund, viral", "F17", "ok", `${L("Potenzial & kritische Masse","map.html#b=potenzial")}`],
+  ["Profile, Rollen, Social Graph; wie bewegen sich Nutzer?", "F18", "ok", `${L("Profile & Social Graph","map.html#b=graph")} · ${L("Local-Host-Einladung","whatsapp.html#host")} und ${L("Alumni-Check","whatsapp.html#still")} · Profilkarten in ${L("WhatsApp","whatsapp.html#qa")} · ${L("Mateos Wochenende","wochenende.html")} · Lifecycle auf der Map`],
+  ["Kommunikationsbedürfnisse und Kanäle mit Theorien", "F18", "ok", `Konzepte Kommunikationsdesign, Lasswell (Schalter „Kurskonzepte“)`],
+  ["Governance", "F18 · VL01 F54", "ok", `${L("Regeln & Sicherheit","map.html#b=regeln")} (SA F28) · Gruppeninfo mit Hausregeln in ${L("WhatsApp","whatsapp.html#plans")}`],
+  ["Informationsbedürfnisse und technische Abbildung", "F18", "ok", `${L("Bedürfnis-Matrix","map.html#b=matrix")} · ${L("Plattform & Werkzeuge","map.html#b=technik")} (SA F17)`],
+  ["Matrix mit Abstützung auf Theorien", "F18", "ok", `${L("Bedürfnis-Matrix","map.html#b=matrix")} + Konzept-Karten mit Folie`],
+  ["Visuelles Design, Bildwelt, Look-and-Feel", "F19 · VL01 F55", "ok", `Einheitlicher Look mit Logo in Demo und SA F23; Storytelling-Formate im ${L("Instagram-Profil","instagram.html#explained")}; Bilder in der Demo sind Illustrationen`],
+  ["Dialog und Moderation", "F19", "ok", `${L("Community Management","map.html#b=management")} · Konzept Empowerment-Moderation`],
+  ["Cold Start, virale Effekte", "F19", "ok", `${L("Start & Cold Start","map.html#b=start")} · ${L("Potenzial & kritische Masse","map.html#b=potenzial")}`],
+  ["Trigger und Traktion, Hook-Modell, Anreizsysteme", "F19", "ok", `Wochenkreis · Linse „Warum ich wiederkomme“ · Stufen statt Ranking begründet (Konzept 10 Regeln)`],
+  ["Dauerhafter Erfolg, Marketing, Kommerzialisierung", "F19", "ok", `${L("Erfolg & Zielwerte","map.html#b=erfolg")} · ${L("Marketing & Finanzierung","map.html#b=finanzen")}`],
+  ["Kommentierte Folien (35–40)", "F17 · VL01 F49", "ok", `Separater Foliensatz mit Notizen und Kommentaren je Folie`]]],
+ ["Mock-up (VL04.3 F20 · VL01 F56)", [
+  ["Nutzer (Profile)", "F20", "ok", `Profilkarten in ${L("WhatsApp","whatsapp.html#qa")}, Instagram-Profil mit fünf Highlights in ${L("Instagram","instagram.html#profile")}`],
+  ["Social Graph", "F20", "ok", `${L("Profile & Social Graph","map.html#b=graph")}: Audience- vs. Freundschaftsgraph`],
+  ["Kommunikation", "F20", "ok", `${L("WhatsApp-Demo","whatsapp.html")}: Announcements, Sunday Plans, Q&A`],
+  ["Information", "F20", "ok", `Sunday Drop, Zähler, Rückblick, Instagram-Highlights`],
+  ["URL der Plattform mit der Arbeit abgeben", "F20", "ok", `https://jdiez234.github.io/sunday-club-demo/`]]],
+ ["Vorgehen (VL01 Einführung F48)", [
+  ["Informations-, Kommunikations- und Aktionserwartungen", "F48", "ok", `${L("Bedürfnis-Matrix","map.html#b=matrix")}`],
+  ["Wie werden Teilnehmende akquiriert?", "F48", "ok", `Map: Entdecken → Big Sunday · ${L("Start","map.html#b=start")}: SHSG-Buddy-System, International Office · Alumni`],
+  ["Fünf Bestandteile", "F48", "ok", `${L("Purpose & 5 Bestandteile","map.html#b=bestandteile")} (KP S. 9)`],
+  ["Rituale, Events; synchron/asynchron", "F48", "ok", `Wochenkreis, Big Sunday · Konzept Kommunikationsdesign`],
+  ["Kritische Masse und dauerhafter Erfolg; Erfolg messen", "F48", "ok", `${L("Potenzial","map.html#b=potenzial")} · ${L("Erfolg & Zielwerte","map.html#b=erfolg")}`]]]
+];
+const ic = {ok:"✓", part:"~", open:"!"};
+let n = {ok:0,part:0,open:0}, colA = "", colB = "";
+C.forEach(([g, items], gi) => {
+  const html = `<div data-refctx="${gi === 4 ? "VL01E" : "VL04.3"}"><div class="grp" data-refs>${SC.esc(g)}</div>` + items.map(([q,f,st,w]) => { n[st]++;
+    return `<div class="it"><span class="st ${st}">${ic[st]}</span><span><b>${SC.esc(q)}<span class="src">${SC.esc(f)}</span></b><span class="w" data-refs>${w}</span></span></div>`; }).join("") + `</div>`;
+  if (gi === 0 || gi === 1) colA += html; else colB += html;
+});
+document.getElementById("wrap").innerHTML = `<div class="col">${colA}</div><div class="col">${colB}</div>`;
+document.getElementById("sum").innerHTML = `<span style="background:#DDEFD9;color:#1F5C38">${n.ok} beantwortet</span>`;
+</script>
+</body>
+</html>

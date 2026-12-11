@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunday Club · Reise in die Community</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/sc.css">
+<link rel="stylesheet" href="assets/journey.css">
+</head>
+<body>
+<div id="stage">
+  <iframe class="view" id="f0" title="Demo-Ansicht"></iframe>
+  <iframe class="view" id="f1" title="Demo-Ansicht"></iframe>
+  <div class="bsframe"></div>
+  <div id="scene"></div>
+  <div id="side"></div>
+  <aside class="ctg" id="ctg" aria-live="polite"></aside>
+  <header class="jbar">
+    <img class="lg" src="assets/logo.png" alt="">
+    <span class="nm">Sunday Club</span>
+    <nav class="pills" id="pills" aria-label="Stationen"></nav>
+    <div class="jnav"><button id="prev" aria-label="Zurück">‹</button><span class="ct" id="ct"></span><button id="next" aria-label="Weiter">›</button></div>
+  </header>
+</div>
+<div class="black"></div>
+<script src="assets/journey.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const ST = Object.fromEntries(J.stations.map(s => [s.id, s]));
+  const steps = J.steps;
+  let idx = 0, acted = false;
+
+  /* Bühne skalieren */
+  function fit() {
+    const st = $("stage"), s = Math.min(innerWidth / 1600, innerHeight / 900);
+    st.style.transform = `scale(${s})`;
+    st.style.left = (innerWidth - 1600 * s) / 2 + "px";
+    st.style.top = (innerHeight - 900 * s) / 2 + "px";
+  }
+  addEventListener("resize", fit); fit();
+
+  /* ---------- zwei iframes: eines sichtbar, eines lädt vor ---------- */
+  const F = [$("f0"), $("f1")].map(el => ({ el, page: null, ready: false, onReady: null }));
+  let act = 0;                       // Index des sichtbaren iframes
+  const send = (fr, m) => fr.el.contentWindow && fr.el.contentWindow.postMessage(m, "*");
+  let shown = { page: null, id: null, done: false };
+
+  function load(fr, page, id) {
+    fr.page = page; fr.ready = false;
+    fr.el.src = `${page}?embed=1&p=mateo#${id}`;
+  }
+  function showFrame(k) {
+    act = k;
+    F.forEach((fr, j) => fr.el.classList.toggle("on", j === k));
+  }
+  function wantPage(s, done) {
+    const same = shown.page === s.page && shown.id === s.id && shown.done === done && !s.info && !shown.info;
+    if (same) return;
+    const cur = F[act], other = F[1 - act];
+    if (cur.page === s.page && cur.ready) {
+      cur.onReady = null;
+      send(cur, { cmd: "go", id: s.id, done });
+      if (s.info) setTimeout(() => send(cur, { cmd: "info", id: s.info }), 60);
+    } else if (other.page === s.page && other.ready) {
+      other.onReady = () => { showFrame(1 - act); if (s.info) send(other, { cmd: "info", id: s.info }); };
+      send(other, { cmd: "go", id: s.id, done });
+    } else {
+      other.onReady = () => { showFrame(F.indexOf(other)); if (done) send(other, { cmd: "actNow" }); if (s.info) send(other, { cmd: "info", id: s.info }); };
+      load(other, s.page, s.id);
+    }
+    shown = { page: s.page, id: s.id, done, info: s.info || null };
+  }
+  /* nächste andere Seite im verborgenen iframe vorladen */
+  function preload() {
+    const vis = F[act], hid = F[1 - act];
+    const nx = steps.slice(idx + 1).find(s => s.page && s.page !== vis.page);
+    if (nx && hid.page !== nx.page) { hid.onReady = null; load(hid, nx.page, nx.id); }
+  }
+  addEventListener("message", ev => {
+    const m = ev.data || {};
+    const fr = F.find(f => f.el.contentWindow === ev.source);
+    if (m.sc === "key") return key(m.key);
+    if (!fr) return;
+    if (m.sc === "ready") {
+      const first = !fr.ready; fr.ready = true;
+      if (fr.onReady) { const cb = fr.onReady; fr.onReady = null; cb(); }
+      else if (first && fr === F[act] && shown.page === fr.page) { /* bereits sichtbar */ }
+    }
+  });
+
+  /* ---------- Darstellung ---------- */
+  function pills() {
+    const cur = steps[idx].st;
+    const order = J.stations.filter(s => s.pill).map(s => s.id);
+    const ci = order.indexOf(cur);
+    $("pills").innerHTML = J.stations.filter(s => s.pill).map((s, k) => {
+      const own = steps.map((x, j) => [x, j]).filter(([x]) => x.st === s.id);
+      const pos = own.findIndex(([, j]) => j === idx);
+      const pct = pos >= 0 ? Math.round((pos + 1) / own.length * 100) : 0;
+      const cls = s.id === cur ? "cur" : (ci > k || cur === "end") ? "done" : "";
+      return `<button class="pill ${cls}${s.backstage ? " bsp" : ""}" data-st="${s.id}"><i style="width:${s.id === cur ? pct : ""}%"></i><span>${esc(s.pill)}</span></button>`;
+    }).join("");
+    $("pills").querySelectorAll(".pill").forEach(b => b.addEventListener("click", e => {
+      e.stopPropagation(); go(steps.findIndex(x => x.st === b.dataset.st));
+    }));
+    $("ct").textContent = `${idx + 1}/${steps.length}`;
+  }
+  /* Konzept-Tag: Konzept + Autor immer; Kennzahl (oder Kurzerklärung) nur beim ersten Schritt der Station */
+  function tag(st, first) {
+    const t = st && st.tag;
+    $("ctg").style.display = t ? "" : "none";
+    if (!t) return;
+    const fx = first && t.f ? `<div class="fx">${t.n ? `<span class="n">${esc(t.n)}</span>` : ""}<span class="f">${esc(t.f)}</span></div>${t.s ? `<div class="s">${esc(t.s)}</div>` : ""}` : "";
+    $("ctg").innerHTML = `<div class="k">KONZEPT</div><div class="c">${esc(t.c)}</div><div class="a">${esc(t.a)}</div>${fx}`;
+  }
+  function dots(st) {
+    const own = steps.map((x, j) => [x, j]).filter(([x]) => x.st === st);
+    return `<span class="dots">${own.map(([, j]) => `<b class="${j <= idx ? "on" : ""}"></b>`).join("")}</span>`;
+  }
+  const QR = (() => {           // einfaches QR-Symbol (Dekoration)
+    const p = "1111111100000110111011011101101110110000011111111".split("");
+    return `<span class="qr" aria-hidden="true">${p.map(c => `<i class="${c === "1" ? "" : "o"}"></i>`).join("")}</span>`;
+  })();
+
+  function sideHTML(s, st) {
+    let h = `<div class="kick">${esc(st.kicker)}</div><h1${st.title.length > 24 ? ' style="font-size:50px"' : ""}>${esc(st.title)}</h1>`;
+    if (s.cap) h += `<div class="cap" ${s.scene ? 'style="font-size:26px"' : ""}>${dots(s.st)}<span>${esc(s.cap)}</span></div>`;
+    if (s.scene === "mod") {
+      h += `<div class="mrows${s.n >= 2 ? " dim" : ""}" style="margin-top:22px">${J.mod.rows.map(r => `<div class="mrow"><b>${esc(r[0])}</b><span class="ar">→</span><span>${esc(r[1])}</span></div>`).join("")}</div>`;
+      if (s.n >= 2) h += `<div class="kpis">${J.mod.kpis.map(k => `<div class="kpi"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join("")}</div>`;
+    }
+    if (s.scene === "ladder") {
+      const on = s.n >= 2;
+      h += `<div class="ladder" style="margin-top:72px">${J.ladder.steps.map((x, k) =>
+        `<div class="lst${on && k <= 2 ? " on" : ""}${on && k === 2 ? " me" : ""}" style="transition-delay:${on ? k * 180 : 0}ms">${on && k === 2 ? '<span class="tagme">Mateo</span>' : ""}<h4>${esc(x[0])}</h4><p>${esc(x[1])}</p></div>`).join("")}</div>`;
+      if (on) h += `<div class="lpath">${J.ladder.path.map(p => `<span>${esc(p)}</span>`).join("<i>→</i>")}</div>`;
+    }
+    return h;
+  }
+  function sceneHTML(s) {
+    if (s.scene === "intro") return `<div class="scene intro"><div class="l">
+        <div class="kick">Live-Demo</div><div class="big">Kommt mit auf<br><em>Mateos Reise.</em></div></div>
+        <div class="pcard"><div class="av">M</div><h2>Mateo, 21</h2><div class="meta">Madrid · Exchange-Semester an der HSG</div>
+        <q>Am ersten Sonntag stand ich vor geschlossenen Läden. Und jetzt?</q></div></div>`;
+    if (s.scene === "launch") {
+      const L = J.launch, n = s.n, here = Math.min(n, 5) - 1;
+      return `<div class="scene launch"><div class="kick">${esc(ST.C.kicker)}</div>
+        <div class="head"><div class="big">Launch Sunday</div><div class="big" style="color:var(--red)">Sunday like a local</div></div>
+        <div class="route">${L.stops.map((p, k) => `<div class="stop${k < n ? " on" : ""}${k === here ? " here" : ""}">
+          ${k === here ? '<span class="me">Mateo</span>' : ""}<div class="pt">${k + 1}</div>
+          <div class="t">${esc(p.t)}</div><h3>${esc(p.h)}</h3><p>${esc(p.b)}</p>${p.qr ? QR : ""}</div>`).join("")}</div>
+        <div class="lfoot${n >= 6 ? " on" : ""}"><div class="chips">${L.chips.map(c => `<span>${esc(c)}</span>`).join("")}</div>
+          <div class="after"><b>DANACH</b>${esc(L.after)}</div></div></div>`;
+    }
+    if (s.scene === "money") {
+      const M = J.money;
+      return `<div class="scene money"><div><div class="kick">${esc(ST.S.kicker)}</div><h1>${esc(ST.S.title)}</h1>
+        <div class="mlist${s.n >= 2 ? " dim" : ""}">${M.left.map(r => `<div class="ml${r[0] === "Nie" ? " no" : ""}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join("")}</div></div>
+        <div class="goals${s.n >= 2 ? " on" : ""}"><div class="north"><div class="lb">NORDSTERN</div><b>${esc(M.north[0])}</b><span>${esc(M.north[1])}</span></div>
+          <div class="mem"><b>${esc(M.members[0])}</b><span>${esc(M.members[1])}</span></div>
+          <div class="road${s.n >= 3 ? " on" : ""}">${M.road.map(r => `<div><b>${esc(r[0])}</b>${esc(r[1])}</div>`).join("")}</div></div></div>`;
+    }
+    if (s.scene === "outro") return `<div class="scene outro"><img class="lg" src="assets/logo.png" alt="">
+        <div class="big">Sunntig <em>mitenand.</em></div><div class="claim">WHEN THE SHOPS CLOSE, WE OPEN UP.</div>
+        <div class="q">Danke – eure Fragen?</div></div>`;
+    return "";
+  }
+
+  function render(dir) {
+    const s = steps[idx], st = ST[s.st];
+    document.body.classList.toggle("bs", !!st.backstage);
+    document.body.classList.toggle("noframe", !s.page);
+    pills(); tag(st, steps.findIndex(x => x.st === s.st) === idx);
+    const full = !s.page;
+    $("scene").innerHTML = full ? sceneHTML(s) : "";
+    $("side").innerHTML = full ? "" : `<div class="side">${sideHTML(s, st)}</div>`;
+    $("ctg").style.width = s.scene === "money" ? "620px" : "";
+    if (s.page) {
+      const done = !!s.done || (dir < 0 && !!s.act);
+      wantPage(s, done);
+      acted = done;
+    } else { acted = false; }
+    try { history.replaceState(null, "", "#" + (idx + 1)); } catch (e) {}
+    setTimeout(preload, 700);
+  }
+  function go(k, dir) {
+    if (k < 0 || k >= steps.length) return;
+    dir = dir === undefined ? (k >= idx ? 1 : -1) : dir;
+    idx = k; render(dir);
+  }
+  function next() {
+    const s = steps[idx];
+    if (s.page && s.act && !acted) { send(F[act], { cmd: "act" }); acted = true; shown.done = true; return; }
+    go(idx + 1, 1);
+  }
+  function prev() { go(idx - 1, -1); }
+
+  /* ---------- Bedienung ---------- */
+  function key(k) {
+    if (["ArrowRight", "PageDown", " ", "Enter", "ArrowDown"].includes(k)) return next();
+    if (["ArrowLeft", "PageUp", "Backspace", "ArrowUp"].includes(k)) return prev();
+    if (k === "k" || k === "K") return document.body.classList.toggle("notags");
+    if (k === "f" || k === "F") { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); return; }
+    if (k === "b" || k === "B" || k === ".") return document.body.classList.toggle("blk");
+    if (k === "Home") return go(0);
+    if (k === "End") return go(steps.length - 1);
+  }
+  addEventListener("keydown", e => {
+    if (["ArrowRight", "ArrowLeft", "PageDown", "PageUp", " ", "ArrowUp", "ArrowDown", "Backspace"].includes(e.key)) e.preventDefault();
+    key(e.key);
+  });
+  $("next").addEventListener("click", e => { e.stopPropagation(); next(); });
+  $("prev").addEventListener("click", e => { e.stopPropagation(); prev(); });
+  $("side").addEventListener("click", next);
+  $("scene").addEventListener("click", next);
+  document.querySelector(".black").addEventListener("click", () => document.body.classList.remove("blk"));
+
+  const h = parseInt((location.hash || "").slice(1), 10);
+  idx = h >= 1 && h <= steps.length ? h - 1 : 0;
+  render(1);
+})();
+</script>
+</body>
+</html>

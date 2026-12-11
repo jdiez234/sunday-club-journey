@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunday Club · System-Map</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/sc.css">
+<style>
+/* ---------- linke Spalte ---------- */
+.left{position:absolute;left:32px;top:92px;width:362px;bottom:20px;display:flex;flex-direction:column;gap:14px}
+.pain{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.pain .sticker{font-size:13px;padding:5px 12px;box-shadow:2px 2px 0 var(--ink)}
+.claim{font-size:38px;font-weight:900;letter-spacing:-.035em;line-height:.98;margin-top:10px}
+.claim em{font-style:normal;color:var(--red)}
+.idea{font-size:15.5px;line-height:1.45;color:var(--ink-2);margin-top:10px}
+.h4{font-family:var(--mono);font-size:11px;letter-spacing:.12em;font-weight:600;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between}
+.role{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 10px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);margin-bottom:7px;transition:transform .12s}
+.role:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.role .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;border:2px solid var(--ink)}
+.role b{font-size:16px;display:block;line-height:1.1}
+.role span{font-size:12.5px;line-height:1.35;color:var(--ink-2);display:block;margin-top:2px}
+.role span i{font-style:normal;font-weight:700;color:var(--ink)}
+.agenote{font-size:12px;color:var(--muted);margin-top:2px}
+.north{background:var(--red);color:var(--cream-2);border:2px solid var(--ink);border-radius:14px;padding:14px 16px;box-shadow:3px 3px 0 var(--ink);margin-top:auto}
+.north .kick{color:var(--cream-2);opacity:.85}
+.north p{font-size:19px;font-weight:800;line-height:1.2;margin-top:6px;letter-spacing:-.01em}
+.north .src{color:var(--cream-2);opacity:.75;margin-top:6px;display:block}
+
+/* ---------- Diagramm ---------- */
+.dia{position:absolute;left:416px;top:84px;width:1168px;height:626px}
+.lane{position:absolute;left:0;right:0;border-radius:14px}
+.lane.ig{top:52px;height:128px;background:rgba(191,216,238,.55)}
+.lane.wa{top:188px;height:282px;background:rgba(255,251,244,.85);border:1.5px solid var(--line)}
+.lane.off{top:478px;height:146px;background:rgba(242,178,48,.28)}
+.lanelab{position:absolute;left:0;width:30px;display:flex;align-items:center;justify-content:center}
+.lanelab span{transform:rotate(-90deg);white-space:nowrap;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em}
+.lanelab span b{font-weight:800}
+.colh{position:absolute;top:14px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;font-weight:600;color:var(--ink)}
+.colh i{font-style:normal;color:var(--red)}
+.coldiv{position:absolute;top:44px;bottom:0;border-left:1.5px dashed rgba(22,33,62,.2)}
+svg.edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.edge{fill:none;stroke:var(--ink);stroke-width:2.2;transition:opacity .2s,stroke .2s}
+.edge.dash{stroke-dasharray:6 6}
+.edge.ring{stroke:var(--red);stroke-width:4}
+.elab{font-family:var(--mono);font-size:11.5px;fill:var(--ink-2);font-weight:600;transition:opacity .2s}
+.node{position:absolute;min-height:80px;text-align:left;padding:9px 12px 10px;background:var(--paper);border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,opacity .2s,box-shadow .2s;z-index:2}
+.node:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.node .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;font-weight:600;color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.node b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:4px;white-space:nowrap}
+.node[data-id="host"] b{font-size:14px;letter-spacing:-.04em}
+.node .s{display:block;font-size:12.5px;line-height:1.3;color:var(--ink-2);margin-top:3px}
+.node.loop{background:#fff}
+.node .chips{position:absolute;left:-2px;top:calc(100% + 5px);gap:4px;flex-wrap:nowrap}
+.node .chips .cchip{font-size:10px;padding:2px 6px}
+.ringlab{position:absolute;left:666px;top:368px;width:136px;text-align:center;z-index:2;padding:6px;border-radius:10px}
+.ringlab:hover{background:rgba(232,67,46,.08)}
+.ringlab b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--red)}
+.ringlab span{display:block;font-size:14px;font-weight:800;line-height:1.2;margin-top:4px}
+.ringlab small{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4px}
+/* Linsen */
+.dim .node:not(.hl){opacity:.22}
+.dim .edge:not(.hl),.dim .elab:not(.hl){opacity:.18}
+.node.hl{box-shadow:0 0 0 4px var(--gold),3px 3px 0 4px var(--ink)}
+
+/* ---------- untere Leiste ---------- */
+.bottom{position:absolute;left:416px;top:716px;width:1168px;height:176px;display:grid;grid-template-columns:1fr 360px;gap:16px}
+.lensbox{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:10px 14px;position:relative}
+.lensbtns{display:flex;gap:8px;align-items:center;margin-bottom:9px}
+.lensbtns .lab{font-family:var(--mono);font-size:11px;letter-spacing:.1em;font-weight:600;margin-right:4px}
+.lensbtn{white-space:nowrap;font-weight:750;font-size:13.5px;padding:6px 12px;border-radius:999px;border:2px solid var(--ink);background:#fff}
+.lensbtn[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.lensbtn .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.lenslead{font-size:14px;font-weight:700;margin-bottom:6px}
+.lenslist{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 20px;list-style:none}
+.lenslist li{font-size:12.5px;line-height:1.3}
+.lenslist li .src{font-size:9.5px;white-space:nowrap;margin-left:4px}
+.cta{background:var(--ink);color:var(--cream);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column}
+.cta .kick{color:var(--gold)}
+.cta p{font-size:15px;font-weight:700;line-height:1.3;margin:4px 0 auto}
+.cta .btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.cta .btns a.p{grid-column:1/-1}
+.cta a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:13.5px;padding:8px 6px;border-radius:999px;background:var(--cream);color:var(--ink)}
+.cta a.p{background:var(--red);color:var(--cream-2)}
+.cta a:hover{filter:brightness(1.08)}
+.blocks{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.blk{font-weight:750;font-size:12.5px;line-height:1.15;padding:5px 9px;border-radius:9px;border:1.5px solid var(--ink);background:var(--cream-2);text-align:left;min-height:38px}
+.blk:hover{background:var(--gold)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- linke Spalte: Für wen? Warum? -->
+  <section class="left" aria-label="Kernidee">
+    <div>
+      <div class="kick">Das Problem</div>
+      <div class="pain" style="margin-top:8px"><span class="sticker gold">„Was mach ich am Sonntag?“</span><span class="sticker">Sonntags ist alles zu.</span></div>
+      <h1 class="claim">When the shops close, <em>we open up.</em></h1>
+      <p class="idea">Locals teilen ihren Sonntag mit Newcomern: jede Woche online vorbereitet, am Sonntag gemeinsam erlebt.</p>
+    </div>
+    <div>
+      <div class="h4"><span>Für wen? Jede Seite gibt und bekommt</span></div>
+      <button class="role" data-role="newcomer"><span class="av" style="background:var(--sky)">N</span><span><b>Newcomer</b><span>gibt <i>Neugier, Perspektiven</i> · bekommt <i>Zugang, Zugehörigkeit</i></span></span></button>
+      <button class="role" data-role="local"><span class="av" style="background:var(--gold)">L</span><span><b>Locals</b><span>gibt <i>Insider-Tipps, Sonntage</i> · bekommt <i>internationale Kontakte</i></span></span></button>
+      <button class="role" data-role="partner"><span class="av" style="background:var(--cream-2)">P</span><span><b>Partner</b><span>gibt <i>Ort, Rabatt, Programm</i> · bekommt <i>neue Gäste</i></span></span></button>
+      <div class="agenote">Mitglieder 18–35 · Partner kooperieren, sind keine Mitglieder <span class="src">· SA F8–9 · VL04.1 F28</span></div>
+    </div>
+    <div class="north">
+      <div class="kick">Unser Ziel</div>
+      <p>Jeden Sonntag mindestens ein Treffen, das ohne das Core Team zustande kommt.</p>
+    </div>
+  </section>
+
+  <!-- Diagramm: Mitgliederweg × Kanal -->
+  <section class="dia" id="dia" aria-label="Community-System">
+    <div class="lane ig"></div><div class="lane wa"></div><div class="lane off"></div>
+    <div class="lanelab" style="top:52px;height:128px"><span><b>INSTAGRAM</b></span></div>
+    <div class="lanelab" style="top:188px;height:282px"><span><b>WHATSAPP-COMMUNITY</b></span></div>
+    <div class="lanelab" style="top:478px;height:146px"><span><b>VOR ORT</b></span></div>
+    <div class="colh" style="left:40px"><i>1</i> ENTDECKEN</div>
+    <div class="colh" style="left:260px"><i>2</i> ANKOMMEN</div>
+    <div class="colh" style="left:470px"><i>3</i> MITMACHEN · JEDE WOCHE</div>
+    <div class="colh" style="left:1014px"><i>4</i> WEITERGEBEN</div>
+    <div class="coldiv" style="left:248px"></div><div class="coldiv" style="left:458px"></div><div class="coldiv" style="left:1000px"></div>
+    <svg class="edges" id="edges" viewBox="0 0 1168 626" aria-hidden="true"></svg>
+    <button class="ringlab" id="ringlab"><b>JEDE WOCHE</b><span>Ein Ritual, das sich selbst trägt</span><small>Fotos &amp; Tipps → nächster Drop<br>Hook-Modell ›</small></button>
+  </section>
+
+  <!-- untere Leiste: Linsen + Demo-Einstieg -->
+  <section class="bottom">
+    <div class="lensbox">
+      <div class="lensbtns" role="group" aria-label="Linse wählen">
+        <span class="lab">ZEIGE:</span>
+        <button class="lensbtn" data-lens="austausch" aria-pressed="false"><span class="dot" style="background:#2E7A4C"></span>Austausch unter Mitgliedern</button>
+        <button class="lensbtn" data-lens="wieder" aria-pressed="false"><span class="dot" style="background:var(--red)"></span>Warum ich wiederkomme</button>
+        <button class="lensbtn" data-lens="team" aria-pressed="false"><span class="dot" style="background:var(--ink)"></span>Was unser Team beiträgt</button>
+      </div>
+      <div id="lensbody"></div>
+    </div>
+    <div class="cta">
+      <div class="kick">Selbst durchspielen</div>
+      <p>Ein Wochenende aus Sicht eines Mitglieds, in beiden Kanälen.</p>
+      <div class="btns"><a class="p" href="wochenende.html">Mateos Wochenende ›</a><a href="anmeldung.html">Anmeldung</a><a href="whatsapp.html">WhatsApp</a><a href="instagram.html">Instagram</a></div>
+    </div>
+  </section>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/sc.js"></script>
+<script src="assets/refs.js"></script>
+<script src="assets/blocks.js"></script>
+<script>
+SC.header("map.html");
+const esc = SC.esc, dia = document.getElementById("dia");
+const SHORT = {hook:"Hook",fogg:"Fogg",choice:"Auswahlparadox",nudge:"Nudging",proof:"Social Proof",ikea:"IKEA-Effekt",moderation:"Moderation",commdesign:"Komm.-Design",graph:"Social Graph",soc:"Sense of Community",element:"Verb. Element",rules10:"10 Regeln",mass:"Krit. Masse",governance:"Governance",firstweek:"Erste Woche",roles:"Lifecycle",jansen:"Erste Antwort",storytelling:"Storytelling",defaults:"Opt-in",brand:"Brand Community",recip:"Reziprozität",lasswell:"Lasswell",matrix:"Matrix",ethics:"Ethik"};
+
+/* Positionen im Diagramm (x, y, Breite) */
+const POS = {
+  ig:[40,84,206], pictures:[821,84,176],
+  welcome:[260,206,176], qa:[260,356,150], drop:[646,206,176], plans:[471,356,176], recap:[821,356,176], alumni:[1014,206,148],
+  big:[260,506,176], sunday:[639,506,190], host:[1014,506,148]
+};
+const LOOP = ["drop","plans","sunday","recap"];
+for (const [id,[x,y,w]] of Object.entries(POS)) {
+  const n = SC.nodes[id], b = document.createElement("button");
+  b.className = "node" + (LOOP.includes(id) ? " loop" : ""); b.dataset.id = id;
+  b.style.cssText = `left:${x}px;top:${y}px;width:${w}px`;
+  b.innerHTML = `<span class="k">${esc(n.kicker)}</span><b>${esc(n.label)}</b><span class="s">${esc(n.sub)}</span>
+    <span class="chips team-only flex">${n.concepts.slice(0,1).map(c=>`<span class="cchip">${SHORT[c]}</span>`).join("")}</span>`;
+  b.addEventListener("click", () => openNode(id));
+  dia.append(b);
+}
+
+/* Kanten */
+const C = {x:734, y:398, rx:175, ry:150};   // Wochenkreis
+const E = [
+  // [id, path, lenses, label, lx, ly, anchor, rot]
+  ["e-ig-big", "M143 170 V548 H256", ["team"], "Anmeldung", 146, 300, "start", 0],
+  ["e-ig-big2", "", ["team"], "Mailchimp → Eventfrog", 146, 316, "start", 0],
+  ["e-big-wel", "M424 504 V292", ["austausch","team"], "QR-Code", 438, 440, "middle", -90],
+  ["e-wel-drop", "M438 248 H642", ["team"], "erster Drop", 540, 240, "middle", 0],
+  ["e-recap-pic", "M982 354 V170", ["wieder","team"], "mit Einverständnis", 972, 262, "middle", -90],
+  ["e-sun-host", "M824 562 H1010", ["wieder"], "3 Big Sundays +", 918, 538, "middle", 0],
+  ["e-sun-host2", "", ["wieder"], "1 eigener Sonntag", 918, 552, "middle", 0],
+  ["e-host-alu", "M1088 504 V292", ["wieder"], "wer wegzieht", 1076, 400, "middle", -90],
+  ["e-alu-ig", "M1088 204 V66 H135 V80", ["wieder"], "Alumni empfehlen den Club der nächsten Kohorte · jedes Semester neu", 610, 60, "middle", 0]
+];
+const svg = document.getElementById("edges");
+let s = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#16213E"/></marker>
+<marker id="ahr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E8432E"/></marker></defs>`;
+s += `<ellipse class="edge ring" data-l="wieder austausch" cx="${C.x}" cy="${C.y}" rx="${C.rx}" ry="${C.ry}"/>`;
+// Pfeilspitzen auf dem Kreis (gegen den Uhrzeigersinn: Drop → Plans → Sonntag → Rückblick → Drop)
+[[-135],[135],[45],[-45]].forEach(([deg])=>{
+  const a = deg*Math.PI/180, px = C.x + C.rx*Math.cos(a), py = C.y + C.ry*Math.sin(a);
+  const tx = C.rx*Math.sin(a), ty = -C.ry*Math.cos(a);          // Tangente (gegen Uhrzeigersinn)
+  const ang = Math.atan2(ty, tx)*180/Math.PI;
+  s += `<path class="edge ring" data-l="wieder austausch" d="M-8 -7 L6 0 L-8 7 z" fill="#E8432E" stroke="none" transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${ang.toFixed(1)})"/>`;
+});
+for (const [id,d,l,t,lx,ly,anc,rot] of E) {
+  if (d) s += `<path class="edge${id==="e-recap-pic"?" dash":""}" data-l="${l.join(" ")}" d="${d}" marker-end="url(#ah)"/>`;
+  s += `<text class="elab" data-l="${l.join(" ")}" x="${lx}" y="${ly}" text-anchor="${anc}"${rot?` transform="rotate(${rot} ${lx} ${ly})"`:""}>${esc(t)}</text>`;
+}
+svg.innerHTML = s;
+
+/* Drawer: Knoten */
+function openNode(id){
+  const n = SC.nodes[id];
+  SC.openDrawer(`<div class="kick">${esc(n.kicker)}</div><h2>${esc(n.label)}</h2>
+    <p class="what">${esc(n.what)}</p>${SC.rowsHTML(n)}
+    <p class="src">Quelle: ${esc(n.src)}</p>${SC.ev("n:"+id)}
+    ${SC.conceptsHTML(n.concepts)}
+    ${n.demo?`<a class="go" href="${n.demo}">Im Demo ansehen ›</a>`:""}`);
+}
+document.getElementById("ringlab").addEventListener("click",()=>{
+  SC.openDrawer(`<div class="kick">Der Wochenkreis</div><h2>Ein Ritual, das sich selbst trägt</h2>
+    <p class="what">Der Drop stösst an, Members verabreden sich, treffen sich am Sonntag und bringen Fotos und Tipps zurück – die im nächsten Drop wieder auftauchen. Das Team stösst an, die Mitglieder organisieren den Rest.</p>
+    <div class="rows">
+      <div class="row m"><b>Trigger</b><span>Sunday Drop jeden Samstag um 18:00 (extern); „Was mach ich am Sonntag?“ (intern)</span></div>
+      <div class="row o"><b>Handlung</b><span>Zusage per Klick in der Umfrage, „Wer kommt mit?“</span></div>
+      <div class="row t"><b>Belohnung</b><span>Variabel: jedes Mal neue Leute und Orte</span></div>
+      <div class="row m"><b>Investment</b><span>Fotos und Tipps teilen, Sonntage organisieren, später Local Host werden</span></div>
+    </div><p class="src">Quelle: KP S. 16 · SA F11</p>${SC.ev("ring")}${SC.conceptsHTML(["hook","fogg","ethics"])}`);
+});
+
+/* Drawer: Rollen & Personas */
+document.querySelectorAll(".role").forEach(b=>b.addEventListener("click",()=>{
+  const r = SC.roles[b.dataset.role];
+  SC.openDrawer(`<div class="kick">Zielgruppe · Rolle</div><h2>${esc(r.name)}</h2><p class="what">${esc(r.who)}</p>
+    <div class="rows"><div class="row o"><b>Gibt</b><span>${esc(r.gives)}</span></div><div class="row m"><b>Bekommt</b><span>${esc(r.gets)}</span></div></div>
+    <h3 style="color:var(--red)">Personas</h3>
+    ${r.personas.map(([n,q,src])=>`<div class="concept" style="border-color:var(--ink)"><div class="h"><strong>${esc(n)}</strong></div><p>${esc(q)}</p><p class="src">${esc(src)}</p></div>`).join("")}
+    <p class="src" style="margin-top:12px">Quelle: ${esc(r.src)}${b.dataset.role!=="partner"?" · Altersspanne 18–35 gemäss SA F8–9":""}</p>${SC.ev("r:"+b.dataset.role)}
+    ${SC.conceptsHTML(["recip","mass"])}`);
+}));
+
+/* Linsen */
+const lensbody = document.getElementById("lensbody");
+function defaultLens(){
+  lensbody.innerHTML = `<div class="lenslead">Bausteine des Konzepts <span class="src" style="font-weight:500">· beantworten die zentralen Kursfragen</span></div>
+  <div class="blocks">${SC.blockOrder.map(id=>`<button class="blk" data-b="${id}">${esc(SC.blocks[id].t)}</button>`).join("")}</div>`;
+  lensbody.querySelectorAll(".blk").forEach(b=>b.addEventListener("click",()=>SC.openBlock(b.dataset.b)));
+}
+function setLens(l){
+  document.querySelectorAll(".lensbtn").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lens===l));
+  dia.classList.toggle("dim", !!l);
+  dia.querySelectorAll(".node").forEach(n=>n.classList.toggle("hl", !!l && SC.nodes[n.dataset.id].lenses.includes(l)));
+  svg.querySelectorAll("[data-l]").forEach(e=>e.classList.toggle("hl", !!l && e.dataset.l.split(" ").includes(l)));
+  if(!l) return defaultLens();
+  const L = SC.lenses[l];
+  lensbody.innerHTML = `<div class="lenslead">${esc(L.lead)}</div><ul class="lenslist">${L.items.map(([t,s])=>`<li><span>${esc(t)}</span><span class="src">${esc(s)}</span></li>`).join("")}</ul>`;
+}
+let cur = null;
+document.querySelectorAll(".lensbtn").forEach(b=>b.addEventListener("click",()=>{ cur = cur===b.dataset.lens?null:b.dataset.lens; setLens(cur); }));
+defaultLens();
+const hb = location.hash.match(/^#b=(\w+)/), hn = location.hash.match(/^#n=(\w+)/);
+if (hb && SC.blocks[hb[1]]) SC.openBlock(hb[1]); else if (hn && SC.nodes[hn[1]]) openNode(hn[1]);
+</script>
+</body>
+</html>

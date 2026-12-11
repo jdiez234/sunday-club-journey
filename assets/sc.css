@@ -1,0 +1,130 @@
+/* Sunday Club – Präsentations-Demo · gemeinsames Stylesheet
+   Farben aus dem Pitch (Sunday_Club_Pitch.pdf) und brand.png */
+:root{
+  --red:#E8432E; --red-deep:#B8170F; --cream:#F4E7D3; --cream-2:#FBF3E6; --paper:#FFFBF4;
+  --gold:#F2B230; --sky:#BFD8EE; --ink:#16213E; --ink-2:#3A4258; --muted:#6E675E; --line:rgba(22,33,62,.14);
+  --ig:#C13584; --wa:#1FA855; --off:#E8432E;
+  --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* ---------- Bühne 1600×900, skaliert auf jede Präsentationsgrösse ---------- */
+#stage{position:fixed;left:0;top:0;width:1600px;height:900px;background:var(--cream);transform-origin:0 0;overflow:hidden}
+
+/* ---------- Kopfzeile ---------- */
+.top{position:absolute;left:0;right:0;top:0;height:72px;display:flex;align-items:center;gap:18px;padding:0 32px;border-bottom:2px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.lg{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.brand .lg{width:46px;height:46px;border-radius:9px}
+.brand b{font-weight:900;font-size:21px;letter-spacing:-.02em;line-height:1}
+.brand small{display:block;white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);margin-top:3px;font-weight:500}
+.tabs{display:flex;gap:4px;margin-left:8px}
+.tabs a{font-weight:700;font-size:15px;text-decoration:none;padding:9px 13px;white-space:nowrap;border-radius:999px;display:flex;align-items:center;gap:8px}
+.tabs a:hover{background:rgba(22,33,62,.07)}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--cream)}
+.tabs .n{font-family:var(--mono);font-size:11px;opacity:.6;font-weight:500}
+.top .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+.toggle{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;padding:8px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--paper)}
+.toggle .sw{width:34px;height:20px;border-radius:999px;background:#cfc6b8;position:relative;transition:background .2s}
+.toggle .sw::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s}
+body.team .toggle .sw{background:#2F5FA8}
+body.team .toggle .sw::after{left:17px}
+.linkbtn{font-weight:700;font-size:14px;padding:9px 11px;white-space:nowrap;border-radius:999px;text-decoration:none}
+.linkbtn:hover{background:rgba(22,33,62,.07)}
+
+/* ---------- Typo-Bausteine ---------- */
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--red)}
+.src{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em}
+.sticker{display:inline-block;font-weight:800;font-size:14px;padding:6px 14px;border:2px solid var(--ink);border-radius:999px;box-shadow:3px 3px 0 var(--ink);background:var(--paper);white-space:nowrap}
+.sticker.gold{background:var(--gold)} .sticker.sky{background:var(--sky)} .sticker.red{background:var(--red);color:var(--cream-2)}
+
+/* Konzept-Chips (Team-Ansicht) */
+.cchip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:600;color:#fff;background:#2F5FA8;border-radius:5px;padding:3px 7px;white-space:nowrap}
+.team-only{display:none!important}
+body.team .team-only{display:revert!important}
+body.team .team-only.flex{display:flex!important}
+
+/* ---------- Drawer (Details auf Abruf) ---------- */
+.scrim{position:absolute;inset:72px 0 0 0;background:rgba(22,33,62,.28);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:absolute;top:72px;right:0;bottom:0;width:560px;background:var(--paper);border-left:2px solid var(--ink);transform:translateX(100%);transition:transform .25s ease;z-index:41;overflow:auto;padding:30px 34px 40px}
+.drawer.on{transform:none}
+.drawer .x{position:absolute;right:18px;top:16px;width:40px;height:40px;border-radius:50%;font-size:22px;font-weight:700}
+.drawer .x:hover{background:rgba(22,33,62,.08)}
+.drawer h2{font-size:34px;font-weight:900;letter-spacing:-.025em;line-height:1.05;margin:8px 0 12px}
+.drawer p.what{font-size:17px;line-height:1.5;color:var(--ink-2);margin-bottom:20px}
+.rows{display:grid;gap:10px;margin-bottom:22px}
+.row{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:12px 14px;border-radius:10px;background:var(--cream-2);border:1px solid var(--line)}
+.row b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding-top:3px}
+.row span{font-size:15.5px;line-height:1.45}
+.row.m b{color:var(--red)} .row.o b{color:#2E7A4C} .row.t b{color:var(--ink)}
+.drawer h3{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:24px 0 10px;color:#2F5FA8}
+.concept{border:1.5px solid #2F5FA8;border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.concept .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.concept .h strong{font-size:15.5px}
+.concept .h .cchip{flex:none}
+.concept p{font-size:14px;line-height:1.45;margin-top:6px;color:var(--ink-2)}
+.concept p i{font-style:normal;font-weight:700;color:var(--ink)}
+.drawer .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--red);color:var(--cream-2);font-weight:800;padding:12px 18px;border-radius:999px;text-decoration:none;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+
+/* Hinweis für kleine Fenster */
+.hint{position:absolute;left:32px;bottom:14px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.drawer{overscroll-behavior:contain}
+button,a{touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.drawer.wide{width:900px}
+.linkbtn[aria-current=page]{background:var(--ink);color:var(--cream)}
+table.bt{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4;margin:4px 0}
+table.bt th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:7px 8px;border-bottom:2px solid var(--ink)}
+table.bt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.bt td.f{font-weight:700;width:24%}
+table.bt.kpi td{font-size:13px}
+.art{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:600;padding:1px 5px;border-radius:4px;margin-top:3px}
+.art-Q{background:#DDEFD9;color:#1F5C38}.art-B{background:#DCE7F5;color:#2F5FA8}.art-S{background:#FBE6C2;color:#7A4B00}
+.drawer h3.bh{color:var(--red);margin:18px 0 8px}
+ul.bl{list-style:none;display:grid;gap:6px;margin:4px 0}
+ul.bl li{font-size:14.5px;line-height:1.4;padding-left:16px;position:relative}
+ul.bl li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+svg.graph{width:100%;height:auto;background:var(--cream-2);border-radius:10px;border:1px solid var(--line);font-family:var(--sans)}
+svg.graph .gt{font-family:var(--mono);font-size:9.5px;font-weight:600;fill:#E8432E;letter-spacing:.08em}
+
+/* Konzept-Sprechblasen in den Demos */
+.ctag{display:none;position:absolute;z-index:7;top:-10px;right:6px;pointer-events:none;align-items:center;gap:5px;background:#2F5FA8;color:#fff;font:700 10.5px/1.15 Inter,system-ui,sans-serif;letter-spacing:0;padding:3px 8px;border-radius:9px;white-space:nowrap;box-shadow:0 2px 6px rgba(22,33,62,.3);text-align:left}
+.ctag small{font:500 9.5px/1 Inter,system-ui,sans-serif;opacity:.85}
+.ctag::after{content:"";position:absolute;bottom:-4px;right:12px;border:4px solid transparent;border-top-color:#2F5FA8;border-bottom:0}
+body.team .ctag{display:inline-flex}
+.ctag.al::after{left:12px;right:auto}
+.ctag{color:#fff!important;font-size:10.5px!important}
+.ctag small{color:inherit!important;font-size:9.5px!important;display:inline!important}
+
+/* ---------- Quellen-Chips und Popover ---------- */
+button.ref{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0 1px;margin:0;border-bottom:1px dotted currentColor;border-radius:2px;cursor:pointer;text-align:inherit;line-height:inherit;white-space:normal}
+button.ref:hover,button.ref[aria-expanded=true]{color:#2F5FA8;background:rgba(47,95,168,.1);border-bottom-color:#2F5FA8}
+.cchip button.ref{color:#fff;border-bottom-color:rgba(255,255,255,.6)}
+.cchip button.ref:hover,.cchip button.ref[aria-expanded=true]{color:#fff;background:rgba(255,255,255,.18)}
+.ev{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px}
+.ev .evl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:2px}
+button.ref.evc{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 8px;white-space:nowrap;line-height:1.3}
+button.ref.evc:hover,button.ref.evc[aria-expanded=true]{border-color:#2F5FA8;color:#2F5FA8;background:#fff}
+.refpop{position:absolute;z-index:80;width:340px;background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:11px 14px 12px;box-shadow:0 8px 24px rgba(22,33,62,.22);font-family:var(--sans);color:var(--ink);text-align:left;letter-spacing:0;white-space:normal}
+.refpop[hidden]{display:none}
+.refpop .rk{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#2F5FA8}
+.refpop .rt{font-size:15px;font-weight:800;line-height:1.25;margin:3px 0 4px}
+.refpop .rl{list-style:none;margin:4px 0 6px;display:grid;gap:3px}
+.refpop .rl li{font-size:12.5px;line-height:1.35;display:grid;grid-template-columns:34px 1fr;gap:4px}
+.refpop .rl b{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:1px}
+.refpop .rf{font-size:13px;line-height:1.42;color:var(--ink-2);margin:4px 0}
+.refpop .rc{font-family:var(--mono);font-size:10px;line-height:1.45;color:var(--muted);margin-top:6px}
+.refpop .ru{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:700;color:#2F5FA8;text-decoration:none}
+.refpop .ru:hover{text-decoration:underline}
+.explain .nav .src button.ref,.explain button.ref{font:inherit;font-weight:inherit;font-size:inherit;white-space:normal;padding:0 1px;border:0;border-bottom:1px dotted currentColor;border-radius:2px;background:none;box-shadow:none;color:inherit;text-decoration:none}
+.explain .nav .src button.ref:hover,.explain .nav .src button.ref[aria-expanded=true]{color:#2F5FA8;background:rgba(47,95,168,.1)}
+.explain button.ref.evc{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 8px;white-space:nowrap;line-height:1.3}
+.explain button.ref.evc:hover,.explain button.ref.evc[aria-expanded=true]{border-color:#2F5FA8;color:#2F5FA8;background:#fff}
+.explain .ev{margin:10px 0 0}
