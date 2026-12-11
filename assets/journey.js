@@ -42,11 +42,14 @@ J.steps = [
   { st: "D", page: "whatsapp.html", id: "drop2", stay: true, cap: "Eine Woche später: Mateos Tipp im Drop", tag: { c: "Hook-Modell · 4 Investment", e: "Mateos eigener Tipp steht im nächsten Drop – er gestaltet mit." } },
 
   { st: "M", page: "whatsapp.html", id: "qa", act: true, scene: "mod", n: 1, cap: "Q&A: Members antworten einander", tag: { c: "Empowerment-Moderation", e: "Wir geben Struktur – die Antworten kommen von Members.", n: "56 % vs. 44 %", f: "posten wieder – mit vs. ohne Antwort auf den ersten Beitrag", s: "Joyce & Kraut 2006" } },
-  { st: "M", page: "whatsapp.html", id: "qa", done: true, scene: "mod", n: 2, cap: "Zwei Zielwerte im Pilot-Semester" },
+  { st: "M", page: "whatsapp.html", id: "qa", done: true, scene: "mod", n: 2, cap: "Wenn es kippt: Meldeweg in 5 Stufen" },
+  { st: "M", page: "whatsapp.html", id: "qa", done: true, scene: "mod", n: 3, cap: "Zwei Zielwerte im Pilot-Semester" },
+  { st: "M", page: "whatsapp.html", id: "qa", done: true, scene: "mod", n: 4, cap: "Feedback: sammeln, entscheiden, testen, umsetzen" },
 
   { st: "E", page: "whatsapp.html", id: "host", act: true, ref: { logo: "midnightrunners", name: "Midnight Runners", them: "Rund 240 freiwillige Crew Captains tragen die Läufe", us: "Local Hosts tragen den Club mit" }, scene: "ladder", n: 1, cap: "Mitte November: persönliche Einladung" },
   { st: "E", page: "whatsapp.html", id: "host", done: true, scene: "ladder", n: 2, tag: { c: "Membership Life Cycle", e: "Vom Visitor zum Local Host: Verantwortung wandert vom Core Team zu den Members." }, cap: "Vom Visitor zum Local Host" },
 
+  { st: "S", scene: "mkt" },
   { st: "S", scene: "money", n: 1 },
   { st: "S", scene: "money", n: 2 },
   { st: "S", scene: "money", n: 3 },
@@ -64,15 +67,19 @@ J.launch = {
     { t: "14:45", h: "Restaurant 3 Linden", b: "Kaffee offeriert, QR-Code, Gruppenfoto", qr: true },
     { t: "16:00", h: "Balthasar", b: "Drink bis 18 Uhr" }
   ],
-  chips: ["5 CHF über Eventfrog", "Kleingruppen mit 1–2 Locals"],
+  chips: ["5 CHF über Eventfrog"],
   after: "Erster Drop am Samstag · Woche 2–4: Local Host lädt persönlich ein · nach einem Monat: nächster Big Sunday"
 };
 J.mod = {
+  core: ["Eliana · Pascale · Luc · Julia", "Aufnahme, Local-Host-Rollen, Sanktionen · feste Ansprechperson, Einspruch bei zweiter Person"],
   rows: [
-    ["Frage bleibt offen", "erfahrenen Member einbeziehen"],
-    ["Treffen läuft von selbst", "nicht eingreifen"],
-    ["Ton wird persönlich", "Regel erklären, Betroffene schützen"]
+    ["1 Frage bleibt offen", "unterstützen"],
+    ["2 Kontroverse", "strukturieren"],
+    ["3 Persönlicher Angriff", "stoppen"],
+    ["4 Wiederholt", "Verwarnung im Gespräch"],
+    ["5 Keine Änderung", "Ausschluss"]
   ],
+  feedback: [["Sammeln", "Polls und Rückmeldungen im Q&A"], ["Governance", "Core Team entscheidet nach klaren Befugnissen – und fragt auch stille Members"], ["Testen", "Änderung erst ausprobieren, z. B. eine strukturierte Eventübersicht"], ["Zurückmelden und umsetzen", "In Announcements erklären, was sich ändert und warum – dann fest einführen"]],
   rhythm: "Samstag 18:00 Drop · Q&A laufend · einmal im Monat Big Sunday",
   kpis: [["≥ 90 %", "der Erstfragen innert 24 h beantwortet"], ["≥ 70 %", "der Q&A-Antworten kommen von Members"]]
 };
@@ -89,12 +96,19 @@ J.money = {
   left: [
     ["Beitritt", "immer gratis"],
     ["Big Sunday", "kostendeckender Beitrag via Eventfrog"],
-    ["Sponsoring", "Basic · Plus · Premium – drei Stufen (Kompromiss-Effekt)"],
+    ["Sponsoring", "Partner präsentieren den Big Sunday · Basic, Plus, Premium (Kompromiss-Effekt)"],
     ["Partner", "Cafés, Museen, Bergbahnen, Vereine: Ort, Rabatt oder Programm"],
     ["Nie", "Werbung im Chat"]
   ],
-  north: ["≥ 1", "Treffen ohne Core Team – jeden Sonntag nach dem Pilot‑Semester"],
-  members: ["80–100", "Members im Pilot-Semester"],
-  back: ["≥ 40 %", "der Erstbesuchenden kommen im selben Semester wieder"],
+  north: ["≥ 1", "Treffen ohne Core Team – jeden Sonntag nach dem Pilot‑Semester", "Sunday Plans"],
+  members: ["80–100", "Members im Pilot-Semester", "WhatsApp-Community"],
+  back: ["≥ 40 %", "der Erstbesuchenden kommen im selben Semester wieder", "Eventfrog"],
+  next: "Nachfolge: Locals, Full-Degree-Studierende und Young Professionals bleiben über Jahre – Alumni empfehlen den Club weiter",
   road: [["Pilot-Semester", "kritische Masse in St. Gallen"], ["Ab 2. Semester", "Local Hosts übernehmen"], ["Später", "weitere Städte"]]
+};
+
+J.mkt = {
+  rows: [["Owned", "Instagram, Sunday Drop"], ["Shared", "Fotos und Empfehlungen der Members"], ["Earned", "Empfehlungen durch SHSG-Buddys, International Office, Arbeitgeber"], ["Paid", "keine"]],
+  flow: [["Unsere Kanäle", "Instagram, Sunday Drop"], ["Meinungsführer", "Local Hosts, Locals, Alumni – Nano-Influencer"], ["Ihr Umfeld", "Newcomer, die sie persönlich einladen"]],
+  steps: ["1 · Information", "2 · persönliche Empfehlung"]
 };
