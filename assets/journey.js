@@ -19,7 +19,7 @@ J.steps = [
   { st: "start", scene: "intro" },
 
   { st: "A", page: "instagram.html", id: "drop", act: true, cap: "Der Drop-Post – öffentlich, auch für Nicht-Mitglieder", tag: { c: "Owned & Earned Media", e: "Mateo kommt über eine Empfehlung und sieht unser eigenes Instagram – ohne bezahlte Werbung." } },
-  { st: "A", page: "instagram.html", id: "profile", act: true, cap: "Profil und Highlight «Give & Take»" },
+  { st: "A", page: "instagram.html", id: "profile", act: true, link: true, cap: "Profil und Highlight «Give & Take»" },
 
   { st: "B", page: "anmeldung.html", id: "form", act: true, cap: "1 · Link in der Bio → kurzes Formular mit Altersprüfung", tag: { c: "Fogg-Verhaltensmodell", e: "Mateo ist motiviert – also machen wir es leicht: Link, wenige Felder, fertig." } },
   { st: "B", page: "anmeldung.html", id: "mail", cap: "2 · Die Einladung kommt per Newsletter" },

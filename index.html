@@ -85,11 +85,12 @@
     if (m.sc === "key") return key(m.key);
     if (!fr) return;
     /* Tippen im Handy: Handlung fertig → im selben Handy weiter zum nächsten Tippziel, sonst Weiter-Knopf pulsiert */
+    if (m.sc === "link" && fr === F[act]) { document.body.classList.remove("nextp"); return go(idx + 1, 1); }
     if (m.sc === "acted" && !m.now && fr === F[act]) {
       acted = true; shown.done = true;
       const here = idx, nx = steps[idx + 1];
       if (nx && nx.page && nx.page === steps[idx].page && !nx.info) setTimeout(() => { if (idx === here) go(idx + 1, 1); }, 1100);
-      else document.body.classList.add("nextp");
+      else if (!steps[idx].link) document.body.classList.add("nextp");
       return;
     }
     if (m.sc === "ready") {
