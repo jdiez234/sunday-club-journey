@@ -282,7 +282,7 @@ function scrForm(){
       <div class="btnr btnig">📷 Follow us on Instagram</div><p class="demo-note">Demo: Es wird nichts gesendet.</p></div>`;
   else body = `<div class="bar"></div><h3>Your Sunday starts here.</h3>
       <p class="l">New to Switzerland or a local looking to meet new people? Leave your details and we'll let you know when registration for our next event opens.</p>
-      <div class="two"><div><label>First name *</label><input type="text" data-f="first" value="${esc(f.first||"")}"></div><div><label>Last name *</label><input type="text" data-f="last" value="${esc(f.last||"")}"></div></div>
+      <div class="two"><div><label>First name *</label><input type="text" data-f="first" class="${SC.embed && E.cur().id==="form" && !E.done && !valid(f) ? "tap" : ""}" value="${esc(f.first||"")}"></div><div><label>Last name *</label><input type="text" data-f="last" value="${esc(f.last||"")}"></div></div>
       <label>Email address *</label><input type="email" data-f="mail" value="${esc(f.mail||"")}">
       <div class="two"><div><label>Age *${SC.ctag(["rules10"],"top:-20px;right:auto;left:30px",{left:true})}</label>${sel("age",["Under 18","18–24","25–29","30–35","Over 35"],"Select age")}</div><div><label>Nationality <i>(optional)</i></label>${sel("nat",["Brazilian","Italian","Japanese","Spanish","Swiss","Other"],"Select")}</div></div>
       <label>Which best describes you? *</label>
@@ -365,9 +365,12 @@ scr.addEventListener("input", e => {
   if (el.tagName==="SELECT" || el.type==="radio" || el.type==="checkbox") { render(); }
 });
 scr.addEventListener("click", e => {
+  /* Reise: Tippen ins leere Formular füllt es für Mateo aus und sendet ab */
+  if (SC.embed && E.cur().id==="form" && !E.done && !valid(S.form) && e.target.closest("input,select,label")) { e.preventDefault(); document.activeElement && document.activeElement.blur(); E.act(); return; }
   if (e.target.closest("[data-back]")) { S.reject=false; S.form.age=""; render(); return; }
   const a = e.target.closest("[data-act]"); if (!a) return;
   const id = a.dataset.act; if (E.cur().id !== id || E.done) return;
+  if (id==="form" && SC.embed && !valid(S.form)) { E.act(); return; }
   if (id==="form") {
     const err = scr.querySelector("#err");
     if (!valid(S.form)) { err.textContent = "Please fill in all fields marked * and accept the privacy notice."; return; }

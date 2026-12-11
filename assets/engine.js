@@ -75,7 +75,7 @@ SC.engine = function (cfg) {
     if (tok !== E.token) return;
     E.busy = false; E.done = true;
     cfg.render(); panel();
-    if (SC.embed && parent !== window) parent.postMessage({ sc: "acted", id: cfg.steps[E.i].id }, "*");
+    if (SC.embed && parent !== window) parent.postMessage({ sc: "acted", id: cfg.steps[E.i].id, now: true }, "*");
   }
   E.go = go; E.act = act; E.actNow = actNow; E.panel = panel;
   E.ids = cfg.steps.map(s => s.id);

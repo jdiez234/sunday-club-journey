@@ -58,4 +58,6 @@ body.team .explain .row span{font-size:15px}
 html.embed body,html.embed #stage{background:transparent}
 html.embed .top,html.embed .steps,html.embed .explain,html.embed .drawer,html.embed .scrim{display:none!important}
 html.embed .phone{left:236px;top:80px}
-html.embed .tap{animation:none;outline-color:rgba(232,67,46,.55)!important}
+html.embed .tap{animation:tapg 1.2s infinite;outline-width:4px!important}
+html.embed .tap::after{content:"";position:absolute;inset:-6px;border-radius:14px;pointer-events:none;animation:tapr 1.2s infinite}
+@keyframes tapr{0%{box-shadow:0 0 0 0 rgba(232,67,46,.55)}100%{box-shadow:0 0 0 16px rgba(232,67,46,0)}}

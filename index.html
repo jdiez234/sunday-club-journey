@@ -84,6 +84,14 @@
     const fr = F.find(f => f.el.contentWindow === ev.source);
     if (m.sc === "key") return key(m.key);
     if (!fr) return;
+    /* Tippen im Handy: Handlung fertig → im selben Handy weiter zum nächsten Tippziel, sonst Weiter-Knopf pulsiert */
+    if (m.sc === "acted" && !m.now && fr === F[act]) {
+      acted = true; shown.done = true;
+      const here = idx, nx = steps[idx + 1];
+      if (nx && nx.page && nx.page === steps[idx].page && !nx.info) setTimeout(() => { if (idx === here) go(idx + 1, 1); }, 1100);
+      else document.body.classList.add("nextp");
+      return;
+    }
     if (m.sc === "ready") {
       const first = !fr.ready; fr.ready = true;
       if (fr.onReady) { const cb = fr.onReady; fr.onReady = null; cb(); }
@@ -108,13 +116,12 @@
     }));
     $("ct").textContent = `${idx + 1}/${steps.length}`;
   }
-  /* Konzept-Tag: Konzept + Autor immer; Kennzahl (oder Kurzerklärung) nur beim ersten Schritt der Station */
-  function tag(st, first) {
-    const t = st && st.tag;
+  /* Konzept-Tag nur dort, wo das Konzept genau zum gezeigten Moment passt: Konzept + was es bei uns heisst (+ ggf. eine Zahl) */
+  function tag(t) {
     $("ctg").style.display = t ? "" : "none";
     if (!t) return;
-    const fx = first && t.f ? `<div class="fx">${t.n ? `<span class="n">${esc(t.n)}</span>` : ""}<span class="f">${esc(t.f)}</span></div>${t.s ? `<div class="s">${esc(t.s)}</div>` : ""}` : "";
-    $("ctg").innerHTML = `<div class="k">KONZEPT</div><div class="c">${esc(t.c)}</div><div class="a">${esc(t.a)}</div>${fx}`;
+    const fx = t.n ? `<div class="fx"><span class="n">${esc(t.n)}</span><span class="f">${esc(t.f)}${t.s ? ` <span style="opacity:.7">(${esc(t.s)})</span>` : ""}</span></div>` : "";
+    $("ctg").innerHTML = `<div class="k">KONZEPT</div><div class="c">${esc(t.c)}</div><div class="e">${esc(t.e)}</div>${fx}`;
   }
   function dots(st) {
     const own = steps.map((x, j) => [x, j]).filter(([x]) => x.st === st);
@@ -173,11 +180,12 @@
     const s = steps[idx], st = ST[s.st];
     document.body.classList.toggle("bs", !!st.backstage);
     document.body.classList.toggle("noframe", !s.page);
-    pills(); tag(st, steps.findIndex(x => x.st === s.st) === idx);
+    pills(); tag(s.tag);
     const full = !s.page;
     $("scene").innerHTML = full ? sceneHTML(s) : "";
     $("side").innerHTML = full ? "" : `<div class="side">${sideHTML(s, st)}</div>`;
     $("ctg").style.width = s.scene === "money" ? "620px" : "";
+    document.body.classList.toggle("nextp", !s.page || !s.act);
     if (s.page) {
       const done = !!s.done || (dir < 0 && !!s.act);
       wantPage(s, done);
@@ -193,7 +201,7 @@
   }
   function next() {
     const s = steps[idx];
-    if (s.page && s.act && !acted) { send(F[act], { cmd: "act" }); acted = true; shown.done = true; return; }
+    if (s.page && s.act && !acted) { send(F[act], { cmd: "act" }); return; }
     go(idx + 1, 1);
   }
   function prev() { go(idx - 1, -1); }
