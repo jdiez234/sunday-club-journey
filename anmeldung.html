@@ -173,13 +173,13 @@ body.team .explain .tconcepts,.explain .tconcepts{display:none!important}
 SC.header("anmeldung.html");
 const esc = SC.esc, scr = document.getElementById("screen");
 const LOGO = "assets/logo.png";
-/* Reise-Modus (?p=mateo): Mateo meldet sich für den Launch Sunday an – Daten aus den Entscheidungen (13:30 Marktplatz, 40 Plätze, 5 CHF, QR im 3 Linden). */
+/* Reise-Modus (?p=mateo): Mateo meldet sich für den Launch Sunday an – Daten aus den Entscheidungen (13:30 Marktplatz, 5 CHF, QR im 3 Linden). */
 const MATEO = /(^|[?&])p=mateo/.test(location.search);
 const P = MATEO
   ? {first:"Mateo", last:"G.", mail:"mateo@example.com", age:"18–24", nat:"Spanish", ageN:"21",
      banner:"LAUNCH SUNDAY", h4:"Launch Sunday.<br><em>Sunday like a local!</em>", when:"St. Gallen · Sunday · 13:30 · Marktplatz",
-     h5:"New faces. A Sunday together.", body:"Our first event is coming up! Meet the people behind Sunday Club – newcomers and locals aged 18–35. 40 spots, CHF 5 on Eventfrog.",
-     tk:"Contribution for the Launch Sunday · 40 spots", tkh:"Launch Sunday ticket", qrk:"AT THE LAUNCH SUNDAY · 3 LINDEN", tq:"14:46", tw:"14:47"}
+     h5:"New faces. A Sunday together.", body:"Our first event is coming up! Meet the people behind Sunday Club – newcomers and locals aged 18–35. CHF 5 on Eventfrog.",
+     tk:"Contribution for the Launch Sunday", tkh:"Launch Sunday ticket", qrk:"AT THE LAUNCH SUNDAY · 3 LINDEN", tq:"14:46", tw:"14:47"}
   : {first:"Daniel", last:"S.", mail:"daniel@example.com", age:"25–29", nat:"Brazilian", ageN:"27",
      banner:"NEXT BIG SUNDAY", h4:"Big Sunday.<br><em>Let's do Zmorge!</em>", when:"St. Gallen · Sunday · 10:00 ☕🥐",
      h5:"Good food. New faces. A Sunday together.", body:"Our next event is coming up! Join us for a relaxed Swiss breakfast and meet the people behind Sunday Club – newcomers and locals aged 18–35.",

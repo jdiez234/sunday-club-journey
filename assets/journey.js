@@ -64,7 +64,7 @@ J.launch = {
     { t: "14:45", h: "Restaurant 3 Linden", b: "Kaffee offeriert, QR-Code, Gruppenfoto", qr: true },
     { t: "16:00", h: "Balthasar", b: "Drink bis 18 Uhr" }
   ],
-  chips: ["40 Plätze", "5 CHF über Eventfrog", "Kleingruppen mit 1–2 Locals"],
+  chips: ["5 CHF über Eventfrog", "Kleingruppen mit 1–2 Locals"],
   after: "Erster Drop am Samstag · Woche 2–4: Local Host lädt persönlich ein · nach einem Monat: nächster Big Sunday"
 };
 J.mod = {
