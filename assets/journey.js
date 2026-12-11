@@ -22,7 +22,7 @@ J.stations = [
       n: "56 % vs. 44 %", f: "posten wieder – mit vs. ohne Antwort auf den ersten Beitrag", s: "Joyce & Kraut 2006, zit. Gastvortrag Jansen F8" } },
   { id: "E", pill: "E · Local Host", kicker: "Station E · Rollen", title: "Mateo wird Local Host",
     tag: { c: "Rollen im Lebenszyklus", a: "Lenz-Kesekamp 2026, VL02 F14–15",
-      n: "bis 23 %", f: "Creatoren in Communitys unter 5’000 Mitgliedern", s: "Higher Logic 2020" } },
+      n: "bis 23 %", f: "Creatoren in Communitys unter 5’000 Mitgliedern", s: "McNair 2020, zit. in Vivian 2023" } },
   { id: "S", pill: "★ Sponsoring & Ziele", backstage: true, kicker: "★ Backstage · Core Team", title: "Wie sich der Club trägt",
     tag: { c: "SMART-Zielwerte", a: "Zerres 2020 (Kurslektüre)",
       n: "≈\u00a030\u00a0%", f: "des Event-Publikums kehrt zurück – unser Ziel: ≥\u00a040\u00a0%", s: "Freeman, zit. Hardcastle 2026 (PCMA)" } },
