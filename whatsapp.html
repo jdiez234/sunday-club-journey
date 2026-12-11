@@ -389,7 +389,7 @@ function render(){
       <div class="box"><div class="lbl">House rules</div><ol>${RULES.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>
       <div class="box"><div class="lbl">Privacy</div><p>🔒 Your phone number is hidden from the community. Only admins and members of the same group can see it. Profile intros are voluntary.</p></div>
       <div><div class="lbl">Community</div><p>Sunday Club St. Gallen · Announcements · Sunday Plans · Q&amp;A<br>Admins: Sunday Club core team</p></div>
-      <button class="pok" data-closeinfo>Close</button></div>`; }
+      <button class="pok${SC.embed?" tap":""}" data-closeinfo>Close</button></div>`; }
   if (S.notif) h += `<div class="banner" style="pointer-events:none"><span class="ic" style="background:#E8432E">⏰</span><span><b>${esc(S.notif.t)}</b><span>${esc(S.notif.x)}</span></span></div>`;
   scr.innerHTML = h;
   // Tipp-Ziele im Telefon markieren
@@ -411,7 +411,7 @@ scr.addEventListener("click", e=>{
   const pf = e.target.closest("[data-prof]"); if (pf){ S.prof = pf.dataset.prof; return render(); }
   if (e.target.closest("[data-closeprof]")){ S.prof = null; return render(); }
   const inf = e.target.closest("[data-info]"); if (inf){ S.info = inf.dataset.info; return render(); }
-  if (e.target.closest("[data-closeinfo]")){ S.info = null; return render(); }
+  if (e.target.closest("[data-closeinfo]")){ S.info = null; render(); if (SC.embed && parent!==window) parent.postMessage({ sc: "link" }, "*"); return; }
   const o = e.target.closest("[data-open]");
   if (o){ const g=o.dataset.open;
     if (E.cur().expect==="open:"+g && !E.done) return E.act();
@@ -427,6 +427,12 @@ scr.addEventListener("click", e=>{
   if (e.target.closest("[data-react]") && E.cur().expect==="react:counter" && !E.done) return E.act();
 });
 
+/* Reise: Wechsel in eine andere Gruppe tippt Mateo selbst – Start auf der Übersicht, Zielgruppe pulsiert */
+if (SC.embed) STEPS.forEach(st => { if (["plans","drop2"].includes(st.id)) { const en = st.enter;
+  st.enter = function () { en.apply(this, arguments); if (!E || E.cur() !== st) return;
+    const g = S.chat; st.openHint = g; S.chat = "home";
+    if (!st.expect) { st.hint = "Öffne die Gruppe."; st.expect = "open:" + g; const co = st.complete;
+      st.complete = async function (live) { if (co) await co.apply(this, arguments); S.chat = g; S.unread[g] = 0; }; } }; } });
 reset();
 const E = SC.engine({ steps:STEPS, reset(){ reset(); seen = new Set(); }, render,
   extraLabel:"Später im Semester",

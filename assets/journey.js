@@ -24,18 +24,21 @@ J.steps = [
   { st: "B", page: "anmeldung.html", id: "form", act: true, cap: "1 · Link in der Bio → kurzes Formular mit Altersprüfung", tag: { c: "Fogg-Verhaltensmodell", e: "Mateo ist motiviert – also machen wir es leicht: Link, wenige Felder, fertig." } },
   { st: "B", page: "anmeldung.html", id: "mail", cap: "2 · Die Einladung kommt per Newsletter" },
   { st: "B", page: "anmeldung.html", id: "frog", act: true, cap: "3 · Platz auf Eventfrog sichern – 5 CHF" },
-  { st: "B", page: "anmeldung.html", id: "qr", act: true, cap: "4 · Am Launch Sunday im 3 Linden: QR-Code scannen" },
-  { st: "B", page: "anmeldung.html", id: "wa", act: true, cap: "5 · Der WhatsApp-Community beitreten" },
 
+  { st: "C", scene: "lock" },
   { st: "C", scene: "launch", n: 1, tag: { c: "Pinguin-Effekt", e: "Niemand will der Erste sein – 10 Locals sind schon vor dem Launch dabei." } },
   { st: "C", scene: "launch", n: 4 },
+  { st: "C", page: "anmeldung.html", id: "qr", act: true, cap: "4 · Im 3 Linden: QR-Code scannen" },
+  { st: "C", page: "anmeldung.html", id: "wa", act: true, cap: "5 · Der WhatsApp-Community beitreten – jetzt ist Mateo Member" },
   { st: "C", scene: "launch", n: 6 },
+
 
   { st: "D", page: "whatsapp.html", id: "drop", info: "ann", cap: "Drei Gruppen, klare Hausregeln" },
   { st: "D", page: "whatsapp.html", id: "drop", act: true, cap: "Samstag 18:00: der Sunday Drop", tag: { c: "Hook-Modell · 1 Trigger", e: "Samstag 18:00: der Sunday Drop erinnert an morgen." } },
   { st: "D", page: "whatsapp.html", id: "poll", act: true, cap: "Zusagen mit einem Klick", tag: { c: "Hook-Modell · 2 Aktion", e: "Ein Klick genügt, um zuzusagen." } },
+  { st: "D", page: "whatsapp.html", id: "plans", act: true, stay: true, cap: "Sunday Plans: Mateo schlägt selbst etwas vor" },
   { st: "D", page: "whatsapp.html", id: "counter", cap: "Sonntag: «8 in, including 3 Locals»", tag: { c: "Hook-Modell · 3 Belohnung", e: "Jedes Mal andere Leute und Orte – heute 8, davon 3 Locals." } },
-  { st: "D", page: "whatsapp.html", id: "drop2", cap: "Eine Woche später: Mateos Tipp im Drop", tag: { c: "Hook-Modell · 4 Investment", e: "Mateos eigener Tipp steht im nächsten Drop – er gestaltet mit." } },
+  { st: "D", page: "whatsapp.html", id: "drop2", stay: true, cap: "Eine Woche später: Mateos Tipp im Drop", tag: { c: "Hook-Modell · 4 Investment", e: "Mateos eigener Tipp steht im nächsten Drop – er gestaltet mit." } },
 
   { st: "M", page: "whatsapp.html", id: "qa", act: true, scene: "mod", n: 1, cap: "Q&A: Members antworten einander", tag: { c: "Empowerment-Moderation", e: "Wir geben Struktur – die Antworten kommen von Members.", n: "56 % vs. 44 %", f: "posten wieder – mit vs. ohne Antwort auf den ersten Beitrag", s: "Joyce & Kraut 2006" } },
   { st: "M", page: "whatsapp.html", id: "qa", done: true, scene: "mod", n: 2, cap: "Zwei Zielwerte im Pilot-Semester" },

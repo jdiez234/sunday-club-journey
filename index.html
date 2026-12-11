@@ -89,7 +89,7 @@
     if (m.sc === "acted" && !m.now && fr === F[act]) {
       acted = true; shown.done = true;
       const here = idx, nx = steps[idx + 1];
-      if (nx && nx.page && nx.page === steps[idx].page && !nx.info) setTimeout(() => { if (idx === here) go(idx + 1, 1); }, 1100);
+      if (nx && nx.page && nx.page === steps[idx].page && !nx.info && !steps[idx].stay) setTimeout(() => { if (idx === here) go(idx + 1, 1); }, 1100);
       else if (!steps[idx].link) document.body.classList.add("nextp");
       return;
     }
@@ -153,6 +153,13 @@
         <div class="kick">Live-Demo</div><div class="big">Kommt mit auf<br><em>Mateos Reise.</em></div></div>
         <div class="pcard"><div class="av">M</div><h2>Mateo, 21</h2><div class="meta">Madrid · Exchange-Semester an der HSG</div>
         <q>Am ersten Sonntag stand ich vor geschlossenen Läden. Und jetzt?</q></div></div>`;
+    if (s.scene === "lock") return `<div class="scene lock">
+        <div class="lphone"><div class="lscr"><div class="lst"><span>12:58</span><span>●●●</span></div>
+          <div class="ldate">Sunday</div><div class="ltime">12:58</div>
+          <button class="lnote tapl"><span class="lic">🐸</span><span><b>EVENTFROG <i>now</i></b><strong>Launch Sunday · Sunday like a local</strong>Today 13:30 · Marktplatz St. Gallen · Your ticket is ready</span></button>
+          <div class="lhint">Tap to open</div></div></div>
+        <div class="side"><div class="kick">${esc(ST.C.kicker)}</div><h1>Sonntag, 12:58</h1>
+          <div class="cap"><span>Die Läden sind zu – aber Mateo hat heute etwas vor</span></div></div></div>`;
     if (s.scene === "launch") {
       const L = J.launch, n = s.n, here = Math.min(n, 5) - 1;
       return `<div class="scene launch"><div class="kick">${esc(ST.C.kicker)}</div>
