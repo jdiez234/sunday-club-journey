@@ -27,7 +27,7 @@ J.steps = [
   { st: "B", page: "anmeldung.html", id: "frog", act: true, cap: "3 · Platz auf Eventfrog sichern – 5 CHF" },
 
   { st: "C", scene: "lock" },
-  { st: "C", scene: "launch", n: 1, ref: { logo: "internations", name: "InterNations", them: "Freiwillige empfangen Gäste persönlich am Welcome Desk", us: "Empfang am Marktplatz mit Namensschild" }, tag: { c: "Pinguin-Effekt", e: "Niemand will der Erste sein – 10 Locals sind schon vor dem Launch dabei." } },
+  { st: "C", scene: "launch", n: 1, ref: { logo: "internations", name: "InterNations", them: "Freiwillige empfangen Gäste persönlich am Welcome Desk", us: "Empfang am Marktplatz mit Namensschild" }, tag: { c: "Pinguin-Effekt", e: "Niemand will der Erste sein – geplant: 10 Locals aus dem Umfeld des Core Teams sind vor dem Launch dabei.", s: "Clement et al. 2019, S. 227" } },
   { st: "C", scene: "launch", n: 4 },
   { st: "C", page: "anmeldung.html", id: "qr", act: true, cap: "4 · Im 3 Linden: QR-Code scannen" },
   { st: "C", page: "anmeldung.html", id: "wa", act: true, graph: true, cap: "5 · Der WhatsApp-Community beitreten – jetzt ist Mateo Member" },
@@ -38,7 +38,7 @@ J.steps = [
   { st: "D", page: "whatsapp.html", ref: { logo: "midnightrunners", name: "Midnight Runners", them: "Jede Woche ein Social Run, die Einladung kommt über Social Media", us: "der Sunday Drop – immer Samstag 18:00" }, id: "drop", act: true, cap: "Samstag 18:00: der Sunday Drop", tag: { c: "Hook-Modell · 1 Trigger", e: "Samstag 18:00: der Sunday Drop erinnert an morgen." } },
   { st: "D", page: "whatsapp.html", id: "poll", act: true, cap: "Zusagen mit einem Klick", tag: { c: "Hook-Modell · 2 Aktion", e: "Ein Klick genügt, um zuzusagen." } },
   { st: "D", page: "whatsapp.html", ref: { logo: "couchsurfing", name: "Couchsurfing Hangouts", them: "Mitglieder zeigen, dass sie frei sind, und treffen sich spontan", us: "Spontan in Sunday Plans – an öffentlichen Orten, in Gruppen" }, id: "plans", act: true, stay: true, cap: "Sunday Plans: Mateo schlägt selbst etwas vor" },
-  { st: "D", page: "whatsapp.html", id: "counter", cap: "Sonntag: «8 in, including 3 Locals»", tag: { c: "Hook-Modell · 3 Belohnung", e: "Jedes Mal andere Leute und Orte – heute 8, davon 3 Locals." } },
+  { st: "D", page: "whatsapp.html", id: "counter", cap: "Sonntag: «8 in, including 3 Locals»", tag: { c: "Hook-Modell · 3 Belohnung", e: "Jedes Mal andere Leute und Orte – im Beispiel heute 8, davon 3 Locals." } },
   { st: "D", page: "whatsapp.html", id: "drop2", stay: true, cap: "Eine Woche später: Mateos Tipp im Drop", tag: { c: "Hook-Modell · 4 Investment", e: "Mateos eigener Tipp steht im nächsten Drop – er gestaltet mit." } },
 
   { st: "M", page: "whatsapp.html", id: "qa", act: true, scene: "mod", n: 1, cap: "Q&A: Members antworten einander", tag: { c: "Empowerment-Moderation", e: "Wir geben Struktur – die Antworten kommen von Members.", n: "56 % vs. 44 %", f: "posten wieder – mit vs. ohne Antwort auf den ersten Beitrag", s: "Joyce & Kraut 2006" } },
@@ -81,7 +81,7 @@ J.mod = {
   ],
   feedback: [["Sammeln", "Polls und Rückmeldungen im Q&A"], ["Governance", "Core Team entscheidet nach klaren Befugnissen – und fragt auch stille Members"], ["Testen", "Änderung erst ausprobieren, z. B. eine strukturierte Eventübersicht"], ["Zurückmelden und umsetzen", "In Announcements erklären, was sich ändert und warum – dann fest einführen"]],
   rhythm: "Samstag 18:00 Drop · Q&A laufend · einmal im Monat Big Sunday",
-  kpis: [["≥ 90 %", "der Erstfragen innert 24 h beantwortet"], ["≥ 70 %", "der Q&A-Antworten kommen von Members"]]
+  kpis: [["≥ 90 %", "der Erstfragen innert 24 h beantwortet – mit Antwort posten 56 statt 44 % wieder (Joyce & Kraut 2006)"], ["≥ 70 %", "der Q&A-Antworten kommen von Members – Richtwert 60–80 % (Guido 2024)"]]
 };
 J.ladder = {
   steps: [
@@ -96,15 +96,15 @@ J.money = {
   left: [
     ["Beitritt", "immer gratis"],
     ["Big Sunday", "kostendeckender Beitrag via Eventfrog"],
-    ["Sponsoring", "Partner präsentieren den Big Sunday · Basic, Plus, Premium (Kompromiss-Effekt)"],
+    ["Sponsoring", "Partner präsentieren den Big Sunday · Basic, Plus, Premium (Kompromiss-Effekt, VL04.1 F13)"],
     ["Partner", "Cafés, Museen, Bergbahnen, Vereine: Ort, Rabatt oder Programm"],
     ["Nie", "Werbung im Chat"]
   ],
-  north: ["≥ 1", "Treffen ohne Core Team – jeden Sonntag nach dem Pilot‑Semester", "Sunday Plans"],
-  members: ["80–100", "Members im Pilot-Semester", "WhatsApp-Community"],
-  back: ["≥ 40 %", "der Erstbesuchenden kommen im selben Semester wieder", "Eventfrog"],
-  next: "Nachfolge durch Zuzug: Jedes Semester kommen ~350 neue Incomings und ersetzen, wer geht · Locals, Full-Degree-Studierende und Young Professionals bleiben als stabiler Kern · Alumni empfehlen weiter",
-  road: [["Pilot-Semester", "kritische Masse in St. Gallen"], ["Ab 2. Semester", "Local Hosts übernehmen"], ["Später", "weitere Städte"]]
+  north: ["≥ 1", "Treffen ohne Core Team – jeden Sonntag nach dem Pilot‑Semester", "Sunday Plans, wöchentlich"],
+  members: ["80–100", "Members bis Ende Pilot-Semester – 20–25 % von ~400 (Clement et al. 2019)", "WhatsApp-Community"],
+  back: ["≥ 40 %", "Erstbesuchende kommen im Semester wieder – Schnitt ~30 % (Hardcastle 2026)", "Eventfrog"],
+  next: "Nachfolge durch Zuzug: Jedes Semester kommen ~350 neue Incomings (HSG 2023) und ersetzen, wer geht · Locals, Full-Degree-Studierende und Young Professionals bleiben als stabiler Kern · Alumni empfehlen weiter",
+  road: [["Pilot-Semester", "kritische Masse in St. Gallen"], ["Ab 2. Semester", "Local Hosts übernehmen"], ["Später", "weitere Städte, KI im Q&A"]]
 };
 
 J.mkt = {

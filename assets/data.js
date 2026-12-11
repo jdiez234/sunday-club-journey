@@ -302,16 +302,13 @@ SC.kpis = [
   ["Antworten von Mensch zu Mensch", "≥ 70 % der Antworten im Q&A kommen von Members, nicht vom Core Team", "Circle nennt 60–80 % Member-Beiträge als Richtwert, ≥ 70 % ist unser Zielwert; Jansen F11: Antworten von Mensch zu Mensch messen", "Stichprobe im Q&A", "B"],
   ["Erscheinen nach Anmeldung", "≥ 75 % der Big-Sunday-Anmeldungen erscheinen", "Kleiner kostendeckender Beitrag je Event (z. B. 5 CHF); Median No-Show: 17 % bei bezahlten, 28 % bei Gratis-Events, ca. 37 % bei kleinen Gratis-Events mit 10–49 Personen (Malinsky/PheedLoop 2026, 1’070 Events)", "Eventfrog-Anmeldung vs. Anwesenheit", "B"],
   ["Wiederkehr", "≥ 40 % der Erstbesuchenden kommen im selben Semester zu einem weiteren Big Sunday", "Im Schnitt kehren nur rund 30 % des Event-Publikums zurück (Freeman, zit. in Hardcastle 2026, PCMA); als Community bewusst darüber", "Eventfrog-Anmeldungen", "B"],
-  ["Aktive Members", "≥ 40 % der Members pro Monat mit mindestens einer Aktion (Umfrage, Reaktion, Nachricht)", "Richtwert 40–60 % für Gruppen mit 100–500 Mitgliedern (Community Manager Guide)", "WhatsApp-Umfragen und Gruppenverlauf", "B"],
-  ["Neue Local Hosts", "≥ 2 neue Local Hosts aus den eigenen Reihen pro Semester", "Local-Host-Kriterien (3 Big Sundays + 1 eigener Sonntag) sind bei monatlichen Big Sundays im Semester erreichbar (SA F19–20, F24)", "Local-Host-Liste", "S"],
-  ["Zugehörigkeit", "≥ 75 % Zustimmung in der freiwilligen Semesterumfrage („Ich habe durch den Sunday Club Anschluss gefunden“)", "Erfolgssignal aus SA F31; Zielwert gesetzt", "Mailchimp Survey oder WhatsApp Poll", "S"]
+  ["Neue Local Hosts", "≥ 2 neue Local Hosts aus den eigenen Reihen pro Semester", "Local-Host-Kriterien (3 Big Sundays + 1 eigener Sonntag) sind bei monatlichen Big Sundays im Semester erreichbar (SA F19–20, F24)", "Local-Host-Liste", "S"]
 ];
 SC.kpiLinks = [
   ["FeverBee: 18-hour rule", "https://www.feverbee.com/?p=27148"],
   ["PheedLoop Event Data Lab #05 (No-Show-Raten)", "https://pheedloop.com/blog/event-data-lab-report-5"],
   ["PCMA: Retention Is the Real Growth Strategy", "https://www.pcma.org/retention-is-real-growth-strategy/"],
-  ["Circle: Community analytics", "https://circle.so/blog/community-analytics"],
-  ["Community Manager Guide: active member rate", "https://thecommunitymanagerguide.substack.com/p/the-numbers-that-actually-tell-your"]
+  ["Circle: Community analytics", "https://circle.so/blog/community-analytics"]
 ];
 
 /* ---------- Belege für Entscheidungen (Chips „Belege“, Details im Popover, Register in refs.js) ----------

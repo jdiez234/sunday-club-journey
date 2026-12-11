@@ -80,7 +80,7 @@
           ["Instagram (öffentlich)", "Schaufenster: Drop-Teaser, Wort der Woche, Rückblicke mit Zustimmung, Big-Sunday-Link", "SA F18"],
           ["WhatsApp-Community (privat)", "Announcements (one-to-many), Sunday Plans und Q&A (many-to-many)", "SA F18"],
           ["WhatsApp Events und Polls", "Zusagen, Interessenabfragen, Erinnerungen", "SA F18"],
-          ["Mailchimp", "Formular beim Beitritt, Kontaktverwaltung, Segmentierung nach Rolle, Umfragen (gratis bis 250 Kontakte)", "SA F17–18"],
+          ["Mailchimp", "Formular beim Beitritt, Kontaktverwaltung, Segmentierung nach Rolle, Umfragen", "SA F17–18"],
           ["Eventfrog", "Anmeldung und Bezahlung je Big Sunday, Teilnehmerübersicht", "SA F17–18"],
           ["Phase 2: eigene App", "Drop, Sundays, People, Tipps; dazu Profile, Rollen und lokale Chapters – erst, wenn die Community sie braucht", "Ausblick"]]) +
         `<h3 class="bh">Digitale Brückenelemente</h3><p class="what" style="font-size:15px">Newsletter → Sunday Drop · Forum → Q&A · Chat → Sunday Plans <span class="src">SA F3</span></p>`,
@@ -133,7 +133,7 @@
       t: "Marketing & Finanzierung", k: "Kommerzialisierung", q: "VL04.3 F15, F19",
       html: () => `<p class="what">Sunday Club ist non-profit: Der Beitritt bleibt gratis, Big Sundays haben einen kleinen, kostendeckenden Beitrag je Event (z. B. 5 CHF), und es gibt nie Werbung im Chat.</p>` +
         tbl(["Weg", "Sunday Club", "Eignung"], [
-          ["Veranstaltungen", "Kleiner, kostendeckender Beitrag je Big Sunday über Eventfrog, abhängig vom Programm (z. B. Launch Sunday: 40 × 5 CHF = 200 CHF für Zopf, Getränke, Snacks). Der Beitrag senkt No-Shows: Median 17 % bei bezahlten, 28 % bei Gratis-Events (Malinsky/PheedLoop 2026)", "passt"],
+          ["Veranstaltungen", "Kleiner, kostendeckender Beitrag je Big Sunday über Eventfrog, abhängig vom Programm (z. B. Launch Sunday: 25 × 5 CHF = 125 CHF für Zopf, Getränke, Snacks). Der Beitrag senkt No-Shows: Median 17 % bei bezahlten, 28 % bei Gratis-Events (Malinsky/PheedLoop 2026)", "passt"],
           ["Sponsoring", "Lokale Partner tragen Sachleistungen bei: Ort, Rabatt oder Programm für einen Big Sunday", "ergänzend"],
           ["Eigene Produkte, Lizenz", "Sticker und Tote Bag zum Selbstkostenpreis; das Format für weitere Schweizer Städte", "am Rand"],
           ["Mitgliedschaft", "Bewusst kein Mitgliederbeitrag", "nicht vorgesehen"],
