@@ -179,7 +179,7 @@ const DROP3 = `☀️ <b>SUNDAY DROP #03</b> · SAT 18:00
 
 🗣 Swiss German word of the week: <b>Zopf</b> – the braided bread for Sunday breakfast.`;
 function seed(){
-  S.day="Welcome Week · Big Sunday"; S.time="17:40";
+  S.day=SC.embed?"Launch Sunday · 3 Linden":"Welcome Week · Big Sunday"; S.time=SC.embed?"14:47":"17:40";
   add("ann",{type:"sys", cc:["rules10"], text:"You joined via the QR code at the Big Sunday. Your phone number is only visible to admins and members of the same group."});
   add("ann",{type:"sys", text:"📌 Pinned by Sunday Club Team"});
   add("ann",{from:"team", cc:["governance"], text:WELCOME, rx:"👋 18"});

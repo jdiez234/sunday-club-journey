@@ -30,7 +30,7 @@ J.steps = [
   { st: "C", scene: "launch", n: 1, ref: { logo: "internations", name: "InterNations", them: "Freiwillige empfangen Gäste persönlich am Welcome Desk", us: "Empfang am Marktplatz mit Namensschild" }, tag: { c: "Pinguin-Effekt", e: "Niemand will der Erste sein – 10 Locals sind schon vor dem Launch dabei." } },
   { st: "C", scene: "launch", n: 4 },
   { st: "C", page: "anmeldung.html", id: "qr", act: true, cap: "4 · Im 3 Linden: QR-Code scannen" },
-  { st: "C", page: "anmeldung.html", id: "wa", act: true, cap: "5 · Der WhatsApp-Community beitreten – jetzt ist Mateo Member" },
+  { st: "C", page: "anmeldung.html", id: "wa", act: true, graph: true, cap: "5 · Der WhatsApp-Community beitreten – jetzt ist Mateo Member" },
   { st: "C", scene: "launch", n: 6, ref: { logo: "parkrun", name: "parkrun", them: "Jeden Samstag 9:00 gratis 5 km – Woche für Woche derselbe Termin", us: "jeden Samstag der Drop, jeden Monat ein Big Sunday – so wird es Routine" } },
 
 
@@ -73,6 +73,7 @@ J.mod = {
     ["Treffen läuft von selbst", "nicht eingreifen"],
     ["Ton wird persönlich", "Regel erklären, Betroffene schützen"]
   ],
+  rhythm: "Samstag 18:00 Drop · Q&A laufend · einmal im Monat Big Sunday",
   kpis: [["≥ 90 %", "der Erstfragen innert 24 h beantwortet"], ["≥ 70 %", "der Q&A-Antworten kommen von Members"]]
 };
 J.ladder = {
@@ -88,11 +89,12 @@ J.money = {
   left: [
     ["Beitritt", "immer gratis"],
     ["Big Sunday", "kostendeckender Beitrag via Eventfrog"],
-    ["Sponsoring", "Basic · Plus · Premium"],
+    ["Sponsoring", "Basic · Plus · Premium – drei Stufen (Kompromiss-Effekt)"],
     ["Partner", "Cafés, Museen, Bergbahnen, Vereine: Ort, Rabatt oder Programm"],
     ["Nie", "Werbung im Chat"]
   ],
   north: ["≥ 1", "Treffen ohne Core Team – jeden Sonntag nach dem Pilot‑Semester"],
   members: ["80–100", "Members im Pilot-Semester"],
+  back: ["≥ 40 %", "der Erstbesuchenden kommen im selben Semester wieder"],
   road: [["Pilot-Semester", "kritische Masse in St. Gallen"], ["Ab 2. Semester", "Local Hosts übernehmen"], ["Später", "weitere Städte"]]
 };
